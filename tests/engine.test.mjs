@@ -53,10 +53,10 @@ test('reader intent changes the graph and exclusions hold',()=>{
   }
 })
 test('official links refer to existing works and use secure public URLs',async()=>{
-  const {official}=await import('../docs/sources.js')
+  const {official,validOfficial}=await import('../docs/sources.js')
   for(const [id,url] of official) {
     assert.ok(byId.has(id))
     assert.equal(new URL(url).protocol,'https:')
-    assert.match(url,/^https:\/\/[a-z0-9./_-]+$/)
+    assert.ok(validOfficial(url),url)
   }
 })

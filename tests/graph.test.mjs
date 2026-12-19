@@ -55,9 +55,23 @@ test('Brandes normalizes paths, splits ties, and handles disconnected nodes',()=
 })
 test('breadth-first routes include endpoints and no shortcut',()=>{
   assert.deepEqual(route(first,first),[first])
-  assert.deepEqual(route(first,work('haikyu')).map(w=>w.id),['frieren','anohana','hikaru','haikyu'])
+  // Independently relax all edges until distances stabilize. Adding a series
+  // can change both the top-five neighborhood and the shortest route.
+  const dist=catalog.map(w=>w===first?0:Infinity)
+  for(let pass=0;pass<catalog.length-1;pass++){
+    let changed=false
+    graph.nodes.forEach(({neighbors},i)=>{
+      for(const [j] of neighbors)if(dist[i]+1<dist[j]){
+        dist[j]=dist[i]+1
+        changed=true
+      }
+    })
+    if(!changed)break
+  }
   for(const b of catalog){
     const path=route(first,b)
+    assert.equal(path[0],first)
+    assert.equal(path.length-1,dist[info(b).i])
     assert.equal(path.at(-1),b)
     for(let i=1;i<path.length;i++)assert.ok(info(path[i-1]).neighbors.some(([j])=>j===info(path[i]).i))
   }

@@ -1,8 +1,14 @@
 import {catalog} from './catalog.js'
 import {graph} from './network.js'
 import {makeIndex,compare} from './engine.js'
+import {providers,refsFor} from './references.js'
 
-export const index=makeIndex(catalog)
+export const index=makeIndex(catalog,w=>[...w.media,...refsFor(w).flatMap(p=>[p.label,...p.aliases])])
+export function search(text,{source='',kind='',exclude=null}={}){
+  const provider=providers.find(p=>p.key===source)
+  return index.find(text).filter(w=>w!==exclude&&(!kind||w.media.includes(kind))&&
+    (!source||(provider&&refsFor(w).includes(provider))))
+}
 export const nodes=new Map(graph.nodes.map((n,i)=>[n.id,{...n,i}]))
 export const info=w=>nodes.get(w.id)
 export const groupName=i=>graph.communities[i].labels.slice(0,2).join('・')

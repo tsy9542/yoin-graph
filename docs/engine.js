@@ -2,6 +2,8 @@
 export const fields = ['genre','story','mood']
 export const tags = w => fields.flatMap(f => w[f])
 export const normalize = text => text.normalize('NFKC').toLowerCase()
+  .replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96))
+  .replace(/\p{Script=Latin}/gu,c=>c.normalize('NFD').replace(/\p{M}/gu,''))
   .replace(/[\p{P}\p{Z}\p{S}\s]/gu, '')
 export const scoreLabel = score => Math.round(100 * score)
 
@@ -18,7 +20,7 @@ export function compare(a,b) {
   return {work:b,score:Math.min(1,score),shared}
 }
 
-export function makeIndex(catalog) {
+export function makeIndex(catalog,extraKeys=()=>[]) {
   const byId = new Map(), postings = new Map(), names = new Map()
   for (const w of catalog) {
     byId.set(w.id,w)
@@ -26,16 +28,18 @@ export function makeIndex(catalog) {
       if (!postings.has(tag)) postings.set(tag,new Set())
       postings.get(tag).add(w)
     }
-    names.set(w,[w.title,w.original,...w.aliases,...tags(w)].map(normalize))
+    names.set(w,[...new Set([w.title,w.original,...w.aliases,...tags(w),...extraKeys(w)].map(normalize))])
   }
 
   function find(text) {
     const q = normalize(text)
     if (!q) return text.trim() ? [] : catalog
+    const words = text.trim().split(/\s+/).map(normalize).filter(Boolean)
     const matches = []
     for (const [work,keys] of names) {
-      const rank = keys.includes(q) ? 3 : keys.some(k=>k.startsWith(q)) ? 2 :
-        keys.some(k=>k.includes(q)) ? 1 : 0
+      const rank = keys[0]===q ? 5 : keys.includes(q) ? 4 : keys.some(k=>k.startsWith(q)) ? 3 :
+        keys.some(k=>k.includes(q)) ? 2 :
+        words.length>1 && words.every(term=>keys.some(k=>k.includes(term))) ? 1 : 0
       if (rank) matches.push({work,rank})
     }
     return matches.sort((a,b)=>b.rank-a.rank).map(m=>m.work)

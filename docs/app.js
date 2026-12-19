@@ -1,7 +1,8 @@
-import {official} from './sources.js'
+import {official,validOfficial} from './sources.js'
 import {catalog} from './catalog.js'
 import {compare,tags,scoreLabel} from './engine.js'
-import {discover,info,route,index,bridges,groupName} from './discover.js'
+import {providers,refsFor,reviewed} from './references.js'
+import {discover,info,route,index,bridges,groupName,search} from './discover.js'
 import {graph} from './network.js'
 import {icon} from './icons.js'
 
@@ -218,7 +219,14 @@ function compareText(m,w){
 }
 function officialLink(w){
   const url=official.get(w.id)
-  return /^https:\/\/[a-z0-9./_-]+$/.test(url)?`<a href="${html(url)}" target="_blank" rel="noopener noreferrer">官方作品頁</a>`:''
+  return validOfficial(url)?`<a href="${html(url)}" target="_blank" rel="noopener noreferrer">作品資料 ↗</a>`:''
+}
+function sourceLinks(w){
+  const sources=refsFor(w)
+  if(!sources.length)return ''
+  return `<nav class="sourceLinks" aria-label="系列相關來源"><span>來源</span>${sources.map(p=>
+    `<a href="${html(p.links[w.id])}" target="_blank" rel="noopener noreferrer" title="${html(p.role)} · 可能僅涵蓋部分版本或季別">${html(p.label)} ↗</a>`
+  ).join('')}</nav>`
 }
 function renderDetail(){
   const w=active,isRoot=w===seed,m=results.find(m=>m.work===w)
@@ -231,6 +239,7 @@ function renderDetail(){
     ${w.original!==w.title?`<div class="original" lang="ja">${html(w.original)}</div>`:''}
     <div class="formats">${w.media.map(t=>`<span>${t}</span>`).join('')}${m?`<strong>排序 ${scoreLabel(m.score)} 分</strong>`:''}
     ${officialLink(w)}</div>
+    ${sourceLinks(w)}
     ${analysis(w)}
     ${isRoot&&second?`<div class="second"><div class="between"><button data-act="swap" title="交換起點">＋ ${html(second.title)}</button>${symbol('unpair','close','移除第二部')}</div>
     <div class="between"><button class="textBtn" data-act="pair">更換第二部</button><button class="textBtn" data-act="path">查看最短路徑</button></div></div>`:`<p class="note">${html(w.note)}</p>`}
@@ -298,17 +307,54 @@ function openDialog(title,body,cls=''){
   if(!modal.open)modal.showModal()
   modal.scrollTop=0
 }
-function openSearch(pair=false){
-  openDialog(pair?'和《'+seed.title+'》一起找':'從哪部作品出發？',`
-    <label class="searchField">${icon('search')}<input type="search" id="query" autofocus maxlength="80" placeholder="片名、日文原名、英文或主題" aria-label="搜尋作品"></label>
-    <p id="hits" class="muted" aria-live="polite"></p><div id="matches"></div>`,'searchDialog')
-  const input=$('#query')
-  const update=()=>{
-    const q=input.value.trim(),found=find(q).filter(w=>!pair||w!==seed)
-    $('#hits').textContent=(q?'找到 ':'可選 ')+found.length+' 個系列'
-    $('#matches').innerHTML=found.map(w=>row(w,null,pair?'add':'go')).join('')||'<p>找不到作品，試試簡短片名、英文或「告別」。</p>'
-    $('#matches').scrollTop=0
+// Keep a bounded number of rows in the initial dialog. Appending keeps the
+// existing scroll position. Move focus to the first new action for keyboards.
+function paged(list,items,template,empty,initial=36){
+  list.replaceChildren()
+  if(!items.length){list.textContent=empty;return}
+  let shown=0
+  function append(count,focus=false){
+    const end=Math.min(shown+count,items.length)
+    const start=list.children.length
+    list.insertAdjacentHTML('beforeend',items.slice(shown,end).map(template).join(''))
+    shown=end
+    if(shown<items.length){
+      const more=document.createElement('button')
+      more.className='outlineBtn loadMore'
+      more.textContent='顯示更多（還有 '+(items.length-shown)+' 部）'
+      more.addEventListener('click',()=>{more.remove();append(36,true)})
+      list.append(more)
+    }
+    if(focus)list.children[start]?.querySelector('button')?.focus({preventScroll:true})
   }
+  append(initial)
+  list.scrollTop=0
+}
+function openSearch(pair=false){
+  const roles=[...new Set(providers.map(p=>p.role))]
+  openDialog(pair?'和《'+seed.title+'》一起找':'從哪部作品出發？',`
+    <label class="searchField">${icon('search')}<input type="search" id="query" autofocus maxlength="80" placeholder="試試「愚者之夜」或「Netflix 科幻」" aria-label="搜尋作品"></label>
+    <div class="sourceFilters">
+      <select id="sourceChoice" aria-label="篩選來源"><option value="">所有來源</option>${roles.map(role=>
+        `<optgroup label="${html(role)}">${providers.filter(p=>p.role===role).map(p=>
+          `<option value="${p.key}">${html(p.label)}（${Object.keys(p.links).length}）</option>`).join('')}</optgroup>`).join('')}</select>
+      <select id="kindChoice" aria-label="篩選作品類型"><option value="">動畫與漫畫</option><option>動畫</option><option>漫畫</option></select>
+    </div>
+    <p id="hits" class="muted" aria-live="polite"></p><div id="matches"></div>`,'searchDialog')
+  const input=$('#query'),source=$('#sourceChoice'),kind=$('#kindChoice')
+  const update=()=>{
+    const found=search(input.value,{source:source.value,kind:kind.value,exclude:pair?seed:null})
+    const hint=kind.value==='漫畫'&&providers.find(p=>p.key===source.value)?.role==='串流平台'
+      ?'同系列有漫畫，平台連結僅供查核動畫':'來源依系列整理，供應以各平台為準'
+    $('#hits').textContent=found.length+' 個系列 · '+hint
+    paged($('#matches'),found,w=>{
+      const labels=refsFor(w).map(p=>p.label)
+      const description=[w.media.join('・'),w.genre.join(' · '),labels.join(' · ')].filter(Boolean).join('　')
+      return row(w,null,pair?'add':'go',false,description)
+    },'找不到作品，試試較短的片名、原名，或改選所有來源。')
+  }
+  source.addEventListener('change',update)
+  kind.addEventListener('change',update)
   input.addEventListener('input',update)
   input.addEventListener('keydown',e=>{
     if(e.isComposing)return
@@ -354,6 +400,7 @@ function path(){
 }
 function preferences(){
   const top=$('.ratingList')?.scrollTop||0
+  const previous=$('.ratingList')?.querySelectorAll('.rating').length||36
   const q=$('#voteQuery')?.value||''
   openDialog('個人偏好',`<p class="muted">只用你明確選的「喜歡」和「不感興趣」訓練本機圖神經網路。各兩部後，偏好占排序 15%。關閉會清除偏好，收藏和看過不受影響。</p>
     <p class="muted">不傳送偏好。此網域的其他網頁也可能讀取同源儲存，請勿在共用裝置保存私密資訊。</p>
@@ -362,7 +409,7 @@ function preferences(){
     <label class="searchField">${icon('search')}<input type="search" id="voteQuery" maxlength="70" placeholder="搜尋想評價的作品" aria-label="搜尋想評價的作品"></label><div class="ratingList"></div>`:''}`,'settingsDialog')
   if(!data.consent)return
   const field=$('#voteQuery'), list=$('.ratingList')
-  const update=()=>{list.innerHTML=find(field.value).map(w=>`<div class="rating"><b>${html(w.title)}</b>${voteBar(w)}</div>`).join('')||'沒有符合的作品'}
+  const update=()=>paged(list,find(field.value),w=>`<div class="rating"><b>${html(w.title)}</b>${voteBar(w)}</div>`,'沒有符合的作品',field.value===q?previous:36)
   field.value=q;field.addEventListener('input',update);update();list.scrollTop=top
 }
 function vote(id,value){
@@ -375,12 +422,13 @@ function vote(id,value){
 function about(){
   openDialog('關於餘韻 Yoin',`<article>
     <h3>喜歡一部作品的哪一點？</h3>
-    <p>搜尋片名或主題，點文字節點比較作品。按「加入第二部」找同時符合兩部的推薦。點起點標籤可保留一個元素。按 / 搜尋，Esc 關閉視窗。</p>
+    <p>搜尋片名、原名、主題或來源。可用空格組合條件，例如「Netflix 科幻」，也能篩選串流平台、出版社、動畫公司或發行單位。點文字節點比較作品。按「加入第二部」找同時符合兩部的推薦。點起點標籤可保留一個元素。按 / 搜尋，Esc 關閉視窗。</p>
     <h3>怎麼解讀這張圖？</h3>
     <p>藍線連到這次的推薦，線越粗，排序分數越高。灰色虛線是推薦之間的部分全站鄰接關係。為避免標題重疊，位置採固定排列。色點代表全站社群，可按下方圖例查看。</p>
     <p>綜合分數採用 75% 標籤相似度與 25% 潛在語意分析（LSA）。氛圍模式另加重情緒標籤，語意模式提高短評與標籤向量的比重。雙作品使用調和平均數，跨社群模式加入介數中心性。分數反映編目規則，不能當作觀眾評分或喜歡機率。</p>
     <h3>資料與隱私</h3>
     <p>本站選錄 ${catalog.length} 個系列，版本合併，分類與短評含主觀判斷。片名只用於識別，權利歸各自權利人。本站未提供內頁、圖像或影音，與出版社和製作單位無隸屬關係。</p>
+    <p>來源索引整理於 ${reviewed}。部分連結對應單集、特定版本、書籍或公司目錄，僅表示該系列有相關紀錄。動畫和漫畫共用一個節點，平台連結可能只對應動畫。各地上架時間、可觀看季別與獨家權利請向平台確認。</p>
     <p>搜尋、收藏、看過、最近起點與選用的偏好訓練都在瀏覽器內。本站程式不傳送這些紀錄。同一網域下的其他專案可能存取同源儲存。造訪網站或另開外部連結仍會向各主機發出請求。分享連結只帶作品代號。</p>
     <p><a href="https://github.com/tsy9542/yoin-graph" target="_blank" rel="noopener noreferrer">技術與授權說明</a>　<a href="https://github.com/tsy9542/yoin-graph/issues" target="_blank" rel="noopener noreferrer">勘誤與權利聯繫</a></p>
   </article>`)

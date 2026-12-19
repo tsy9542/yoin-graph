@@ -1,4 +1,4 @@
-// Curated first-party destinations. These are informational links, not streams.
+// Curated links to series, publisher, studio, distributor or platform records.
 // Reviewed 2026-12-19. The app never downloads or embeds the linked material.
 export const official = new Map(Object.entries({
   frieren:'https://frieren-anime.jp/',
@@ -32,5 +32,60 @@ export const official = new Map(Object.entries({
   kiki:'https://www.ghibli.jp/works/majo/',
   blueperiod:'https://blue-period.jp/',
   weather:'https://www.tenkinoko.com/',
-  vinland:'https://vinlandsaga.jp/'
+  vinland:'https://vinlandsaga.jp/',
+  "akagi": "https://www.ntv.co.jp/akagi/",
+  "angel": "https://www.angelbeats.jp/story/",
+  "conan-future": "https://future-boy-conan.com/about/",
+  "darling": "https://darli-fra.jp/",
+  "elaina": "https://majotabi.jp/",
+  "ergo": "https://www.b-ch.com/titles/977/",
+  "farm": "https://www.tv-tokyo.co.jp/anime/nonbiri-nouka/",
+  "fatezero": "https://www.fate-zero.jp/",
+  "girlsband": "https://girls-band-cry.com/tv/",
+  "girlshore": "https://www.ohtabooks.com/press/2021/03/26194448.html",
+  "hamtaro": "https://www.tms-e.co.jp/alltitles/2000s/593101.html",
+  "id": "https://id-invaded-anime.com/story/",
+  "inuoh": "https://www.asmik-ace.co.jp/works/lineup/5229/",
+  "kingavatar": "https://wetv.vip/zh-tw/play/pnumjfjcvuau4sr",
+  "lain": "https://serial-experiments-lain.com/OnAir.php",
+  "last-tour": "https://www.shinchosha.co.jp/book/771781/",
+  "log": "https://www.deen.co.jp/works-archives/l-horizon",
+  "lonely": "https://www.shochiku.co.jp/cinema/lineup/kagaminokojo/",
+  "lu": "https://sciencesaru.com/works/lunouta",
+  "macross": "https://tatsunoko.co.jp/works/macross/",
+  "maid": "https://www.hakusensha.co.jp/comicslist/41432/",
+  "maruko": "https://chibimaru.tv/about/",
+  "mawaru": "https://penguindrum10th.jp/",
+  "modao": "https://mdzs.jp/",
+  "mononoke-medicine": "https://www.mononoke-anime.com/",
+  "nightshort": "https://www.fujitv.co.jp/b_hp/kurokaminootome/",
+  "oregairu": "https://www.tbs.co.jp/program/anime_oregairu.html",
+  "pancreas": "https://kimisui-anime.com/",
+  "paradise": "https://www.shodensha.co.jp/mangajam/jam009.html",
+  "paranoia": "https://www.fwinc.co.jp/ikkimi/mousoudairinin/",
+  "patema": "https://www.asmik-ace.co.jp/works/lineup/1022/",
+  "penguin": "https://penguin-highway.com/",
+  "perfectblue": "https://store.vap.co.jp/syousai.asp?item=VPXV-75205",
+  "promare": "https://www.st-trigger.co.jp/works/promare/",
+  "redline": "https://madhouse.co.jp/works/movie_redline/",
+  "relife": "https://relife-anime.com/",
+  "revue": "https://www.tbs.co.jp/anime/revuestarlight/",
+  "run": "https://kazetsuyo-anime.com/",
+  "samurai": "https://www.fujitv.co.jp/b_hp/samuraichamploo/",
+  "shiro": "https://www.pa-works.jp/works/shirobako/",
+  "soma": "https://catalog.coamix.co.jp/somali/",
+  "sonny": "https://sh-anime.shochiku.co.jp/sonny-boy/news.html",
+  "summer-tunnel": "https://www.clapclap.co.jp/works/natsuton.html",
+  "sword": "https://tenken-anime.com/s1/",
+  "symphogear": "https://www.symphogear.com/about.html",
+  "tatami": "https://yojouhan.noitamina.tv/",
+  "tomie": "https://publications.asahi.com/product/8743.html",
+  "tougen": "https://arc.akitashoten.co.jp/comics/tougenanki/1",
+  "tsukigakirei": "https://tsukigakirei.jp/",
+  "villain": "https://www.asmik-ace.co.jp/works/lineup/5310/",
+  "wotakoi": "https://wotakoi-anime.com/"
 }))
+
+// No free-form destinations, redirect parameters or tracking identifiers.
+export const validOfficial=url=>typeof url==='string'&&
+  /^https:\/\/[a-z0-9.-]+\/[a-zA-Z0-9./_-]*(?:\?item=VPXV-75205)?$/.test(url)

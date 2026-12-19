@@ -304,3 +304,20 @@ article p{color:#485878;line-height:1.8;margin-bottom:12px}
   .groupGrid{grid-template-columns:1fr}
   #lenses button{padding:5px 10px}
 }
+.g8{--group:#863583}
+.sourceLinks{display:flex;align-items:center;flex-wrap:wrap;gap:4px 11px;font-size:.84rem;color:var(--muted);margin:8px 0 10px}
+.sourceLinks a{display:inline-flex;align-items:center;min-height:28px;color:#2756ba;text-underline-offset:4px}
+.sourceFilters{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:10px;margin:12px 0}
+.sourceFilters select{width:100%;min-width:0;border:1px solid #d6dfed;border-radius:10px;min-height:44px;background:#fff;color:var(--ink);font:inherit;padding:0 8px;text-overflow:ellipsis}
+#hits{font-size:.83rem;margin-bottom:6px}
+.searchDialog #matches{max-height:min(51dvh,calc(84dvh - 250px));min-height:106px}
+.loadMore{margin:12px 0}
+@media(max-width:440px){
+  .sourceFilters{gap:6px;grid-template-columns:minmax(0,1fr) 120px}
+  .sourceFilters select{padding:0 4px;font-size:1rem}
+  .searchField input::placeholder{font-size:.87rem}
+}
+#matches .entryText b,#matches .entryText small{white-space:normal;overflow-wrap:anywhere}
+#matches .row+.row{border-top:1px solid #edf1f8}
+#matches .entry{padding:8px 5px}
+.sourceFilters select:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
