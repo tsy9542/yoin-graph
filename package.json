@@ -1,12 +1,13 @@
 {
   "name": "yoin-graph",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
-    "test": "node --test",
+    "test": "node --test && python3 -m unittest discover -s tests && python3 tools/yoin_db.py --check",
+    "db": "python3 tools/yoin_db.py",
     "audit:release": "node tools/release-audit.mjs",
     "coverage": "node tools/coverage.mjs",
     "graph": "node tools/network.mjs",

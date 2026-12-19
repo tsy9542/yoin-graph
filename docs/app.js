@@ -1,5 +1,5 @@
 import {tr,t,lang,title,titleLang,labels,methodLink,languageSelect,languageChange} from './locale.js'
-import {newsCard,forWork,areas,inRegion,checked} from './news.js'
+import {newsCard,forWork,areas,inRegion,checked,downloadEvent} from './news.js'
 import {intro,hasIntro} from './intro.js'
 import {positions,edgesFor} from './map.js'
 import {affinity} from './feedback.js'
@@ -283,9 +283,10 @@ function renderDetail(){
     ${m?`<strong>${t('排序','スコア','Score')} ${scoreLabel(m.score)}</strong>`:''}</div>
     <p class="note">${html(intro(w))}</p>
     ${hasIntro(w)?'':`<details class="readSource"><summary>${t('','繁体字中国語のあらすじ','Read synopsis in Chinese')}</summary><p lang="zh-Hant">${html(w.note)}</p></details>`}
+    <details class="workNews references"><summary>${t('作品來源與網絡數據','出典とネットワーク情報','Sources and graph data')}</summary>
     ${sourceLinks(w)}
     <div class="metaLine"><button class="groupName" data-act="group" data-id="${n.group}">${dot(w)}${html(groupTitle(n.group))}</button>
-    <button class="textBtn" data-act="stats" data-id="${w.id}">${t('橋接排名','橋渡し順位','Bridge rank')} #${bridges.indexOf(w)+1}</button></div>
+    <button class="textBtn" data-act="stats" data-id="${w.id}">${t('橋接排名','橋渡し順位','Bridge rank')} #${bridges.indexOf(w)+1}</button></div></details>
     ${related.length?`<details class="workNews"><summary>${icon('calendar')}${tr('近期消息')} · ${related.length}<small>${areas()[related[0].region]}　${related[0].date}</small></summary>${related.map(n=>newsCard(n)).join('')}<button class="textBtn" data-act="news">${t('各地活動與新作','イベント・新作一覧','All news')} →</button></details>`:''}
     ${isRoot&&second?`<div class="second"><div class="between"><button data-act="swap" title="${t('交換起點','起点を交換','Swap')}">＋ ${html(title(second))}</button>${symbol('unpair','close','移除第二部')}</div>
     <div class="between"><button class="textBtn" data-act="pair">${t('更換第二部','2作品目を変更','Replace')}</button><button class="textBtn" data-act="path">${t('查看最短路徑','最短経路を見る','Shortest path')}</button></div></div>`:''}
@@ -313,7 +314,7 @@ function renderChrome(){
   $('.adjust span').textContent=tr(editing?'完成':'調整視野')
   $('#language').innerHTML=languageSelect()
   languageChange($('.language'),()=>{toggleFilters(false);renderChrome();render();$('.language').focus({preventScroll:true})})
-  $('#footer').innerHTML=`<button data-act="about">${t('操作與授權','ヘルプ','Help')}</button>${methodLink()}<button data-act="news">${tr('近期消息')}</button><button class="mobileGroups" data-act="groups">${tr('作品社群')}</button><a href="https://github.com/tsy9542/yoin-graph" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
+  $('#footer').innerHTML=`<button data-act="about">${t('操作與授權','ヘルプ','Help')}</button>${methodLink()}<button data-act="news">${tr('近期消息')}</button><button class="mobileGroups" data-act="shuffle">${tr('隨機探索')}</button><button class="mobileGroups" data-act="groups">${tr('作品社群')}</button><a href="https://github.com/tsy9542/yoin-graph" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
 }
 
 function render(){
@@ -467,11 +468,26 @@ function path(){
   openDialog(t('兩部作品之間的路徑','2作品をつなぐ経路','Shortest path'),series.length?`<p class="muted">${series.length-1} ${t('步 · 等長路徑僅顯示其中一條','ステップ · 最短経路の一例','steps · one shortest path')}</p>
     ${series.map((w,i)=>(i?`<p class="via">↓ ${html(labels(compare(series[i-1],w).shared))}</p>`:'')+row(w)).join('')}`:t('無路徑','経路なし','No path'))
 }
-function showNews(region=''){
+function showNews(){
   const choices={'':t('全部','すべて','All'),...areas()}
-  openDialog(tr('近期消息'),`<div class="regions">${Object.entries(choices).map(([key,v])=>`<button data-act="region" data-id="${key}" aria-pressed="${region===key}">${v}</button>`).join('')}</div>
-    <p class="muted">${t('編輯選錄，依活動當地日期。場次、休館與異動請看來源。查核於','現地の日付です。休館・変更は公式情報をご確認ください。確認日','Selected updates in local dates. Check sources for closures or changes. Reviewed')} ${checked}</p>
-    ${inRegion(region).map(n=>newsCard(n,byId)).join('')}`,'newsDialog')
+  openDialog(tr('近期消息'),`<div class="regions">${Object.entries(choices).map(([key,v])=>`<button data-act="region" data-id="${key}" aria-pressed="${!key}">${v}</button>`).join('')}</div>
+    <div class="newsOptions">
+      <label><input type="checkbox" id="onlySaved">${t('只看我的收藏','保存済みのみ','Saved only')}</label>
+      <label><input type="checkbox" id="archive">${t('顯示歷史消息','過去も表示','Include past')}</label>
+    </div>
+    <p class="muted">${t('最近收錄','最終更新','Latest edition')} ${checked} · ${t('日期以當地為準，休館日與異動請見官方公告。','現地の日付です。休館・変更は公式情報をご確認ください。','Local dates. Check the source for closures or changes.')}</p>
+    <div id="newsCount" class="sr" role="status"></div><div id="bulletins"></div>`,'newsDialog')
+  for(const input of modal.querySelectorAll('input'))input.onchange=()=>newsResults()
+  newsResults('')
+}
+function newsResults(region=$('.regions [aria-pressed=true]').dataset.id){
+  for(const btn of modal.querySelectorAll('.regions button'))btn.setAttribute('aria-pressed',String(region===btn.dataset.id))
+  const saved=$('#onlySaved').checked?data.saved:null
+  const items=inRegion(region,{saved,when:$('#archive').checked?'all':'recent'})
+  $('#newsCount').textContent=items.length+t(' 筆消息',' 件',' updates')
+  const empty=saved&&!saved.length?t('在作品標題旁點書籤，這裡就會顯示該作品的消息。','作品名の横のしおりで保存すると、ここにお知らせが表示されます。','Bookmark a title to see its updates here.'):
+    t('這個條件下暫無消息。試試其他地區或顯示歷史消息。','該当するお知らせはありません。地域や期間を変更してください。','No matching news. Try another region or include past items.')
+  paged($('#bulletins'),items,n=>newsCard(n,byId),empty,12)
 }
 function preferences(){
   const list=Object.keys(data.votes).filter(id=>byId.has(id))
@@ -525,6 +541,7 @@ function about(){
     <p>${catalog.length} ${t('個系列。分類、漫畫標記與短評為本站編輯判斷。譯名依地區而異。來源連結不代表當地供應或獨家權。','作品。分類やマンガの有無は編集上の判断です。翻訳名・配信状況は地域により異なります。','series. Categories and manga flags are editorial. Titles and availability vary by region. Links do not imply exclusivity.')}</p>
     <p>${t('延伸目錄取自','追加データの出典','Extended catalog by')} <a href="https://github.com/bangumi-data/bangumi-data/tree/111b53de5a5848552bb87ee8cd3f5229317e5fd4" target="_blank" rel="noopener noreferrer">bangumi-data contributors</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · ${t('經選錄、合併及繁體轉換。','選定・統合・繁体字変換。','Selected, grouped and converted to Traditional Chinese.')}</p>
     <p>${t('搜尋與偏好在瀏覽器處理。同一網域的其他頁面可能讀取本機片單與偏好。分享只帶作品代號。','検索と好みの処理はブラウザ内です。同一オリジンのページは保存情報を読める場合があります。共有するのは作品IDだけです。','Search and personalization run locally. Other pages on the same origin may read stored choices. Shared links carry title IDs only.')}</p>
+    <p>${t('字體授權','フォントライセンス','Fonts')} · <a href="./fonts/Noto-OFL.txt" target="_blank" rel="noopener noreferrer">Noto CJK</a> / <a href="./fonts/Outfit-OFL.txt" target="_blank" rel="noopener noreferrer">Outfit</a> · SIL OFL 1.1</p>
     <a href="https://github.com/tsy9542/yoin-graph/issues" target="_blank" rel="noopener noreferrer">${t('勘誤與權利聯繫','訂正・権利のご連絡','Corrections and rights')} ↗</a>
   </article>`)
 }
@@ -555,7 +572,7 @@ const actions={
   plus:()=>{if(touchLayout.matches&&!editing)return;zoom(.25)},
   minus:()=>{if(touchLayout.matches&&!editing)return;zoom(-.25)},
   expandMap:()=>{scale=nextOverview().level;dx=dy=0;drawGraph()},
-  news:()=>showNews(),region:showNews,
+  news:showNews,region:newsResults,calendar:downloadEvent,
   fit:resetView,about,share,groups,group,stats,path,preferences,
   pair:()=>openSearch(true),add:id=>navigate(seed,byId.get(id)),
   unpair:()=>navigate(seed),swap:()=>navigate(second,seed),

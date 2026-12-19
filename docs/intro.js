@@ -1,5 +1,8 @@
 // Editorial copy keyed by stable identifiers. No external requests.
 export const translated={
+  "deathnote":["名前を書くと人が死ぬノートを拾った高校生・夜神月。正義を自らの手で決め始めた彼に、謎の探偵Lが迫る。","A notebook gives student Light Yagami the power to kill with a name. As he sets out to dispense justice, an elusive detective called L begins to close in."],
+  "hero":["ヒーローに憧れる緑谷出久に、生まれつき超常能力「個性」はない。それでも、助けを求める誰かを前にすると体が先に動く。","Izuku dreams of being a hero in a world full of superpowers. He has none of his own, but his first impulse is still to run toward someone in trouble."],
+  "chiikawa":["ちいかわとハチワレ、うさぎ。おいしいものを分け合う日もあれば、草むしりや討伐の仕事に出かける日も。","Chiikawa, Hachiware and Usagi share snacks and tackle odd jobs. Some days call for weeding, others for a monster hunt."],
   "bgm-621108":["明治時代。命を守るため、令嬢の紗都子は殺し屋の進平に結婚を申し込む。時間稼ぎのはずの一言を、彼は本気で受け止める。","In Meiji Japan, Satoko proposes to the assassin sent to kill her. She needs time. Shinpei takes her at her word."],
   "frieren":["魔王を倒したあと、エルフの魔法使いはかつての仲間と過ごした短い旅の意味を探し始める。","After the great quest, an elf retraces a journey that seemed brief to her but lasted much of her friends’ lives."],
   "fool-night":["太陽のない世界で、酸素を生むために人を植物に変える技術が生まれた。貧しい青年にとって、その選択には値段がついている。","In a world without sunlight, people can be turned into plants to produce oxygen. For one young man, that choice comes with a price."],

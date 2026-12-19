@@ -1,0 +1,375 @@
+[
+  {
+    "key": "jjk-visual",
+    "type": "notice",
+    "region": "JP",
+    "date": "2026-08-29",
+    "end": "",
+    "zh": "咒術迴戰第四季公開首波視覺消息",
+    "ja": "呪術廻戦 第4期のビジュアル公開",
+    "en": "Jujutsu Kaisen season four visual unveiled",
+    "source": "Jujutsu Kaisen",
+    "url": "https://jujutsukaisen.jp/news/20260829_01.php",
+    "verified": "2026-12-19",
+    "ids": [
+      "jjk"
+    ]
+  },
+  {
+    "key": "firefly-tv",
+    "type": "release",
+    "region": "JP",
+    "date": "2026-10-09",
+    "end": "",
+    "zh": "螢火蟲的出嫁電視動畫於日本開播",
+    "ja": "ホタルの嫁入り TVアニメ放送開始",
+    "en": "Firefly Wedding TV anime premiered in Japan",
+    "source": "Hotaru",
+    "url": "https://hotaru-anime.com/onair/",
+    "verified": "2026-12-19",
+    "ids": [
+      "bgm-621108"
+    ]
+  },
+  {
+    "key": "haikyu-mori",
+    "type": "exhibit",
+    "region": "JP",
+    "date": "2026-10-30",
+    "end": "2027-01-11",
+    "zh": "排球少年!! 原畫展「挑戰者們」｜東京・森藝術中心畫廊",
+    "ja": "ハイキュー!! 原画展「挑戦者たち」｜東京・森アーツセンターギャラリー",
+    "en": "Haikyu!! original art exhibition · Mori Arts Center Gallery, Tokyo",
+    "source": "Haikyu!!",
+    "url": "https://haikyu-challengers-ex.com/",
+    "verified": "2026-12-19",
+    "ids": [
+      "haikyu"
+    ]
+  },
+  {
+    "key": "fool-night-web",
+    "type": "release",
+    "region": "WW",
+    "date": "2026-11-26",
+    "end": "",
+    "zh": "愚者之夜動畫全 12 話於 Netflix 推出",
+    "ja": "フールナイト 全12話がNetflixで配信開始",
+    "en": "All 12 episodes of Fool Night released on Netflix",
+    "source": "Fool Night",
+    "url": "https://www.foolnight.com/news/detail.php?id=29361",
+    "verified": "2026-12-19",
+    "ids": [
+      "fool-night"
+    ]
+  },
+  {
+    "key": "jjk-duex",
+    "type": "exhibit",
+    "region": "KR",
+    "date": "2026-12-04",
+    "end": "2027-02-28",
+    "zh": "咒術迴戰動畫展｜首爾・弘大 DUEX",
+    "ja": "呪術廻戦 アニメーション展｜ソウル・弘大 DUEX",
+    "en": "Jujutsu Kaisen exhibition · DUEX Hongdae, Seoul",
+    "source": "DUEX",
+    "url": "https://www.duex.co.kr/43/48",
+    "verified": "2026-12-19",
+    "ids": [
+      "jjk"
+    ]
+  },
+  {
+    "key": "muse-dream",
+    "type": "popup",
+    "region": "TW",
+    "date": "2026-12-10",
+    "end": "2027-01-17",
+    "zh": "木棉花多部作品聯合快閃店｜高雄・夢時代 8 樓",
+    "ja": "木棉花 合同ポップアップ｜高雄・夢時代 8階",
+    "en": "Muse multi-series pop-up · Dream Mall 8F, Kaohsiung",
+    "source": "CCPA",
+    "url": "https://www.ccpa.org.tw/ccpa/data.php?id=835",
+    "verified": "2026-12-19",
+    "ids": [
+      "frieren",
+      "yomi",
+      "hunter",
+      "fullmetal",
+      "slime",
+      "bachi"
+    ]
+  },
+  {
+    "key": "apothecary-film",
+    "type": "cinema",
+    "region": "JP",
+    "date": "2026-12-11",
+    "end": "",
+    "zh": "藥師少女的獨語劇場版《亡妃の秘宝》日本上映",
+    "ja": "劇場版 薬屋のひとりごと「亡妃の秘宝」日本公開",
+    "en": "The Apothecary Diaries film 亡妃の秘宝 · Japanese theatrical release",
+    "source": "Kusuriya",
+    "url": "https://kusuriyanohitorigoto.jp/news/2520/",
+    "verified": "2026-12-19",
+    "ids": [
+      "apothecary"
+    ]
+  },
+  {
+    "key": "chiikawa-clinic",
+    "type": "popup",
+    "region": "TW",
+    "date": "2026-12-18",
+    "end": "2027-01-10",
+    "zh": "吉伊卡哇 Chiikawa Clinic 快閃店｜台北華山",
+    "ja": "ちいかわクリニック ポップアップ｜台北・華山",
+    "en": "Chiikawa Clinic pop-up · Huashan, Taipei",
+    "source": "Huashan 1914",
+    "url": "https://www.huashan1914.com/exhibition/%E3%80%8CChiikawa%20Clinic%E3%80%8D%E8%8F%AF%E5%B1%B1%E5%BF%AB%E9%96%83%E5%BA%97",
+    "verified": "2026-12-19",
+    "ids": [
+      "chiikawa"
+    ]
+  },
+  {
+    "key": "deathnote-huashan",
+    "type": "exhibit",
+    "region": "TW",
+    "date": "2026-12-19",
+    "end": "2027-04-06",
+    "zh": "死亡筆記本「正義的對決」沉浸體驗展｜台北華山西一館，2/5 休館",
+    "ja": "DEATH NOTE 体験展｜台北・華山 西1館、2/5休館",
+    "en": "Death Note immersive exhibition · Huashan West 1, Taipei, closed Feb 5",
+    "source": "Huashan 1914",
+    "url": "https://www.huashan1914.com/exhibition/%E6%AD%BB%E4%BA%A1%E7%AD%86%E8%A8%98%E6%9C%AC%E3%80%90%E6%AD%A3%E7%BE%A9%E7%9A%84%E5%B0%8D%E6%B1%BA%E3%80%91%E6%B2%89%E6%B5%B8%E9%AB%94%E9%A9%97%E5%B1%95",
+    "verified": "2026-12-19",
+    "ids": [
+      "deathnote"
+    ]
+  },
+  {
+    "key": "frieren-animate",
+    "type": "popup",
+    "region": "JP",
+    "date": "2026-12-19",
+    "end": "2027-01-11",
+    "zh": "葬送的芙莉蓮「對峙」主題活動｜日本 animate 門市與網店",
+    "ja": "葬送のフリーレン フェア「対峙」｜アニメイト店舗・通販",
+    "en": "Frieren “Confrontation” fair · Animate Japan stores and online",
+    "source": "Frieren",
+    "url": "https://frieren-anime.jp/news/6334/",
+    "verified": "2026-12-19",
+    "ids": [
+      "frieren"
+    ]
+  },
+  {
+    "key": "hero-jf2027",
+    "type": "live",
+    "region": "JP",
+    "date": "2026-12-19",
+    "end": "2026-12-20",
+    "zh": "我的英雄學院參展 Jump Festa 2027｜千葉・幕張展覽館",
+    "ja": "僕のヒーローアカデミア ジャンプフェスタ2027｜千葉・幕張メッセ",
+    "en": "My Hero Academia at Jump Festa 2027 · Makuhari Messe, Chiba",
+    "source": "Heroaca",
+    "url": "https://heroaca.com/jf2027/",
+    "verified": "2026-12-19",
+    "ids": [
+      "hero"
+    ]
+  },
+  {
+    "key": "spy-jf",
+    "type": "live",
+    "region": "JP",
+    "date": "2026-12-19",
+    "end": "2026-12-20",
+    "zh": "SPY×FAMILY 參展 Jump Festa 2027｜千葉・幕張展覽館",
+    "ja": "SPY×FAMILY ジャンプフェスタ2027｜千葉・幕張メッセ",
+    "en": "SPY×FAMILY at Jump Festa 2027 · Makuhari Messe, Chiba",
+    "source": "SPY×FAMILY",
+    "url": "https://spy-family.net/tvseries/jf2027/",
+    "verified": "2026-12-19",
+    "ids": [
+      "spy"
+    ]
+  },
+  {
+    "key": "dandadan-huashan",
+    "type": "exhibit",
+    "region": "TW",
+    "date": "2026-12-25",
+    "end": "2027-04-06",
+    "zh": "膽大黨 Animation Works 展｜台北華山東 2A、2B 館，2/5 休館",
+    "ja": "ダンダダン Animation Works展｜台北・華山 東2A・2B、2/5休館",
+    "en": "DAN DA DAN Animation Works · Huashan, Taipei, East 2A & 2B, closed Feb 5",
+    "source": "Huashan 1914",
+    "url": "https://www.huashan1914.com/exhibition/DAN%20DA%20DAN",
+    "verified": "2026-12-19",
+    "ids": [
+      "dandadan"
+    ]
+  },
+  {
+    "key": "attack-songshan",
+    "type": "popup",
+    "region": "TW",
+    "date": "2026-12-30",
+    "end": "2027-03-01",
+    "zh": "進擊的巨人 The Final Season 快閃店｜台北・松山文創園區",
+    "ja": "進撃の巨人 The Final Season ポップアップ｜台北・松山文創園区",
+    "en": "Attack on Titan The Final Season pop-up · Songshan Cultural Park, Taipei",
+    "source": "SCCP",
+    "url": "https://www.songshanculturalpark.org/exhibition/activity/03e40c55-b1d3-468b-8ae8-aba3cba1840e",
+    "verified": "2026-12-19",
+    "ids": [
+      "attack"
+    ]
+  },
+  {
+    "key": "firefly-drama",
+    "type": "release",
+    "region": "JP",
+    "date": "2027",
+    "end": "",
+    "zh": "螢火蟲的出嫁宣布改編真人版，預計於富士電視台播出",
+    "ja": "ホタルの嫁入り フジテレビ系で実写化決定",
+    "en": "Firefly Wedding live-action adaptation announced for Fuji TV",
+    "source": "Hotaru",
+    "url": "https://hotaru-anime.com/news/187/",
+    "verified": "2026-12-19",
+    "ids": [
+      "bgm-621108"
+    ]
+  },
+  {
+    "key": "haikyu-film",
+    "type": "cinema",
+    "region": "JP",
+    "date": "2027",
+    "end": "",
+    "zh": "排球少年!! 劇場版《VS 小さな巨人》預定上映",
+    "ja": "劇場版ハイキュー!! VS 小さな巨人 公開予定",
+    "en": "Haikyu!! VS the Little Giant · planned theatrical release",
+    "source": "Haikyu!!",
+    "url": "https://haikyu.jp/news/5693/",
+    "verified": "2026-12-19",
+    "ids": [
+      "haikyu"
+    ]
+  },
+  {
+    "key": "hero-10-tokyo",
+    "type": "exhibit",
+    "region": "JP",
+    "date": "2027-01-08",
+    "end": "2027-02-07",
+    "zh": "我的英雄學院動畫十週年展 OUR HERO｜東京",
+    "ja": "僕のヒーローアカデミア アニメ10周年展 OUR HERO｜東京",
+    "en": "My Hero Academia 10th anniversary exhibition OUR HERO · Tokyo",
+    "source": "OUR HERO",
+    "url": "https://heroaca-anime-10th-ex.com/information-tokyo",
+    "verified": "2026-12-19",
+    "ids": [
+      "hero"
+    ]
+  },
+  {
+    "key": "conan-numazu",
+    "type": "exhibit",
+    "region": "JP",
+    "date": "2027-01-16",
+    "end": "2027-02-14",
+    "zh": "名偵探柯南動畫 30 週年展｜靜岡・沼津",
+    "ja": "名探偵コナン 放送30周年記念展｜静岡・沼津",
+    "en": "Detective Conan 30th anniversary exhibition · Numazu, Shizuoka",
+    "source": "Numazu (PDF)",
+    "url": "https://www.city.numazu.shizuoka.jp/shisei/pr/press/pdf/2026/20261207_1.pdf",
+    "verified": "2026-12-19",
+    "ids": [
+      "conan"
+    ]
+  },
+  {
+    "key": "onepiece-new",
+    "type": "release",
+    "region": "WW",
+    "date": "2027-02-04",
+    "end": "",
+    "zh": "新版動畫 THE ONE PIECE 預定於 Netflix 上線",
+    "ja": "新作アニメ THE ONE PIECE がNetflixで配信予定",
+    "en": "THE ONE PIECE anime remake premieres on Netflix",
+    "source": "Netflix Tudum",
+    "url": "https://www.netflix.com/tudum/articles/the-one-piece-release-date",
+    "verified": "2026-12-19",
+    "ids": [
+      "onepiece"
+    ]
+  },
+  {
+    "key": "bachi-tv",
+    "type": "release",
+    "region": "JP",
+    "date": "2027-04",
+    "end": "",
+    "zh": "神樂鉢電視動畫化，預定 4 月開播",
+    "ja": "カグラバチ TVアニメ化、4月放送予定",
+    "en": "Kagurabachi TV adaptation scheduled for April",
+    "source": "Shonen Jump",
+    "url": "https://sp.shonenjump.com/j/rensai/kagurabachi/",
+    "verified": "2026-12-19",
+    "ids": [
+      "bachi"
+    ]
+  },
+  {
+    "key": "conan-film",
+    "type": "cinema",
+    "region": "JP",
+    "date": "2027-04-16",
+    "end": "",
+    "zh": "名偵探柯南劇場版《ふたりの名探偵》日本上映日",
+    "ja": "劇場版 名探偵コナン ふたりの名探偵 公開日",
+    "en": "Detective Conan · Japanese theatrical release of ふたりの名探偵",
+    "source": "Conan Movie",
+    "url": "https://www.conan-movie.jp/2027/index.html",
+    "verified": "2026-12-19",
+    "ids": [
+      "conan"
+    ]
+  },
+  {
+    "key": "frieren-s3",
+    "type": "release",
+    "region": "JP",
+    "date": "2027-10",
+    "end": "",
+    "zh": "葬送的芙莉蓮第三季預定 10 月播出",
+    "ja": "葬送のフリーレン 第3期は10月放送予定",
+    "en": "Frieren season three scheduled for October",
+    "source": "Frieren",
+    "url": "https://frieren-anime.jp/news/5417/",
+    "verified": "2026-12-19",
+    "ids": [
+      "frieren"
+    ]
+  },
+  {
+    "key": "jjk-season4",
+    "type": "release",
+    "region": "JP",
+    "date": "2027-10",
+    "end": "",
+    "zh": "咒術迴戰第四季「死滅迴游 後篇」預定 10 月開播",
+    "ja": "呪術廻戦 第4期「死滅回游 後編」10月放送予定",
+    "en": "Jujutsu Kaisen season four · Culling Game Part 2 scheduled for October",
+    "source": "Jujutsu Kaisen",
+    "url": "https://jujutsukaisen.jp/news/20261219_01.php",
+    "verified": "2026-12-19",
+    "ids": [
+      "jjk"
+    ]
+  }
+]

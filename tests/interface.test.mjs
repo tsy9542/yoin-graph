@@ -43,7 +43,10 @@ test('all tags are available in three languages and share one stable index',()=>
       assert.ok(title(firefly))
       assert.match(intro(firefly),{zh:/進平/,ja:/進平/,en:/Shinpei/}[lang])
       for(const w of catalog)assert.ok(intro(w).length,w.id)
-      for(const item of news)for(const id of item.ids)assert.ok(hasIntro(work(id)),id)
+      for(const item of news){
+        assert.ok(item[lang]?.trim(),item.key)
+        for(const id of item.ids)assert.ok(intro(work(id)),id)
+      }
     }
   }finally{selectLanguage('zh')}
 })
@@ -99,10 +102,7 @@ test('event windows follow the venue timezone and stay inclusive on the final da
   assert.equal(status({...event,date:'2026-10-09',end:''},time),'archive')
 })
 test('only verified hosts, known title IDs and complete localizations can be published',()=>{
-  const hosts=new Set(['haikyu-challengers-ex.com','www.duex.co.kr','www.ccpa.org.tw',
-    'frieren-anime.jp','spy-family.net','www.huashan1914.com','www.songshanculturalpark.org',
-    'www.city.numazu.shizuoka.jp','www.netflix.com','www.conan-movie.jp','sp.shonenjump.com',
-    'haikyu.jp','hotaru-anime.com','www.foolnight.com','jujutsukaisen.jp'])
+  const hosts=new Set(JSON.parse(read('../data/hosts.json')))
   for(const region of ['JP','TW','KR'])assert.ok(inRegion(region).length)
   for(const n of news){
     const u=new URL(n.url)

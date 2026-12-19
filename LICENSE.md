@@ -17,4 +17,8 @@
 
 ## 網站短介、消息與字型
 
-本站的原創短介、譯文與消息標題分開保存。上述放送資料的授權範圍不延伸到這些文案或外部公告的文字、圖片、票券及其他內容。消息只摘錄日期、地點等必要事實並附來源。頁首標誌使用文字描邊，日文優先選取讀者裝置的本機字型。沒有附帶、下載或轉授權筑紫AMゴシック字檔。若要改用網頁字型服務，請另行確認[官方供應方案](https://fontplus.jp/font-list/tsukuamgothiclstd-b)對指定網域及使用方式的適用條件。
+本站的原創短介、譯文與消息標題分開保存。上述放送資料的授權範圍不延伸到這些文案或外部公告的文字、圖片、票券及其他內容。消息只摘錄日期、地點等必要事實並附來源。[作品索引](data/titles.tsv)與離線資料庫中的 bangumi-data 衍生欄位同樣保留上方出處、改編說明及 CC BY 4.0 授權。
+
+## 隨站提供的網頁字型
+
+[Noto Sans CJK TC / JP 與 Noto Serif CJK TC](https://github.com/notofonts/noto-cjk) 及 [Outfit](https://github.com/google/fonts/tree/main/ofl/outfit) 依 SIL Open Font License 1.1 提供。此授權允許商用與符合條件的再散布。各檔經裁切、重新命名與 WOFF2 壓縮，分別為 YoinText、YoinJapanese、YoinDisplay、YoinLatin。完整版權和條款隨附於 [Noto-OFL.txt](docs/fonts/Noto-OFL.txt) 與 [Outfit-OFL.txt](docs/fonts/Outfit-OFL.txt)。再散布請保留授權和版權，字型不得單獨販售。修改版沿用 OFL，網站的其他內容各依原授權處理。筑紫 AM ゴシック 僅在裝置已有時作為日文候補，專案未散布該商業字型。

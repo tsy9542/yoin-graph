@@ -17,12 +17,14 @@
 
 [用《螢火蟲的出嫁》試算](https://tsy9542.github.io/yoin-graph/methods.html?lang=zh#bgm-621108+bgm-460657) · [近期消息](https://tsy9542.github.io/yoin-graph/?news=1) · [日本語](https://tsy9542.github.io/yoin-graph/?lang=ja) · [English](https://tsy9542.github.io/yoin-graph/?lang=en)
 
-## 四條試走路線
+## 五條試走路線
 
 1. **同一部作品，兩種心情**。搜尋「芙莉蓮」，選「冒險」會找到《迷宮飯》。換成「告別」再點《紫羅蘭永恆花園》，可對照共同標籤、不同元素、氛圍與語意分數。按「從這部繼續探索」即可換起點。
 2. **找兩部作品的交集**。加入《紫羅蘭永恆花園》作第二部。預設綜合模式下，前幾名是《給不滅的你》《未聞花名》《朝花夕誓》。點任一部看兩份對照。切換「氛圍」會加重情緒標籤。
 3. **跨類型找新方向**。開啟[芙莉蓮 × 排球少年!!](https://tsy9542.github.io/yoin-graph/#frieren+haikyu)，選「查看最短路徑」，這版經過《未聞花名》《魔法水果籃》《Orange 橘色奇蹟》和《Free! 男子游泳部》，共五步。擴充目錄後，前五名鄰居與最短路徑都可能改變。每一步都標出共同元素。點「作品社群」也能從其他群組和橋接作品開始。
 4. **從平台找題材**。搜尋「Netflix 科幻」，或在「所有來源」選 Netflix，再輸入「科幻」。點[《愚者之夜》](https://tsy9542.github.io/yoin-graph/#fool-night)看《來自新世界》與《PLUTO 冥王》的推薦理由。也能以 Fool Night、フールナイト 或安田佳澄搜尋。
+
+5. **追蹤展期**。在[《死亡筆記本》](https://tsy9542.github.io/yoin-graph/#deathnote)旁按書籤，開啟「近期消息」選台灣並勾選「只看我的收藏」。確認來源與展期後，點「加入行事曆」下載 .ics 檔。
 
 可在清單查看完整結果，篩選媒體、隱藏看過、收藏或複製連結。按 / 叫出搜尋，向下鍵移到第一筆，Enter 開啟首筆，Esc 關閉視窗。手機單指可上下捲頁。點節點會先選取，按「查看」才捲到解說。按「調整視野」才顯示圖內縮放鍵，放大後可拖動背景。按「完成」會解除放大，圓點總覽可保留。瀏覽器雙指縮放仍可使用。長片名在圖上會縮略，選取後可看全文。
 
@@ -32,7 +34,7 @@
 
 ~~~mermaid
 flowchart TD
-  subgraph A["維護端 · Node.js"]
+  subgraph A["維護端 · Node.js、Python、SQLite"]
     Q["指定 Wikidata QID"] --> I["選用的名稱匯入"]
     I --> R["本機待審區"]
     R --> V{"來源與欄位核對"}
@@ -41,7 +43,9 @@ flowchart TD
     V -->|通過| C["系列目錄與參考連結"]
     V -->|待釐清| X["保留在站外"]
     C --> N["離線建圖與向量化"]
-    C --> T["回歸測試"]
+    C --> M["SQLite 匯入與檢查"]
+    N --> M
+    M --> T["回歸測試"]
     N --> T
   end
   T -->|通過後提交| P["GitHub Pages · main /docs"]
@@ -68,6 +72,7 @@ flowchart TD
 | [locale.js](docs/locale.js) · [intro.js](docs/intro.js) · [notes.js](docs/notes.js) | 三語介面、作品短介、搜尋同義詞與譯文 |
 | [map.js](docs/map.js) | 依畫面算可見節點和座標，再計算連線、相對寬度與透明度 |
 | [methods.js](docs/methods.js) | 從頁尾另開試算頁，共用正式單側分數函式與參考文獻 |
+| [SQLite 建置](tools/yoin_db.py) · [消息資料](data/events.json) | 管理系列與消息，查核日期、來源和外鍵，輸出網頁模組 |
 | [news.js](docs/news.js) | 以穩定代號對應公開消息、來源、地區與有效期間 |
 | [feedback.js](docs/feedback.js) | 即時偏好與有界的排序調整 |
 | [train.js](docs/train.js) · [preference.js](docs/preference.js) | 背景執行緒（Web Worker）與兩層圖卷積網路 |
@@ -159,30 +164,86 @@ flowchart TD
 
 全站 3,044 個系列各有一則繁中短介。延伸的 2,434 則以穩定的數字代號對應 [notes.js](docs/notes.js)，與放送年和媒體形式分開。短介取人物、設定或故事開端，避免透露結局。題材判斷和無劇透的界線仍值得逐筆核對。補充標籤放在 [topics.js](docs/topics.js) 的 corrections，覆寫原分類的整組標籤。修改後需重新建圖。改寫延伸短介或譯文不會改變分數。
 
-介面、說明頁、消息、全部標籤有繁中、日文與英文。53 個系列另有完整日英短介，其餘顯示翻譯過的主題和氛圍，讀者可展開繁中原文。片名依序使用繁中顯示名、日文原名或可用的拉丁字母別稱，缺少英文時保留原名。別稱可能是羅馬拼音。切換語言沿用作品、片單及偏好代號。首次造訪採繁體中文，網址 lang 參數優先於瀏覽器儲存的語系。分享地圖只複製作品代號。
+介面、說明頁、消息、全部標籤有繁中、日文與英文。56 個系列另有完整日英短介，其餘顯示翻譯過的主題和氛圍，讀者可展開繁中原文。片名依序使用繁中顯示名、日文原名或可用的拉丁字母別稱，缺少英文時保留原名。別稱可能是羅馬拼音。切換語言沿用作品、片單及偏好代號。首次造訪採繁體中文，網址 lang 參數優先於瀏覽器儲存的語系。分享地圖只複製作品代號。
 
-日文文字優先要求裝置已安裝的筑紫AMゴシック，依序可退回 Hiragino、Yu Gothic、Noto Sans JP 與系統字型。標誌用可選取文字與 CSS 描邊，高對比時回到實心。專案沒有商用字檔、遠端字型程式或金鑰。[FONTPLUS 的供應頁](https://fontplus.jp/font-list/tsukuamgothiclstd-b)提供字型規格。若需跨裝置一致，先確認網域與網頁使用授權，再評估字型載入來源與隱私政策。
+### 字體與閱讀層次
 
-本版 [近期消息](docs/news.js) 選錄 17 則，對應 15 個系列。一場聯合快閃可以對應多個作品。日本、台灣、韓國依 Tokyo、Taipei、Seoul 的當地日判斷，全球項目以台北為顯示基準。展覽包含首尾兩日。單次上映、上線、開播和公告標註日期類型。只公布年份或月份時保留原精度。活動以官方或主辦方公告為準，休館、延期、票況仍須開啟來源確認。最後查核日是編目日期，沒有自動更新或保證涵蓋率。
+首頁保留一行「餘韻 yoin」。繁中標誌與主標題用 Noto Serif CJK TC 粗體，內文採 Noto Sans CJK TC，日文用 Noto Sans CJK JP。Outfit 可變字體負責拉丁字與數字。只有字標的 yoin 使用較粗字重、獨立字距、[文字描邊](https://developer.mozilla.org/en-US/docs/Web/CSS/-webkit-text-stroke)和[先描邊再填色](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/paint-order)。白色字面蓋住筆畫交疊處，留下外框。高對比環境或不支援的瀏覽器顯示實心字。桌機游標移入變實心，減少動態效果的設定會關閉此變化。
+
+排版參考 [AXIS Font](https://typeproject.com/fonts/axisfont/) 的字寬與留白、[東京科學大學](https://design-system.isct.ac.jp/ja/brand/elements/typography)的多語字體規劃，以及 [pixiv 招募網站](https://fontworks.co.jp/case/3219/)用明體與黑體區分閱讀層次的做法。字標、版面與程式在本專案獨立設計。僅使用內附授權的 [OFL 字型子集](docs/fonts)，不連線到外部字體服務。罕見字會使用裝置字體，筑紫 AM ゴシック 僅列為本機日文候補。
+
+### 每日查核與近期消息
+
+[近期消息](https://tsy9542.github.io/yoin-graph/?news=1) 在 2026-12-19 收錄 23 則，對應 19 個系列。勾選「只看我的收藏」可限縮到此裝置的片單。預設顯示進行中、即將登場與近 30 天的單次消息。逾期展覽可在「顯示歷史消息」找到。各地日期以 Tokyo、Taipei、Seoul 為準，全球消息使用台北時間。年份、月份只有原公告的精度。查核日代表該筆內容核對的日期，「最近收錄」顯示整批最新查核日。
+
+有確切日期的進行中或未來項目可下載 [iCalendar](https://datatracker.ietf.org/doc/html/rfc5545) 全天活動。結束日以展期最後一天加一日表示，UTF-8 每行最多 75 個位元組。此檔案不會自動同步改期、休館日或票況。只公告年、月的項目、一般公告與取消活動不提供匯出。
 
 ~~~mermaid
 flowchart TD
-  A["官方公告或場館頁"] --> B{"能辨認系列、地點與日期？"}
-  B -->|否| C["留待查證"]
-  B -->|是| D["記錄作品代號、日期精度及三語標題"]
-  D --> E{"來源網域與作品代號通過檢查？"}
-  E -->|否| C
-  E -->|是| F["發布靜態消息表"]
-  F --> G{"按活動時區判斷展期"}
-  G -->|尚未結束或單次消息| H["作品頁與地區列表"]
-  G -->|展期結束| I["僅保留於地區列表並標示已結束"]
+  A["每日排程 · 台北時間上午"] --> B["核對官方公告與場館頁"]
+  B --> C{"條件明確且有新資訊？"}
+  C -->|否| D["保留上版"]
+  C -->|是| E["整理三語短標、地區、作品代號和日期"]
+  E --> F["SQLite 交易與來源檢查"]
+  F --> G{"外鍵、唯一值、日期和匯出一致？"}
+  G -->|否| D
+  G -->|是| H["同一筆 Git 提交保存消息與網頁資料"]
+  H --> I["GitHub Pages 建置"]
+  I --> J["核對提交與部署狀態"]
 ~~~
 
-維護時到原始來源覆核，更新日期、三語短標及查核日。新主機需在測試加入審核名單。例見[東京原畫展](https://haikyu-challengers-ex.com/)、[《螢火蟲的出嫁》公告](https://hotaru-anime.com/news/187/)。不轉載海報、劇照、文章或標誌。作品頁缺少消息僅表示目前沒有符合的選錄。
+排程由維護者帳戶的 ChatGPT 定期任務執行，透過已授權的 GitHub 連線更新此專案。複製專案不會一併複製排程。排程只處理消息，不自動改寫作品目錄、推薦模型或允許來源。依 [hosts.json](data/hosts.json) 限定來源，優先核對近期展覽、快閃、影視發表及延期或取消公告。每筆保留原始出處，沒有經過確認的內容不發布。這是選錄，可能漏掉公告，網站也無法保證外部服務隨時可用。
+
+資料範例包括[華山展覽](https://www.huashan1914.com/exhibition/%E3%80%8CChiikawa%20Clinic%E3%80%8D%E8%8F%AF%E5%B1%B1%E5%BF%AB%E9%96%83%E5%BA%97)、[東京原畫展](https://haikyu-challengers-ex.com/)與[第四季播出公告](https://jujutsukaisen.jp/news/20261219_01.php)。只編寫事實摘要並提供原始連結。影片、文章、商標和海報等權利歸原權利人。確切場次、休館與票況請以官方資料為準。
+
+### SQLite 如何管理資料
+
+完整建置用 [snapshot.mjs](tools/snapshot.mjs) 取出可信任的本機目錄、標籤、譯文、參考來源、社群與圖快照，用 [yoin_db.py](tools/yoin_db.py) 建立本機 .cache/yoin.sqlite。這是可重建的管理資料庫，可直接用 SQLite 工具查詢。版本庫中的目錄、圖快照與 [events.json](data/events.json) 保存可檢閱的原始紀錄。直接改動本機資料庫會在下次建置被覆蓋。請透過下方批次指令更新公告，將變更保存在版本庫中。
+
+~~~mermaid
+erDiagram
+  COMMUNITY ||--o{ SERIES : groups
+  SERIES ||--o{ FACET : describes
+  SERIES ||--o{ SOURCE : references
+  SERIES ||--o{ EDGE : endpoint_a
+  SERIES ||--o{ EDGE : endpoint_b
+  SERIES ||--o{ EVENT_SERIES : appears_in
+  EVENT ||--|{ EVENT_SERIES : relates_to
+~~~
+
+| 表或檢視表 | 用途與限制 |
+| --- | --- |
+| series / community | 系列代號、標題、原名、年份、形式、短介、譯文、社群、中心性和向量。社群編號對應同一份圖快照 |
+| facet / source | 依種類索引題材、情節、氛圍、媒體與別稱。參考連結以作品、來源、網址組合識別 |
+| edge | 兩端皆指向系列，代號小者在前，每對只存一次。權重介於 0 和 1 之間，不含 0 |
+| event / event_series | 消息代號與網址分別唯一。聯合活動共用同一則，連結表保存系列與顯示順序 |
+| calendar / attribution | 查詢作品與消息的檢視表，以及來源和授權資料 |
+
+~~~sh
+# 完整匯入，更新本機資料庫、作品索引與網頁資料
+python3 tools/yoin_db.py
+python3 tools/yoin_db.py --check
+
+# 示例查詢。也能以圖形介面開啟資料庫
+sqlite3 .cache/yoin.sqlite "SELECT title, region, date, end, url FROM calendar WHERE series_id='frieren' ORDER BY date"
+~~~
+
+批次新增與更正時，準備一個 JSON 陣列，每列沿用 [events.json](data/events.json) 的完整欄位。新增項目給唯一 key，更新則保留原 key、地區與至少一個原作品，更新 verified 及事實內容。取消時用 cancelled，附官方取消公告。不同作品參加同一活動時共用一筆與一組 ids。來源網域異動需另外檢閱。
+
+~~~sh
+# 純 Python 快速路徑，只讀取版本化作品索引，不執行外部程式
+python3 tools/yoin_db.py --edition-only --apply batch.json
+python3 tools/yoin_db.py --edition-only --check
+git diff -- data/events.json docs/edition.js
+~~~
+
+快速路徑從 [titles.tsv](data/titles.tsv) 建立暫存 SQLite 索引，使用參數綁定匯入整批資料。若任何一列格式錯誤、參照不存在、網址重複或完整性檢查失敗，整批回滾。成功才從 SQL 查詢結果產生排序穩定的事件清單與 [edition.js](docs/edition.js)。各檔先在暫存目錄完成，逐檔取代，發布時合併為同一筆 Git 提交。此模式不會覆寫已有的完整資料庫。需要最新本機查詢結果時，重新跑完整匯入。
+
+網頁只載入靜態模組。使用者的片單、看過和偏好不會匯入資料庫。若要回復，將問題提交中的兩個資料檔一起還原到上一個已驗證版本，通過檢查後再提交，避免覆蓋其他人的程式變更。
 
 ### 如何查核來源與計算收錄量
 
-2026-12-19 從 610 個系列擴充到 3,044 個，新增 2,434 筆。每個系列都附至少一個參考頁，範圍包括片名頁、單集、卷冊、發行資料與公司目錄。核心目錄有本站短評。延伸目錄只顯示年份、形式及分類。參考頁可幫助辨認系列，無法逐一證明評語、標籤或所有版本。
+2026-12-19 從 610 個系列擴充到 3,044 個，新增 2,434 筆。每個系列都附至少一個參考頁，範圍包括片名頁、單集、卷冊、發行資料與公司目錄。核心目錄有本站短評。延伸目錄附短介、年份、形式及分類。參考頁可幫助辨認系列，無法逐一證明評語、標籤或所有版本。
 
 | 可篩選的來源 | 依來源計算的系列數 | 選錄規則 |
 | --- | --- | --- |
@@ -223,7 +284,7 @@ node tools/wikidata.mjs Q98642652 Q115792176
 - 只接受 1 至 20 個去重後的 QID。固定向 www.wikidata.org 發出一次 HTTPS 請求，指定 labels 與 info、繁中等五個語言代碼及 maxlag=5。拒絕重新導向，限制 12 秒及解壓後 512 KiB。
 - 檢查回應類型、項目、修訂編號、名稱長度與控制字元。限流、錯誤或批次內任一筆不合法即停止，遵守 Retry-After，不做自動重試。
 - 只將 ID、名稱、修訂版、來源、CC0 標示、待審狀態與擷取時間寫入被忽略的 .cache/。核對[漫畫](https://www.wikidata.org/wiki/Q98642652)及[動畫](https://www.wikidata.org/wiki/Q115792176)是否屬同一系列，再決定是否更新。保留欄位出處，禁止直接把外部字串拼成可執行程式。
-- 目前匯入測試使用模擬回應。現有目錄沒有自動同步，也未聲稱每個欄位都有外部逐項佐證。另見 [Wikimedia User-Agent 政策](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy)。
+- 目前匯入測試使用模擬回應。現有作品目錄沒有自動同步，消息另由排程處理，也未聲稱每個欄位都有外部逐項佐證。另見 [Wikimedia User-Agent 政策](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy)。
 
 ## 3. 離線建圖與社會網絡分析
 
@@ -384,10 +445,10 @@ flowchart TD
 
 ## 7. 本機開發、更新與部署
 
-Node.js 22 以上可直接執行測試和工具。無須安裝套件或設定 API 金鑰。本機預覽可用 Python 3，從儲存庫根目錄執行。
+使用 Node.js 22 以上及 Python 3.10 以上的 sqlite3 標準函式庫。無須安裝套件或設定 API 金鑰。本機預覽可用 Python 3，從儲存庫根目錄執行。
 
 ~~~sh
-node --test
+npm test
 node tools/benchmark.mjs
 node tools/release-audit.mjs
 python -m http.server 8080 --bind 127.0.0.1 --directory docs
@@ -398,7 +459,8 @@ python -m http.server 8080 --bind 127.0.0.1 --directory docs
 ~~~sh
 node tools/network.mjs
 node tools/coverage.mjs
-node --test
+python3 tools/yoin_db.py
+npm test
 git diff --stat
 ~~~
 
@@ -423,15 +485,15 @@ flowchart TD
 
 2026-12-19 在 Node.js 24.24.0 以 [benchmark.mjs](tools/benchmark.mjs) 暖機 1 輪，對每部作品查 2 次，合計 6,088 次單起點綜合查詢。一次執行的中位數為 1.353 毫秒，第 95 百分位為 3.599 毫秒。只計候選比對與排序，排除下載、繪圖、索引、建圖及偏好訓練。這些數字不能代表手機頁面載入速度或推薦品質。
 
-### 現在需要資料庫嗎？
+### 資料庫部署與效能取捨
 
-這一版維持靜態發布。對 3,044 部作品而言，搜尋與排序能在瀏覽器內即時完成。短介與消息使用既有穩定代號，經審核後整批發布，沒有多人寫入或跨裝置同步。維護線上資料庫會增加帳號、資料權限、備份和可用性管理成本。推薦與偏好留在裝置，可以繼續使用不允許外部連線的內容安全政策。
+維護端使用 SQLite 管理和查核整批資料，瀏覽器不必載入資料庫、WebAssembly 或機密憑證。3,044 個系列的推薦目前可在裝置完成。GitHub Pages 能沿用同源靜態發布，現階段不需要 Cloudflare Workers、D1 或常駐資料庫。若加入跨裝置同步或多人編輯，需再處理身分、每位使用者的存取權、刪除、備份及還原。
 
-[發布量測](tools/release-audit.mjs)依首頁引用的模組遞迴估算。這版首頁加樣式與模組共約 1.37 MB，逐檔以 gzip 壓縮約 501 kB。未含獨立方法頁、選用的訓練程式、傳輸標頭和伺服器快取。預先載入大型目錄與圖資料可減少等待相依模組的回合數。這些檔案大小和 Node.js 計時無法反映真機點擊延遲。
+[發布量測](tools/release-audit.mjs)依首頁引用的模組遞迴估算。這版首頁加樣式與模組共約 1.39 MB，逐檔以 gzip 壓縮約 506 kB。另外四份按需載入的 WOFF2 字型合計約 425 kB，瀏覽器依語言與字形決定使用哪些檔案。未含獨立方法頁、選用的訓練程式、傳輸標頭和伺服器快取。預先載入大型目錄與圖資料可減少等待相依模組的回合數。這些檔案大小和 Node.js 計時無法反映真機點擊延遲。
 
 | 情況 | 下一步 | 驗證方式 |
 | --- | --- | --- |
-| 編輯來源增加、重複活動難查 | 先在離線端用 SQLite 管理作品、別名、來源、消息與作品多對多關係。用穩定代號與來源網址查重，仍輸出靜態檔案 | 比較匯入重複率、編輯衝突與人工審核時間 |
+| 編輯來源增加、重複活動難查 | 為 SQLite 增加同活動不同網址的人工比對清單，保留異動差異 | 比較匯入重複率、編輯衝突與人工審核時間 |
 | 冷啟動或互動變慢 | 先將短介按需載入，候選檢索移到背景執行緒，縮小初次資料量 | 以低階手機實測首次可操作時間和互動至下一次繪製（INP） |
 | 需要讀者跨裝置片單、即時異動或訂閱提醒 | 另行設計具身分驗證、逐人授權、限流與刪除流程的 API 及關聯式資料庫。只開放必要來源並保留匿名探索 | 先完成資料保留與同意設計、備份還原測試及權限檢查 |
 

@@ -5,8 +5,17 @@ import {catalog} from '../docs/catalog.js'
 import {tags} from '../docs/engine.js'
 const root=new URL('../docs/',import.meta.url)
 const read=file=>readFileSync(new URL(file,root),'utf8')
-test('static release contains only modules, CSS and HTML, without embedded artwork',()=>{
+test('static release contains only modules, licensed fonts, CSS and HTML, without embedded artwork',()=>{
   for(const name of readdirSync(root)){
+    if(name==='fonts'){
+      const files=readdirSync(new URL('fonts/',root))
+      assert.deepEqual(files.sort(),['Noto-OFL.txt','Outfit-OFL.txt','YoinDisplay.woff2','YoinJapanese.woff2','YoinLatin.woff2','YoinText.woff2'])
+      for(const file of files){
+        if(file.endsWith('.txt'))assert.match(read('fonts/'+file),/SIL OPEN FONT LICENSE Version 1.1/i)
+        else assert.equal(readFileSync(new URL('fonts/'+file,root)).toString('ascii',0,4),'wOF2')
+      }
+      continue
+    }
     assert.match(name,/^(?:[a-z]+\.js|(?:index|methods)\.html|style\.css|\.nojekyll)$/)
     assert.doesNotMatch(read(name),/<(?:img|image|picture|iframe|video|canvas)\b|data:image|url\s*\(\s*['"]?https?:/i)
   }
@@ -14,7 +23,7 @@ test('static release contains only modules, CSS and HTML, without embedded artwo
 })
 test('privacy settings restrict subresources, connections and external navigation',()=>{
   const page=read('index.html')
-  for(const rule of ["default-src 'none'","script-src 'self'","worker-src 'self'","img-src 'none'","connect-src 'none'","base-uri 'none'","form-action 'none'"])assert.ok(page.includes(rule))
+  for(const rule of ["default-src 'none'","script-src 'self'","worker-src 'self'","img-src 'none'","font-src 'self'","connect-src 'none'","base-uri 'none'","form-action 'none'"])assert.ok(page.includes(rule))
   assert.match(page,/name="referrer" content="no-referrer"/)
   for(const name of readdirSync(root).filter(f=>f.endsWith('.js'))){
     const js=read(name)
