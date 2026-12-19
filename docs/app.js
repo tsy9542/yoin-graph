@@ -1,7 +1,7 @@
 import {tr,t,lang,title,titleLang,labels,methodLink,languageSelect,languageChange} from './locale.js'
 import {watchlist} from './tracking.js'
-import {news,newsCard,forWork,areas,inRegion,checked,downloadEvent} from './news.js?v=61'
-import {intro,hasIntro} from './intro.js?v=61'
+import {news,newsCard,forWork,areas,inRegion,checked,downloadEvent} from './news.js?v=62'
+import {intro,hasIntro} from './intro.js?v=62'
 import {positions,edgesFor} from './map.js'
 import {affinity} from './feedback.js'
 import {official,validOfficial} from './sources.js'
@@ -653,7 +653,7 @@ function about(){
     <p>${catalog.length} ${t('個系列。分類、漫畫標記與短評為本站編輯判斷。譯名依地區而異。來源連結不代表當地供應或獨家權。','作品。分類やマンガの有無は編集上の判断です。翻訳名・配信状況は地域により異なります。','series. Categories and manga flags are editorial. Titles and availability vary by region. Links do not imply exclusivity.')}</p>
     <p>${t('延伸目錄取自','追加データの出典','Extended catalog by')} <a href="https://github.com/bangumi-data/bangumi-data/tree/111b53de5a5848552bb87ee8cd3f5229317e5fd4" target="_blank" rel="noopener noreferrer">bangumi-data contributors</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · ${t('經選錄、合併及繁體轉換。','選定・統合・繁体字変換。','Selected, grouped and converted to Traditional Chinese.')}</p>
     <p>${t('搜尋與偏好在瀏覽器處理。同一網域的其他頁面可能讀取本機片單與偏好。分享只帶作品代號。','検索と好みの処理はブラウザ内です。同一オリジンのページは保存情報を読める場合があります。共有するのは作品IDだけです。','Search and personalization run locally. Other pages on the same origin may read stored choices. Shared links carry title IDs only.')}</p>
-    <p>${t('字體授權','フォントライセンス','Fonts')} · <a href="./fonts/Noto-OFL.txt" target="_blank" rel="noopener noreferrer">Noto CJK</a> / <a href="./fonts/Outfit-OFL.txt" target="_blank" rel="noopener noreferrer">Outfit</a> / <a href="./fonts/Lora-OFL.txt" target="_blank" rel="noopener noreferrer">Lora</a> · SIL OFL 1.1</p>
+    <p>${t('字體授權','フォントライセンス','Fonts')} · <a href="./fonts/Noto-OFL.txt" target="_blank" rel="noopener noreferrer">Noto CJK</a> / <a href="./fonts/Outfit-OFL.txt" target="_blank" rel="noopener noreferrer">Outfit</a> / <a href="./fonts/BebasNeue-OFL.txt" target="_blank" rel="noopener noreferrer">Bebas Neue</a> · SIL OFL 1.1</p>
     <a href="https://github.com/tsy9542/yoin-graph/issues" target="_blank" rel="noopener noreferrer">${t('勘誤與權利聯繫','訂正・権利のご連絡','Corrections and rights')} ↗</a>
   </article>`)
 }

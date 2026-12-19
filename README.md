@@ -168,7 +168,7 @@ flowchart TD
 
 ### 字體與閱讀層次
 
-首頁與計算說明頁共用「餘韻 yoin」字標。「餘韻」用 Noto Serif CJK TC 粗體，英文 yoin 用深藍色實心 Lora Italic 400。英文維持較小的尺寸，保留字體原生的斜度與筆畫收尾。字標字型只包含四個字母，壓縮後約 1.4 kB，從本站預先載入。內文採 Noto Sans CJK TC，日文用 Noto Sans CJK JP，一般拉丁字與數字則沿用 Outfit。
+首頁與計算說明頁共用「餘韻 YOIN」字標。中文沿用 Noto Serif CJK TC 粗體，英文採深藍色實心 [Bebas Neue Regular 400](https://fonts.google.com/specimen/Bebas+Neue)，保留窄身大寫字形並略微加寬字距。字標字型在本站預先載入，壓縮後約 1.0 kB。內文採 Noto Sans CJK TC，日文用 Noto Sans CJK JP，一般拉丁字與數字則沿用 Outfit。
 
 排版參考 [AXIS Font](https://typeproject.com/fonts/axisfont/) 的字寬與留白、[東京科學大學](https://design-system.isct.ac.jp/ja/brand/elements/typography)的多語字體規劃，以及 [pixiv 招募網站](https://fontworks.co.jp/case/3219/)用明體與黑體區分閱讀層次的做法。字標、版面與程式在本專案獨立設計。僅使用內附授權的 [OFL 字型子集](docs/fonts)，不連線到外部字體服務。罕見字會使用裝置字體，筑紫 AM ゴシック 僅列為本機日文候補。
 
