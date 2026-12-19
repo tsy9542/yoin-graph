@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="從一部或兩部喜歡的動畫和漫畫出發，用文字關聯圖探索相似氛圍、故事和作品社群。">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; font-src 'none'; connect-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>餘韻 Yoin｜動漫探索地圖</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <button class="brand" data-act="home" aria-label="餘韻 Yoin，回到起始作品"><span>餘韻</span><b>Yoin</b></button>
+    <button class="searchBar" data-act="search" aria-label="搜尋動畫、漫畫或關鍵字"><i data-icon="search"></i><span>搜尋動畫、漫畫或關鍵字</span><kbd>/</kbd></button>
+    <nav aria-label="探索工具">
+      <button data-act="shuffle" title="隨機探索" aria-label="隨機探索"><i data-icon="shuffle"></i><span>隨機探索</span></button>
+      <button data-act="groups" title="作品社群" aria-label="作品社群"><i data-icon="graph"></i><span>作品社群</span></button>
+      <button data-act="library" aria-label="我的片單" title="我的片單"><i data-icon="bookmark"></i><span>我的片單</span></button>
+      <button data-act="about" aria-label="關於餘韻與操作說明" title="關於餘韻與操作說明"><i data-icon="help"></i></button>
+    </nav>
+  </header>
+  <main>
+    <section id="workspace" aria-label="作品探索">
+      <div class="toolbar">
+        <div class="switch" aria-label="呈現方式">
+          <button data-act="view" data-id="graph"><i data-icon="graph"></i>關聯圖</button>
+          <button data-act="view" data-id="list"><i data-icon="list"></i>清單</button>
+        </div>
+        <div class="settings">
+          <button class="filters" data-act="filter" aria-expanded="false" aria-controls="choices"><i data-icon="sliders"></i><span id="filterLabel">篩選</span><i data-icon="down"></i></button>
+          <div id="choices" hidden></div>
+        </div>
+      </div>
+      <div id="lenses" aria-label="推薦角度"></div>
+      <div id="surface"></div>
+      <div id="graphFoot">
+        <div class="zoom">
+          <button data-act="plus" title="放大" aria-label="放大"><i data-icon="plus"></i></button>
+          <button data-act="minus" title="縮小" aria-label="縮小"><i data-icon="minus"></i></button>
+          <button data-act="fit" title="重設視野" aria-label="重設視野"><i data-icon="fit"></i></button>
+        </div>
+        <button class="legend" data-act="groups" title="依社群瀏覽">色點代表社群</button>
+      </div>
+    </section>
+    <aside id="detail" aria-label="作品資訊"></aside>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>此地圖需要 JavaScript，請啟用後重新載入。</noscript>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# 權利與使用範圍
+
+本專案公開供瀏覽。除適用法律、[GitHub 服務條款](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)及個別資料授權另有規定外，原創程式、文字與編排的權利由各自權利人保留。未另外授予通用開源授權、站外再散布或商業利用許可。GitHub 允許的檢視和建立分支副本（fork）依其條款辦理。參考 [GitHub 授權說明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)。
+
+- 片名、原名、譯名、商標和官方網站僅供辨識與導覽，相關權利歸各自權利人。沒有官方合作、背書或內容授權的表示。本站不提供作品本體、官方簡介、封面、插畫、影音或下載來源。
+- 本站編寫簡短觀察與分類，避免複製受保護的具體表達。事實資料與法律允許的利用不受本聲明擴張限制。參考臺灣智慧財產局對[網路圖片](https://www.tipo.gov.tw/tw/copyright/692-17196.html)及[概念與表達](https://www.tipo.gov.tw/tw/copyright/692-16903.html)的說明。
+- [Wikidata 結構化資料](https://www.wikidata.org/wiki/Wikidata:Data_access)依 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 處理。僅及於適用欄位。連結指向的媒體、百科正文和其他網站需另核權利。匯入工具只產生待審候選。未鏡像 AniList 等第三方資料庫。
+- 新增來源前須確認欄位、用途、取得方式、可否儲存與公開、署名、更新及撤回條件。記錄來源網址、版本、取得日期、適用條款與審核結果。來源不明或權利有疑義時先不收錄。公開可讀不等同取得重製許可。
+
+如需更正或提出權利疑義，請在[專案議題區](https://github.com/tsy9542/yoin-graph/issues/new)提供作品代號、頁面、爭議欄位與可公開的佐證連結。請勿公開個資、授權合約、證件或未發表素材。收到具體通知後，維護者應先檢查並視需要下架爭議項目，重建快照、檢查發布副本及快取，再依權利狀態處理。GitHub 另提供[著作權通知管道](https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy)。

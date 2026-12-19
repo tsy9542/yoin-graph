@@ -1,0 +1,24 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync,readdirSync} from 'node:fs'
+import {catalog} from '../docs/catalog.js'
+import {tags} from '../docs/engine.js'
+const root=new URL('../docs/',import.meta.url)
+const read=file=>readFileSync(new URL(file,root),'utf8')
+test('static release contains only modules, CSS and HTML, without embedded artwork',()=>{
+  for(const name of readdirSync(root)){
+    assert.match(name,/^(?:[a-z]+\.js|index\.html|style\.css|\.nojekyll)$/)
+    assert.doesNotMatch(read(name),/<(?:img|image|picture|iframe|video|canvas)\b|data:image|url\s*\(\s*['"]?https?:/i)
+  }
+  for(const w of catalog)for(const tag of tags(w))assert.doesNotMatch(tag,/[<>"&]/)
+})
+test('privacy settings restrict subresources, connections and external navigation',()=>{
+  const page=read('index.html')
+  for(const rule of ["default-src 'none'","script-src 'self'","worker-src 'self'","img-src 'none'","connect-src 'none'","base-uri 'none'","form-action 'none'"])assert.ok(page.includes(rule))
+  assert.match(page,/name="referrer" content="no-referrer"/)
+  for(const name of readdirSync(root).filter(f=>f.endsWith('.js'))){
+    const js=read(name)
+    assert.doesNotMatch(js,/\b(fetch|eval|WebSocket|XMLHttpRequest|sendBeacon|importScripts)\s*\(/)
+    for(const anchor of js.match(/<a href=[^>]*>/g)||[])assert.match(anchor,/rel="noopener noreferrer"/)
+  }
+})

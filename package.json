@@ -1,0 +1,13 @@
+{
+  "name": "yoin-graph",
+  "version": "2.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "graph": "node tools/network.mjs",
+    "benchmark": "node tools/benchmark.mjs"
+  }
+}

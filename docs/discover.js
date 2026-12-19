@@ -1,0 +1,52 @@
+import {catalog} from './catalog.js'
+import {graph} from './network.js'
+import {makeIndex,compare} from './engine.js'
+
+export const index=makeIndex(catalog)
+export const nodes=new Map(graph.nodes.map((n,i)=>[n.id,{...n,i}]))
+export const info=w=>nodes.get(w.id)
+export const groupName=i=>graph.communities[i].labels.slice(0,2).join('・')
+export const bridges=[...catalog].sort((a,b)=>info(b).central-info(a).central)
+const maxCentral=info(bridges[0]).central
+const cosine=(a,b)=>Math.min(1,Math.max(0,a.reduce((s,x,i)=>s+x*b[i],0)))
+export const harmonic=(x,y)=>x+y?2*x*y/(x+y):0
+
+export function evidence(a,b,lens){
+  const base=compare(a,b)
+  const meaning=cosine(info(a).vec,info(b).vec)
+  const mood=a.mood.filter(t=>b.mood.includes(t)).length/Math.sqrt(a.mood.length*b.mood.length)
+  const total=lens==='mood' ? .25*base.score+.65*mood+.10*meaning :
+    lens==='semantic' ? .25*base.score+.75*meaning : .75*base.score+.25*meaning
+  return {...base,meaning,mood,total}
+}
+
+// Pair mode must match BOTH seeds. Never pad sparse results with unrelated titles.
+export function discover(a,{second=null,media='',focus='',lens='balanced',omit=new Set(),personal=null}={}){
+  const result=[]
+  for(const w of catalog){
+    if(w===a||w===second||omit.has(w.id)||(media&&!w.media.includes(media)))continue
+    const first=evidence(a,w,lens)
+    if(focus&&!first.shared.includes(focus))continue
+    const other=second?evidence(second,w,lens):null
+    if(other && (!first.shared.length||!other.shared.length))continue
+    if(!other&&!focus&&first.shared.length<2 && !(lens==='semantic'&&first.meaning>=.30))continue
+    if(lens==='mood'&&!first.mood&&(!other||!other.mood))continue
+    let score=other?harmonic(first.total,other.total):first.total
+    if(lens==='bridge'){
+      if(info(w).group===info(a).group||!info(w).central)continue
+      score=.62*score+.38*info(w).central/maxCentral
+    }
+    if(personal)score=.85*score+.15*personal[info(w).i]
+    result.push({work:w,score,first,other,shared:[...new Set([...first.shared,...(other?.shared||[])])]})
+  }
+  return result.sort((x,y)=>y.score-x.score||x.work.id.localeCompare(y.work.id,'en'))
+}
+export function route(a,b){
+  const start=info(a).i, end=info(b).i, queue=[start],pred=new Map([[start,-1]])
+  for(let i=0;i<queue.length&&!pred.has(end);i++)
+    for(const [j] of graph.nodes[queue[i]].neighbors)
+      if(!pred.has(j)){pred.set(j,queue[i]);queue.push(j)}
+  const path=[]
+  if(pred.has(end)) for(let at=end;at!==-1;at=pred.get(at))path.unshift(catalog[at])
+  return path
+}
