@@ -9,7 +9,7 @@ test('static release contains only modules, licensed fonts, CSS and HTML, withou
   for(const name of readdirSync(root)){
     if(name==='fonts'){
       const files=readdirSync(new URL('fonts/',root))
-      assert.deepEqual(files.sort(),['BebasNeue-OFL.txt','Noto-OFL.txt','Outfit-OFL.txt','YoinCondensed.woff2','YoinDisplay.woff2','YoinJapanese.woff2','YoinLatin.woff2','YoinText.woff2'])
+      assert.deepEqual(files.sort(),['BebasNeue-OFL.txt','GenSen-OFL.txt','Noto-OFL.txt','Outfit-OFL.txt','YoinCondensed.woff2','YoinJapanese.woff2','YoinLatin.woff2','YoinRounded-Bold.woff2','YoinRounded-Regular.woff2'])
       for(const file of files){
         if(file.endsWith('.txt'))assert.match(read('fonts/'+file),/SIL OPEN FONT LICENSE Version 1.1/i)
         else assert.equal(readFileSync(new URL('fonts/'+file,root)).toString('ascii',0,4),'wOF2')
@@ -61,4 +61,16 @@ test('the home page and methods guide share a solid, self-hosted Bebas Neue word
   assert.match(css,/font:normal 400 [^;]*YoinCondensed/)
   assert.doesNotMatch(css,/text-stroke|paint-order:stroke/)
   assert.ok(read('app.js').includes('./fonts/BebasNeue-OFL.txt'))
+})
+
+test('Chinese headings and body share both weights of GenSen Rounded TW',()=>{
+  const css=read('style.css')
+  for(const [weight,range] of [['Regular','100 500'],['Bold','501 900']]){
+    const face=css.match(/@font-face\{[^}]+\}/g).find(rule=>rule.includes('YoinRounded-'+weight+'.woff2'))
+    assert.ok(face?.includes('font-family:"GenSen Rounded TW"'))
+    assert.ok(face.includes('font-weight:'+range))
+  }
+  assert.ok(css.includes('--text:YoinLatin,"GenSen Rounded TW","PingFang TC"'))
+  assert.doesNotMatch(css,/YoinDisplay|YoinText|--display/)
+  assert.ok(read('app.js').includes('./fonts/GenSen-OFL.txt'))
 })

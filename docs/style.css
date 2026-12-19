@@ -517,12 +517,12 @@ body:has(.startup) :is(header nav,.searchBar,.toolbar,#graphFoot){visibility:hid
 /* Locally hosted OFL subsets. Missing glyphs fall through to native text faces. */
 @font-face{font-family:YoinCondensed;src:url("./fonts/YoinCondensed.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:YoinLatin;src:url("./fonts/YoinLatin.woff2") format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:YoinDisplay;src:url("./fonts/YoinDisplay.woff2") format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:YoinText;src:url("./fonts/YoinText.woff2") format("woff2");font-display:swap}
+/* GenSen Rounded TW uses the same weight ranges as the portfolio. */
+@font-face{font-family:"GenSen Rounded TW";src:url("./fonts/YoinRounded-Regular.woff2") format("woff2");font-weight:100 500;font-display:swap}
+@font-face{font-family:"GenSen Rounded TW";src:url("./fonts/YoinRounded-Bold.woff2") format("woff2");font-weight:501 900;font-display:swap}
 @font-face{font-family:YoinJapanese;src:url("./fonts/YoinJapanese.woff2") format("woff2");font-display:swap}
 :root{
-  --text:YoinLatin,YoinText,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
-  --display:YoinLatin,YoinDisplay,"Songti TC","Noto Serif CJK TC","Noto Serif TC","PMingLiU",serif;
+  --text:YoinLatin,"GenSen Rounded TW","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
   --accent:#b94b2c;
   font-family:var(--text);
 }
@@ -533,7 +533,7 @@ button,input,select{font-family:inherit}
   display:inline-flex;align-items:center;justify-content:center;flex:none;flex-flow:row nowrap;
   gap:10px;height:50px;color:var(--ink);text-decoration:none;white-space:nowrap;
 }
-.brand span{font:700 2rem/1 var(--display);letter-spacing:.04em}
+.brand span{font:700 2rem/1 var(--text);letter-spacing:.04em}
 .brand b{
   display:inline-block;font:normal 400 2.16rem/1 YoinCondensed,"Arial Narrow",sans-serif;
   color:var(--blue);letter-spacing:.055em;font-kerning:normal
@@ -567,7 +567,7 @@ header nav button[data-act=news]{position:relative}
 .legend{color:#4e6474}
 .expandMap{color:var(--ink);background:white}
 .detailHead strong{color:var(--blue);font-size:.89rem;letter-spacing:.07em;font-weight:550}
-.titleRow h1,#guide h1,.modalTitle h2{font-family:var(--display);font-weight:700;letter-spacing:.035em}
+.titleRow h1,#guide h1,.modalTitle h2{font-family:var(--text);font-weight:700;letter-spacing:.035em}
 .titleRow h1:lang(ja),:lang(ja) #guide h1,:lang(ja) .modalTitle h2{font-family:YoinLatin,"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",var(--jp)}
 .titleRow h1{font-size:clamp(1.58rem,2.15vw,2rem);line-height:1.42}
 .original{font-size:.91rem;letter-spacing:.05em}

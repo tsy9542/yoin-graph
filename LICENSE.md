@@ -21,6 +21,8 @@
 
 ## 隨站提供的網頁字型
 
-[Noto Sans CJK TC / JP 與 Noto Serif CJK TC](https://github.com/notofonts/noto-cjk) 及 [Outfit](https://github.com/google/fonts/tree/main/ofl/outfit) 依 SIL Open Font License 1.1 提供。此授權允許商用與符合條件的再散布。各檔經裁切、重新命名與 WOFF2 壓縮，分別為 YoinText、YoinJapanese、YoinDisplay、YoinLatin。完整版權和條款隨附於 [Noto-OFL.txt](docs/fonts/Noto-OFL.txt) 與 [Outfit-OFL.txt](docs/fonts/Outfit-OFL.txt)。再散布請保留授權和版權，字型不得單獨販售。修改版沿用 OFL，網站的其他內容各依原授權處理。筑紫 AM ゴシック 僅在裝置已有時作為日文候補，專案未散布該商業字型。
+中文版使用 [源泉圓體 GenSen Rounded 2 TW 2.100](https://github.com/ButTaiwan/gensen-font/tree/6107da89/otf/TW) 的 R 和 B 字重。本站裁切為 Yoin Rounded Regular 與 Bold，轉為 WOFF2，依 SIL Open Font License 1.1 散布，請一併保留[原始版權與授權條款](docs/fonts/GenSen-OFL.txt)。
+
+[Noto Sans CJK JP](https://github.com/notofonts/noto-cjk) 及 [Outfit](https://github.com/google/fonts/tree/main/ofl/outfit) 依 SIL Open Font License 1.1 提供。此授權允許商用與符合條件的再散布。各檔經裁切、重新命名與 WOFF2 壓縮，分別為 YoinJapanese、YoinLatin。完整版權和條款隨附於 [Noto-OFL.txt](docs/fonts/Noto-OFL.txt) 與 [Outfit-OFL.txt](docs/fonts/Outfit-OFL.txt)。再散布請保留授權和版權，字型不得單獨販售。修改版沿用 OFL，網站的其他內容各依原授權處理。筑紫 AM ゴシック 僅在裝置已有時作為日文候補，專案未散布該商業字型。
 
 英文 YOIN 字標取自 [Bebas Neue Regular 2.000](https://github.com/google/fonts/tree/main/ofl/bebasneue)。Copyright 2019 The Bebas Neue Project Authors。本站僅保留 YOIN 所需的大小寫字元，轉成 WOFF2 並更名為 YoinCondensed。此修改版沿用 SIL Open Font License 1.1，散布時請保留 [BebasNeue-OFL.txt](docs/fonts/BebasNeue-OFL.txt)。

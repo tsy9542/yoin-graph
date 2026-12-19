@@ -168,9 +168,11 @@ flowchart TD
 
 ### 字體與閱讀層次
 
-首頁與計算說明頁共用「餘韻 YOIN」字標。中文沿用 Noto Serif CJK TC 粗體，英文採深藍色實心 [Bebas Neue Regular 400](https://fonts.google.com/specimen/Bebas+Neue)，保留窄身大寫字形並略微加寬字距。字標字型在本站預先載入，壓縮後約 1.0 kB。內文採 Noto Sans CJK TC，日文用 Noto Sans CJK JP，一般拉丁字與數字則沿用 Outfit。
+首頁和計算說明頁的「餘韻」、作品標題、關聯圖與內文共用[源泉圓體（GenSen Rounded TW）](https://github.com/ButTaiwan/gensen-font)。字重 100–500 使用常規體，501–900 使用粗體。英文 YOIN 字標保留 [Bebas Neue](https://fonts.google.com/specimen/Bebas+Neue)，一般拉丁字與數字使用 Outfit，日文原名使用 Noto Sans CJK JP。
 
-排版參考 [AXIS Font](https://typeproject.com/fonts/axisfont/) 的字寬與留白、[東京科學大學](https://design-system.isct.ac.jp/ja/brand/elements/typography)的多語字體規劃，以及 [pixiv 招募網站](https://fontworks.co.jp/case/3219/)用明體與黑體區分閱讀層次的做法。字標、版面與程式在本專案獨立設計。僅使用內附授權的 [OFL 字型子集](docs/fonts)，不連線到外部字體服務。罕見字會使用裝置字體，筑紫 AM ゴシック 僅列為本機日文候補。
+中文兩種字重都涵蓋目錄的中文片名、短介、標籤和介面用字。更新目錄後，可用 Node.js 和已安裝 `fonttools[woff]` 的 Python 執行 `python3 tools/rounded_fonts.py` 檢查缺字。若有缺字，下載[原始字檔 R 和 B](https://github.com/ButTaiwan/gensen-font/tree/6107da89/otf/TW)，執行 `python3 tools/rounded_fonts.py --source 字檔所在目錄` 重建兩份 WOFF2。更新已發布的字檔時也要更新樣式表內的字檔網址，讓瀏覽器取得新版。
+
+全站使用[站內字檔](docs/fonts)，不連線到外部字體服務。新消息與使用者輸入的罕見字可由裝置字型補上。筑紫 AM ゴシック 僅列為本機日文候補。
 
 ### 作品追蹤與未讀狀態
 
@@ -513,7 +515,7 @@ flowchart TD
 
 維護端使用 SQLite 管理和查核整批資料，瀏覽器不必載入資料庫、WebAssembly 或機密憑證。3,044 個系列的推薦目前可在裝置完成。GitHub Pages 能沿用同源靜態發布，現階段不需要 Cloudflare Workers、D1 或常駐資料庫。若加入跨裝置同步或多人編輯，需再處理身分、每位使用者的存取權、刪除、備份及還原。
 
-[發布量測](tools/release-audit.mjs)依首頁引用的模組遞迴估算。這版首頁加樣式與模組共約 1.40 MB，逐檔以 gzip 壓縮約 510 kB。另外五份 WOFF2 字型合計約 427 kB，瀏覽器依語言與字形決定使用哪些檔案。未含獨立方法頁、選用的訓練程式、傳輸標頭和伺服器快取。預先載入大型目錄與圖資料可減少等待相依模組的回合數。這些檔案大小和 Node.js 計時無法反映真機點擊延遲。
+[發布量測](tools/release-audit.mjs)依首頁引用的模組遞迴估算。這版首頁加樣式與模組共約 1.40 MB，逐檔以 gzip 壓縮約 510 kB。另外五份 WOFF2 字型合計約 1.47 MB，瀏覽器依語言與字形決定使用哪些檔案。未含獨立方法頁、選用的訓練程式、傳輸標頭和伺服器快取。預先載入大型目錄與圖資料可減少等待相依模組的回合數。這些檔案大小和 Node.js 計時無法反映真機點擊延遲。
 
 | 情況 | 下一步 | 驗證方式 |
 | --- | --- | --- |
