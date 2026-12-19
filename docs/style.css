@@ -533,10 +533,10 @@ button,input,select{font-family:inherit}
   gap:10px;height:50px;color:var(--ink);text-decoration:none;white-space:nowrap;
 }
 .brand span{font:700 2rem/1 var(--display);letter-spacing:.04em}
-.brand b{display:inline-block;font:820 2.75rem/.92 YoinLatin,Arial,sans-serif;
+.brand b{display:inline-block;font:820 2.16rem/.92 YoinLatin,Arial,sans-serif;
   letter-spacing:.035em;font-kerning:none;color:var(--blue);margin-top:-.11em}
 @supports (-webkit-text-stroke:1px currentColor) and (paint-order:stroke fill){
-  .brand b{paint-order:stroke fill;color:white;-webkit-text-stroke:2.3px var(--blue)}
+  .brand b{paint-order:stroke fill;color:white;-webkit-text-stroke:1.9px var(--blue)}
   @media(hover:hover) and (prefers-reduced-motion:no-preference){
     .brand b{transition:color .28s ease}
     .brand:hover b{color:var(--blue)}
@@ -546,8 +546,6 @@ button,input,select{font-family:inherit}
 .language{font-family:var(--text);border:0;background:transparent;color:var(--ink);font-weight:500}
 header nav button{color:var(--ink);font-weight:500}
 header nav button[data-act=news]{position:relative}
-header nav button[data-act=news]:before{content:"";position:absolute;top:6px;right:0;
-  width:6px;height:6px;background:var(--accent);border-radius:50%;border:2px solid white}
 .searchBar,.searchField{background:#f6f8f8;border-color:var(--line);border-radius:7px}
 :is(.filters,.switch,.zoom,.adjust,.peek,.expandMap,.outlineBtn,.vote,.primaryBtn){
   border-radius:7px;box-shadow:none;border-color:var(--line)
@@ -613,7 +611,7 @@ dialog::backdrop{background:#0a233858;backdrop-filter:blur(3px)}
 @media(max-width:800px){
   .brand{gap:7px}
   .brand span{font-size:1.56rem}
-  .brand b{font-size:1.95rem;-webkit-text-stroke-width:2px}
+  .brand b{font-size:1.52rem;-webkit-text-stroke-width:1.65px}
   #lenses{top:64px;gap:2px}
   #lenses button{min-height:42px}
   .toolbar{top:10px}
@@ -642,10 +640,48 @@ dialog::backdrop{background:#0a233858;backdrop-filter:blur(3px)}
   .titleRow h1{font-size:1.39rem;text-wrap:balance}
   .brand{gap:5px}
   .brand span{font-size:1.26rem}
-  .brand b{font-size:1.54rem}
+  .brand b{font-size:1.28rem}
   #detail{padding-inline:14px}
   #lenses button{padding-inline:4px}
   .newsDialog{padding-inline:12px}
   .newsOptions{gap:0 8px}
   .newsOptions label,.newsDialog .regions button{font-size:.78rem}
+}
+
+/* Following is independent of bookmarks and the recommendation model. */
+header nav button[data-act=news][data-count]::after{
+  content:attr(data-count);position:absolute;top:1px;right:-7px;min-width:16px;
+  padding:0 3px;border:2px solid white;border-radius:12px;background:#ab3b20;
+  color:white;font:600 .72rem/16px YoinLatin,sans-serif;text-align:center;
+}
+.followBar{display:flex;gap:12px;align-items:center;justify-content:flex-start;margin:12px 0}
+.followBar small{color:var(--muted);font-size:.78rem;line-height:1.5}
+.track{flex:none;min-height:44px;gap:6px;padding:0 12px;color:var(--blue);font-size:.9rem;
+  border:1px solid #b7cdd8;border-radius:7px;font-weight:550}
+.track svg{width:16px;height:16px}
+.track[aria-pressed=true]{background:var(--pale);border-color:transparent}
+.track:is(:hover,:focus-visible){border-color:var(--blue)}
+.followBar .textBtn,.newsDialog .textBtn,.libraryList+.between .textBtn,.libraryTabs button,.libraryTabs+.between button{min-height:44px}
+.libraryList .track{font-size:.83rem;padding:0 9px;margin-left:5px}
+.libraryList .row{border-bottom:1px solid var(--line)}
+.libraryTabs{background:#f0f4f5;border-radius:8px}
+.libraryTabs button{border-radius:6px}
+.feeds{margin-bottom:12px}
+#trackTools .muted{margin-top:0}
+#trackTools .between{flex-wrap:wrap;gap:0 6px}
+#bulletins>.outlineBtn{margin:14px auto}
+.unread{margin:12px 0;padding:4px 14px 0;border-left:3px solid var(--accent);background:#f7f9fa}
+.unread strong{color:var(--accent);font-size:.85rem}
+.unread .newsItem{border:0;padding-top:2px}
+.unread small{display:block;overflow-wrap:anywhere}
+@media(max-width:480px){
+  .libraryTabs:not(.feeds) button{font-size:.81rem}
+  .followBar{gap:9px}
+  .track{padding:0 9px;font-size:.86rem}
+  header nav button[data-act=news][data-count]::after{right:-1px}
+  .newsDialog .textBtn{font-size:.81rem}
+}
+@media(max-width:360px){
+  .libraryTabs:not(.feeds) button{font-size:.76rem}
+  .followBar small{font-size:.75rem}
 }

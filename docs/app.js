@@ -1,6 +1,7 @@
 import {tr,t,lang,title,titleLang,labels,methodLink,languageSelect,languageChange} from './locale.js'
-import {newsCard,forWork,areas,inRegion,checked,downloadEvent} from './news.js?v=5'
-import {intro,hasIntro} from './intro.js?v=5'
+import {watchlist} from './tracking.js'
+import {news,newsCard,forWork,areas,inRegion,checked,downloadEvent} from './news.js?v=6'
+import {intro,hasIntro} from './intro.js?v=6'
 import {positions,edgesFor} from './map.js'
 import {affinity} from './feedback.js'
 import {official,validOfficial} from './sources.js'
@@ -116,13 +117,13 @@ function flag(w,key){
   return `<button class="flag" data-id="${w.id}" data-act="${key}" title="${tr(label)}" aria-pressed="${on}" aria-label="${tr(label)} ${html(title(w))}">${icon(key==='saved'?'bookmark':'eye')}</button>`
 }
 const dot=w=>`<span class="dot g${info(w).group}" aria-hidden="true"></span>`
-function row(w,match=null,action='go',withMark=false,description=''){
+function row(w,match=null,action='go',withMark=false,description='',extra=''){
   const label=description||(match?(match.shared.length?labels(match.shared.slice(0,3)):t('語意相近','意味が近い','Similar themes')):labels(w.media)+' · '+labels(w.genre))
   return `<div class="row">
     <button class="entry" data-act="${action}" data-id="${w.id}">${dot(w)}
       <span class="entryText"><b lang="${titleLang(w)}">${html(title(w))}</b><small>${html(label)}</small></span>
       ${match?`<span class="score" title="${t('排序分數，滿分 100','100点満点','Score out of 100')}">${scoreLabel(match.score)}<small>/100</small></span>`:''}
-    </button>${withMark?flag(w,libraryTab):''}</div>`
+    </button>${withMark?flag(w,libraryTab):''}${extra}</div>`
 }
 function resetView(){
   const compact=scale<1
@@ -281,6 +282,7 @@ function renderDetail(){
     ${sub!==title(w)?`<div class="original" lang="${sub===w.original?'ja':'zh-Hant'}">${html(sub)}</div>`:''}
     <div class="formats">${w.media.map(k=>`<span>${tr(k)}</span>`).join('')}${w.year?`<small>${w.year} · ${tr(w.format)}</small>`:''}
     ${m?`<strong>${t('排序','スコア','Score')} ${scoreLabel(m.score)}</strong>`:''}</div>
+    <div class="followBar">${followBar(w)}</div>
     <p class="note">${html(intro(w))}</p>
     ${hasIntro(w)?'':`<details class="readSource"><summary>${t('','繁体字中国語のあらすじ','Read synopsis in Chinese')}</summary><p lang="zh-Hant">${html(w.note)}</p></details>`}
     <details class="workNews references"><summary>${t('作品來源與網絡數據','出典とネットワーク情報','Sources and graph data')}</summary>
@@ -312,6 +314,7 @@ function renderChrome(){
   for(const [text,key] of chromeLabels)text.nodeValue=tr(key)
   $('.searchBar').dataset.short=t('搜尋','検索','Search')
   $('.adjust span').textContent=tr(editing?'完成':'調整視野')
+  badge()
   $('#language').innerHTML=languageSelect()
   languageChange($('.language'),()=>{toggleFilters(false);renderChrome();render();$('.language').focus({preventScroll:true})})
   $('#footer').innerHTML=`<button data-act="about">${t('操作與授權','ヘルプ','Help')}</button>${methodLink()}<button data-act="news">${tr('近期消息')}</button><button class="mobileGroups" data-act="shuffle">${tr('隨機探索')}</button><button class="mobileGroups" data-act="groups">${tr('作品社群')}</button><a href="https://github.com/tsy9542/yoin-graph" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
@@ -432,13 +435,18 @@ function openSearch(pair=false){
 }
 function openLibrary(tab='saved'){
   libraryTab=tab
-  const tabs={saved:t('我的收藏','保存済み','Saved'),seen:t('看過的作品','視聴済み','Seen'),history:tr('探索紀錄')}
-  const list=data[tab]
+  const tabs={saved:t('收藏','保存','Saved'),following:t('追蹤','フォロー','Following'),seen:t('看過','視聴済み','Seen'),history:t('紀錄','履歴','History')}
+  const list=tab==='following'?[...tracks.ids].reverse():data[tab]
   openDialog(tr('我的片單'),`<div class="libraryTabs">${Object.entries(tabs).map(([k,v])=>`<button data-act="tab" data-id="${k}" aria-pressed="${k===tab}">${v}</button>`).join('')}</div>
-    <p class="muted">${volatile?t('僅保留於這個分頁','このタブのみ','Session only'):t('只保存在這個瀏覽器','このブラウザだけに保存','Saved in this browser only')}${tab==='history'?t(' · 最近 24 個起點',' · 最近の24作品',' · Last 24 starts'):''}</p>
+    ${tab==='following'?`<div class="between"><button class="textBtn" data-act="following">${followingLabel()} →</button></div>`:''}
+    ${['saved','following'].includes(tab)?`<p class="muted trackNotice">${trackNotice()}</p>`:`<p class="muted">${volatile?t('僅保留於這個分頁','このタブのみ','Session only'):t('只保存在這個瀏覽器','このブラウザだけに保存','Saved in this browser only')}${tab==='history'?t(' · 最近 24 個起點',' · 最近の24作品',' · Last 24 starts'):''}</p>`}
     <div class="libraryList"></div><div class="between"><button data-act="preferences" class="textBtn">${t('管理偏好','好みの設定','Preferences')}</button>
     ${tab==='history'&&list.length?`<button data-act="clearHistory" class="textBtn">${t('清除探索紀錄','履歴を消去','Clear history')}</button>`:''}</div>`)
-  paged($('.libraryList'),list,id=>row(byId.get(id),null,'go',tab!=='history'),t('還沒有作品。','まだ作品がありません。','No titles yet.'))
+  const tracking=tab==='following'
+  paged($('.libraryList'),list,id=>{
+    const w=byId.get(id)
+    return row(w,null,'go',!tracking&&tab!=='history','',tracking||tab==='saved'?trackButton(w,true):'')
+  },tracking?t('尚未追蹤作品。到「收藏」或作品介紹按下追蹤。','保存リストや作品ページからフォローできます。','Follow a title from Saved or its page.'):t('還沒有作品。','まだ作品がありません。','No titles yet.'))
 }
 function groups(){
   openDialog(tr('作品社群'),`<p class="muted">${catalog.length} ${t('個系列','作品','series')} · ${graph.edges} ${t('條連線。點選社群探索作品。','本の線。グループを選んでください。','links. Pick a group to explore.')}</p>
@@ -456,6 +464,7 @@ function stats(id){
   const w=byId.get(id), n=info(w), neighbors=n.neighbors.map(([j])=>catalog[j])
   const cross=neighbors.filter(b=>info(b).group!==n.group)
   openDialog(title(w),`<button class="textBtn" data-act="groups">← ${tr('作品社群')}</button>
+    <div class="followBar">${followBar(w)}</div>
     <p class="note">${t('介數中心性','媒介中心性','Betweenness centrality')} ${n.central.toFixed(5)} · #${bridges.indexOf(w)+1}</p>
     <p>${t('衡量其他作品間的最短路徑，有多少比例經過這部作品。','他の作品間の最短経路がこの作品を通る割合です。','How often this title lies on shortest paths between other titles.')}</p>
     <p class="muted">${neighbors.length} ${t('個直接鄰居','隣接作品','neighbors')} · ${cross.length} ${t('個來自其他社群','別グループ','from other groups')}</p>
@@ -468,26 +477,129 @@ function path(){
   openDialog(t('兩部作品之間的路徑','2作品をつなぐ経路','Shortest path'),series.length?`<p class="muted">${series.length-1} ${t('步 · 等長路徑僅顯示其中一條','ステップ · 最短経路の一例','steps · one shortest path')}</p>
     ${series.map((w,i)=>(i?`<p class="via">↓ ${html(labels(compare(series[i-1],w).shared))}</p>`:'')+row(w)).join('')}`:t('無路徑','経路なし','No path'))
 }
-function showNews(){
+const trackingKey='yoin.following.v1'
+let tracks=watchlist(byId,news),temporary=false,feed='all',visibleChanges=[]
+function loadTracks(){
+  try{tracks=watchlist(byId,news,localStorage.getItem(trackingKey))}
+  catch{temporary=true}
+}
+loadTracks()
+const followingLabel=()=>t('追蹤動態','フォロー中','Following')
+function badge(){
+  const count=tracks.changes().size,btn=$('header [data-act="news"]')
+  const label=tr('近期消息')+(count?' · '+count+t(' 則未讀',' 件の未読',' unread'):'')
+  btn.setAttribute('aria-label',label);btn.title=label
+  if(count)btn.dataset.count=count>99?'99+':String(count)
+  else delete btn.dataset.count
+}
+function trackButton(w,short=false){
+  const on=tracks.ids.has(w.id)
+  const label=on?(short?t('取消追蹤','解除','Unfollow'):t('已追蹤','フォロー中','Following')):
+    short?t('追蹤','フォロー','Follow'):t('追蹤這部作品','この作品をフォロー','Follow this title')
+  const hint=on?t('取消追蹤','フォロー解除','Unfollow'):label
+  return `<button class="track" data-act="follow" data-id="${w.id}" aria-pressed="${on}" aria-label="${hint} ${html(title(w))}" title="${hint}">${short?'':icon(on?'check':'plus')}${label}</button>`
+}
+function followBar(w){
+  return trackButton(w)+(tracks.ids.has(w.id)?
+    `<button class="textBtn" data-act="following">${followingLabel()} →</button>`:
+    `<small>${t('有新消息時在站內提醒','新着をサイト内でお知らせ','Updates appear here on your next visit')}</small>`)
+}
+function saveTracks(){
+  try{
+    if(tracks.ids.size)localStorage.setItem(trackingKey,tracks.serialize())
+    else localStorage.removeItem(trackingKey)
+    temporary=false
+  }catch{temporary=true}
+  badge()
+}
+function follow(id){
+  if(!byId.has(id))return
+  const on=!tracks.ids.has(id)
+  tracks.follow(id,on);saveTracks()
+  if(active.id===id){
+    $('.followBar').innerHTML=followBar(active)
+    if(!modal.open)$('.followBar button').focus({preventScroll:true})
+  }
+  if(modal.open){
+    const list=$('.libraryList'),pos=list.scrollTop
+    if(libraryTab==='following'){
+      const target=list.querySelector(`[data-act="follow"][data-id="${id}"]`)?.closest('.row')
+      target?.remove()
+      if(!list.querySelector('.row'))openLibrary('following')
+    }else{
+      const target=list.querySelector(`[data-act="follow"][data-id="${id}"]`)
+      if(target)target.outerHTML=trackButton(byId.get(id),true)
+    }
+    $('.trackNotice').textContent=trackNotice()
+    $('.libraryList').scrollTop=pos
+  }else toast(temporary?trackNotice():on?t('已追蹤，之後可在「近期消息」查看更新','フォローしました。新着はお知らせで確認できます','Following. Check News for updates.'):t('已取消追蹤','フォローを解除しました','Unfollowed'))
+}
+function trackNotice(){
+  return temporary?t('無法儲存，追蹤只保留在此分頁。','保存できません。このタブのみ有効です。','Storage unavailable. This tab only.'):
+    t('追蹤只存在這個瀏覽器。下次開啟網站時會顯示新消息。','このブラウザにのみ保存。次の訪問時に新着を表示します。','Saved in this browser only. Updates appear when you return.')
+}
+function syncTracks(){
+  if(temporary)return
+  loadTracks();badge()
+  if(active&&$('.followBar'))$('.followBar').innerHTML=followBar(active)
+  if(modal.open&&modal.classList.contains('newsDialog'))newsResults()
+  else if(modal.open&&$('.libraryList'))openLibrary(libraryTab)
+}
+window.addEventListener('storage',e=>{if(e.key===trackingKey||e.key===null)syncTracks()})
+window.addEventListener('pageshow',e=>{if(e.persisted)syncTracks()})
+function showNews(tab=tracks.changes().size?'following':'all'){
+  feed=tab
   const choices={'':t('全部','すべて','All'),...areas()}
-  openDialog(tr('近期消息'),`<div class="regions">${Object.entries(choices).map(([key,v])=>`<button data-act="region" data-id="${key}" aria-pressed="${!key}">${v}</button>`).join('')}</div>
+  openDialog(tr('近期消息'),`<div class="libraryTabs feeds">
+    <button data-act="feed" data-id="all">${t('全部消息','すべて','All news')}</button>
+    <button data-act="feed" data-id="following">${followingLabel()}</button></div>
+    <div class="regions">${Object.entries(choices).map(([key,v])=>`<button data-act="region" data-id="${key}" aria-pressed="${!key}">${v}</button>`).join('')}</div>
     <div class="newsOptions">
       <label><input type="checkbox" id="onlySaved">${t('只看我的收藏','保存済みのみ','Saved only')}</label>
       <label><input type="checkbox" id="archive">${t('顯示歷史消息','過去も表示','Include past')}</label>
     </div>
-    <p class="muted">${t('最近收錄','最終更新','Latest edition')} ${checked} · ${t('日期以當地為準，休館日與異動請見官方公告。','現地の日付です。休館・変更は公式情報をご確認ください。','Local dates. Check the source for closures or changes.')}</p>
-    <div id="newsCount" class="sr" role="status"></div><div id="bulletins"></div>`,'newsDialog')
+    <p class="muted" id="editionNote">${t('最近收錄','最終更新','Latest edition')} ${checked} · ${t('日期以當地為準，休館日與異動請見官方公告。','現地の日付です。休館・変更は公式情報をご確認ください。','Local dates. Check the source for closures or changes.')}</p>
+    <div id="trackTools"></div><div id="newsCount" class="sr" role="status"></div><div id="bulletins"></div>`,'newsDialog')
   for(const input of modal.querySelectorAll('input'))input.onchange=()=>newsResults()
   newsResults('')
 }
 function newsResults(region=$('.regions [aria-pressed=true]').dataset.id){
+  const watching=feed==='following',changes=tracks.changes()
+  const tabs=modal.querySelectorAll('.feeds button')
+  tabs[1].textContent=followingLabel()+(changes.size?' · '+changes.size:'')
+  for(const btn of tabs)btn.setAttribute('aria-pressed',String(feed===btn.dataset.id))
   for(const btn of modal.querySelectorAll('.regions button'))btn.setAttribute('aria-pressed',String(region===btn.dataset.id))
-  const saved=$('#onlySaved').checked?data.saved:null
+  $('#onlySaved').parentElement.hidden=watching
+  $('#editionNote').hidden=watching
+  const saved=watching?[...tracks.ids]:$('#onlySaved').checked?data.saved:null
   const items=inRegion(region,{saved,when:$('#archive').checked?'all':'recent'})
+  if(watching){
+    // Keep even expired changes visible until acknowledged, regardless of archive filter.
+    for(const n of news)if(changes.has(n.key)&&(!region||n.region===region)&&!items.includes(n))items.push(n)
+    items.sort((a,b)=>Number(changes.has(b.key))-Number(changes.has(a.key))||
+      (changes.has(a.key)?b.verified.localeCompare(a.verified):0))
+  }
+  visibleChanges=watching?items.filter(n=>changes.has(n.key)).map(n=>n.key):[]
+  $('#trackTools').innerHTML=watching?`<div class="between">
+    <button class="textBtn" data-act="tab" data-id="following">${t('管理追蹤','管理','Manage')} (${tracks.ids.size}) →</button>
+    ${visibleChanges.length?`<button class="textBtn" data-act="markAll">${t('全部標為已讀','すべて既読','Mark all read')} (${visibleChanges.length})</button>`:''}</div>
+    <p class="muted">${trackNotice()}</p>`:''
   $('#newsCount').textContent=items.length+t(' 筆消息',' 件',' updates')
-  const empty=saved&&!saved.length?t('在作品標題旁點書籤，這裡就會顯示該作品的消息。','作品名の横のしおりで保存すると、ここにお知らせが表示されます。','Bookmark a title to see its updates here.'):
-    t('這個條件下暫無消息。試試其他地區或顯示歷史消息。','該当するお知らせはありません。地域や期間を変更してください。','No matching news. Try another region or include past items.')
-  paged($('#bulletins'),items,n=>newsCard(n,byId),empty,12)
+  const empty=saved&&!saved.length?(watching?t('到作品介紹按「追蹤這部作品」，就能在這裡查看新作、展覽和改期消息。','作品ページでフォローすると、新作やイベントの情報が届きます。','Follow a title on its page to see releases, exhibitions and schedule changes here.'):
+    t('在作品標題旁點書籤，這裡就會顯示該作品的消息。','作品名の横のしおりで保存すると、ここにお知らせが表示されます。','Bookmark a title to see its updates here.')):
+    t('目前沒有符合的消息。試試其他地區或顯示歷史消息。','該当するお知らせはありません。地域や期間を変更してください。','No matching news. Try another region or include past items.')
+  const labels={new:t('新消息','新着','New'),updated:t('內容更新','更新','Updated'),moved:t('日期異動','日程変更','Date changed'),cancelled:t('取消通知','中止のお知らせ','Cancellation')}
+  paged($('#bulletins'),items,n=>{
+    const change=watching&&changes.get(n.key)
+    if(!change)return newsCard(n,byId)
+    return `<div class="unread"><div class="between"><strong>${labels[change.label]}</strong>
+      <button class="textBtn" data-act="markRead" data-id="${n.key}">${t('標為已讀','既読にする','Mark read')}</button></div>
+      ${change.previous?`<small>${t('原訂','変更前','Previously')} ${html(change.previous)}</small>`:''}${newsCard(n,byId)}</div>`
+  },empty,12)
+  if(watching&&!saved.length)$('#bulletins').insertAdjacentHTML('beforeend',`<button class="outlineBtn" data-act="tab" data-id="saved">${t('從收藏選擇作品','保存済みから選ぶ','Choose from saved titles')}</button>`)
+}
+function acknowledge(keys){
+  tracks.mark(keys);saveTracks();newsResults()
 }
 function preferences(){
   const list=Object.keys(data.votes).filter(id=>byId.has(id))
@@ -572,7 +684,9 @@ const actions={
   plus:()=>{if(touchLayout.matches&&!editing)return;zoom(.25)},
   minus:()=>{if(touchLayout.matches&&!editing)return;zoom(-.25)},
   expandMap:()=>{scale=nextOverview().level;dx=dy=0;drawGraph()},
-  news:showNews,region:newsResults,calendar:downloadEvent,
+  news:()=>showNews(),region:newsResults,calendar:downloadEvent,follow,
+  following:()=>showNews('following'),feed:id=>{feed=id;newsResults()},
+  markRead:key=>acknowledge([key]),markAll:()=>acknowledge(visibleChanges),
   fit:resetView,about,share,groups,group,stats,path,preferences,
   pair:()=>openSearch(true),add:id=>navigate(seed,byId.get(id)),
   unpair:()=>navigate(seed),swap:()=>navigate(second,seed),
@@ -641,7 +755,9 @@ for(const el of document.querySelectorAll('header,header *,#workspace,.toolbar *
   for(const text of el.childNodes)if(text.nodeType===3&&text.nodeValue.trim())chromeLabels.set(text,text.nodeValue.trim())
 }
 renderChrome();train();restore()
-if(new URLSearchParams(location.search).get('news')==='1')showNews()
+const openFeed=new URLSearchParams(location.search).get('news')
+if(openFeed==='1')showNews('all')
+if(openFeed==='following')showNews('following')
 let previousWidth=surface.clientWidth,previousLayout=layout().length
 new ResizeObserver(()=>{
   const width=surface.clientWidth,count=layout().length
