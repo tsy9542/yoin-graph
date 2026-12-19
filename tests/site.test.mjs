@@ -22,3 +22,14 @@ test('privacy settings restrict subresources, connections and external navigatio
     for(const anchor of js.match(/<a href=[^>]*>/g)||[])assert.match(anchor,/rel="noopener noreferrer"/)
   }
 })
+test('manual map adjustment on touch keeps native page zoom and vertical scrolling',()=>{
+  const html=read('index.html'),css=read('style.css'),js=read('app.js')
+  assert.doesNotMatch(html,/user-scalable|maximum-scale/)
+  assert.match(html,/data-act="adjust"[^>]+aria-expanded="false"/)
+  assert.match(css,/#workspace:not\(\.editing\) \.zoom[^{}]*\{display:none\}/)
+  assert.match(css,/touch-action:pan-y pinch-zoom/)
+  assert.match(css,/font-size:max\(16px,1rem\)/)
+  assert.match(js,/!editing\|\|scale<=1/)
+  assert.match(js,/if\(touchLayout.matches&&\!editing\)return;scale=/)
+  assert.doesNotMatch(js,/addEventListener\(['"](?:dblclick|wheel|gesturestart)['"]/)
+})

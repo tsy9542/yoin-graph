@@ -3,7 +3,7 @@ import {graph} from './network.js'
 import {makeIndex,compare} from './engine.js'
 import {providers,refsFor} from './references.js'
 
-export const index=makeIndex(catalog,w=>[...w.media,...refsFor(w).flatMap(p=>[p.label,...p.aliases])])
+export const index=makeIndex(catalog,w=>[...w.media,...(w.year?[String(w.year),w.format]:[]),...refsFor(w).flatMap(p=>[p.label,...p.aliases])])
 export function search(text,{source='',kind='',exclude=null}={}){
   const provider=providers.find(p=>p.key===source)
   return index.find(text).filter(w=>w!==exclude&&(!kind||w.media.includes(kind))&&
@@ -23,7 +23,11 @@ export function evidence(a,b,lens){
   const mood=a.mood.filter(t=>b.mood.includes(t)).length/Math.sqrt(a.mood.length*b.mood.length)
   const total=lens==='mood' ? .25*base.score+.65*mood+.10*meaning :
     lens==='semantic' ? .25*base.score+.75*meaning : .75*base.score+.25*meaning
-  return {...base,meaning,mood,total}
+  // Short descriptors yield many ties. Discount them, then give nearby
+  // releases a small tie-breaking bonus only when both years are known.
+  const calibrated=a.year&&b.year ? .68*total+.04*total/(1+Math.abs(a.year-b.year)) :
+    a.year||b.year ? .72*total : total
+  return {...base,meaning,mood,total:calibrated}
 }
 
 // Pair mode must match BOTH seeds. Never pad sparse results with unrelated titles.

@@ -1,3 +1,4 @@
+import {extension} from "./topics.js"
 // Series-level references only. Do not infer availability, territory or exclusivity.
 export const reviewed='2026-12-19'
 export const providers=[
@@ -960,8 +961,25 @@ export const providers=[
 ]
 
 export function validLink(provider,href){
-  if(typeof href!=='string'||!/^https:\/\/[a-z0-9.-]+\/[A-Za-z0-9._/-]+(?:\?(?:isbn|jdcn|sn|cid|id|type)=[0-9A-Za-z-]+)?$/.test(href))return false
+  if(typeof href!=='string'||!/^https:\/\/[a-z0-9.-]+\/[A-Za-z0-9._/-]+(?:\?(?:isbn|jdcn|sn|cid|id|type|s)=[0-9A-Za-z-]+)?$/.test(href))return false
   return provider.hosts.includes(new URL(href).hostname)
 }
-export const refsFor=w=>providers.filter(p=>Object.hasOwn(p.links,w.id)&&validLink(p,p.links[w.id]))
 
+// These are external indices, not live playback checks. Never import URLs.
+const bgm={key:'bgm',label:'Bangumi',aliases:['bangumi-data'],role:'作品索引',hosts:['bgm.tv'],links:{}}
+const acg={key:'acg',label:'巴哈姆特作品庫',aliases:['巴哈','Bahamut ACG'],role:'作品索引',hosts:['acg.gamer.com.tw'],links:{}}
+const netflix=providers.find(p=>p.key==='nf')
+netflix.aliases=netflix.aliases.filter(v=>v!=='Netflix 台灣')
+for(const w of extension){
+  bgm.links[w.id]='https://bgm.tv/subject/'+w.uid
+  if(w.acg)acg.links[w.id]='https://acg.gamer.com.tw/acgDetail.php?s='+w.acg
+  if(w.nf)netflix.links[w.id]='https://www.netflix.com/title/'+w.nf
+}
+providers.push(bgm,acg)
+const byId=new Map()
+for(const p of providers)for(const [id,url] of Object.entries(p.links)){
+  if(!validLink(p,url))continue
+  if(!byId.has(id))byId.set(id,[])
+  byId.get(id).push(p)
+}
+export const refsFor=w=>byId.get(w.id)||[]

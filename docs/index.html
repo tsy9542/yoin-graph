@@ -7,7 +7,7 @@
   <meta name="description" content="從一部或兩部喜歡的動畫和漫畫出發，用文字關聯圖探索相似氛圍、故事和作品社群。">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; font-src 'none'; connect-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>餘韻 Yoin｜動漫探索地圖</title>
+  <title>餘韻 Yoin｜Anime 探索地圖</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.js"></script>
 </head>
@@ -37,11 +37,13 @@
       <div id="lenses" aria-label="推薦角度"></div>
       <div id="surface"></div>
       <div id="graphFoot">
-        <div class="zoom">
+        <button class="adjust" data-act="adjust" aria-controls="zoomTools" aria-expanded="false"><i data-icon="fit"></i><span>調整視野</span></button>
+        <div class="zoom" id="zoomTools">
           <button data-act="plus" title="放大" aria-label="放大"><i data-icon="plus"></i></button>
           <button data-act="minus" title="縮小" aria-label="縮小"><i data-icon="minus"></i></button>
           <button data-act="fit" title="重設視野" aria-label="重設視野"><i data-icon="fit"></i></button>
         </div>
+        <button class="peek" data-act="details" hidden><span></span><i data-icon="down"></i></button>
         <button class="legend" data-act="groups" title="依社群瀏覽">色點代表社群</button>
       </div>
     </section>

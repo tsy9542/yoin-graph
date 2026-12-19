@@ -10,6 +10,17 @@ const $=q=>document.querySelector(q)
 const surface=$('#surface'), detail=$('#detail'), modal=$('#modal'), pop=$('#choices')
 const {byId,find}=index
 const mobile=matchMedia('(max-width: 800px)')
+const touchLayout=matchMedia('(max-width: 800px), (pointer: coarse)')
+let editing=false, start=null
+function adjust(on){
+  editing=on&&touchLayout.matches
+  start=null
+  $('#workspace').classList.toggle('editing',editing)
+  $('.adjust').setAttribute('aria-expanded',String(editing))
+  $('.adjust span').textContent=editing?'完成':'調整視野'
+  if(!editing)resetView()
+}
+touchLayout.addEventListener('change',()=>adjust(false))
 const html=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const lenses={balanced:'綜合',mood:'氛圍',semantic:'語意',bridge:'跨社群'}
 const key='yoin.v2', prefKey='yoin.preference.v1'
@@ -122,7 +133,8 @@ function moveView(){
   surface.classList.toggle('magnified',scale>1)
   const plane=$('#plane')
   if(!plane)return
-  const maxX=surface.clientWidth*(scale-.55)/2,maxY=surface.clientHeight*(scale-.55)/2
+  const slack=touchLayout.matches?1:.55
+  const maxX=surface.clientWidth*Math.max(0,scale-slack)/2,maxY=(touchLayout.matches?plane.clientHeight+38:surface.clientHeight)*Math.max(0,scale-slack)/2
   dx=Math.max(-maxX,Math.min(maxX,dx));dy=Math.max(-maxY,Math.min(maxY,dy))
   plane.style.transform=`translate(${dx}px,${dy}px) scale(${scale})`
   $('[data-act="minus"]').disabled=scale<=.75
@@ -167,6 +179,10 @@ function drawGraph(){
   markSelection();moveView()
 }
 function markSelection(){
+  const preview=mobile.matches&&mode==='graph'&&seed!==active
+  $('.peek').hidden=!preview
+  $('.peek span').textContent=preview?'查看 '+active.title:''
+  $('.legend').hidden=preview
   surface.querySelectorAll('[data-act="inspect"]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.id===active.id)))
 }
 function emphasize(i){
@@ -181,7 +197,8 @@ function empty(){
 const seedLabel=()=>[seed,second].filter(Boolean).map(w=>'《'+html(w.title)+'》').join('與')
 function drawList(){
   surface.innerHTML=results.length?`<div class="listing"><h2>${seedLabel()}的推薦</h2><p class="muted">共 ${results.length} 部，依${lenses[lens]}分數排序</p>
-    <div class="listGrid">${results.map(m=>row(m.work,m,'inspect')).join('')}</div></div>`:empty()
+    <div class="listGrid"></div></div>`:empty()
+  if(results.length)paged($('.listGrid'),results,m=>row(m.work,m,'inspect'),'')
   markSelection()
 }
 function chips(){
@@ -272,7 +289,7 @@ function navigate(a,b=null,push=true){
   seed=active=a;second=b&&a!==b?b:null
   mode='graph';focus=''
   if(push&&location.hash!==fragment(seed,second))history.pushState(null,'',fragment(seed,second))
-  remember();resetView();render()
+  remember();adjust(false);render()
   if(mobile.matches)window.scrollTo({top:0,behavior:'instant'})
 }
 function restore(){
@@ -283,14 +300,14 @@ function restore(){
 function inspect(w){
   if(!w)return
   active=w;markSelection();renderDetail()
-  if(mobile.matches)detail.scrollIntoView({block:'start',behavior:'instant'})
+  if(mobile.matches&&mode==='list')actions.details()
 }
 function toggleFilters(show){
   pop.hidden=!show
   $('.filters').setAttribute('aria-expanded',String(show))
 }
 function changeFilters(){
-  active=seed;resetView();render();surface.scrollTop=0
+  active=seed;adjust(false);render();surface.scrollTop=0
 }
 function toggleMark(key,w){
   const before=data[key].includes(w.id)
@@ -333,7 +350,7 @@ function paged(list,items,template,empty,initial=36){
 function openSearch(pair=false){
   const roles=[...new Set(providers.map(p=>p.role))]
   openDialog(pair?'和《'+seed.title+'》一起找':'從哪部作品出發？',`
-    <label class="searchField">${icon('search')}<input type="search" id="query" autofocus maxlength="80" placeholder="試試「愚者之夜」或「Netflix 科幻」" aria-label="搜尋作品"></label>
+    <label class="searchField">${icon('search')}<input type="search" id="query" maxlength="80" placeholder="試試「愚者之夜」或「Netflix 科幻」" aria-label="搜尋作品"></label>
     <div class="sourceFilters">
       <select id="sourceChoice" aria-label="篩選來源"><option value="">所有來源</option>${roles.map(role=>
         `<optgroup label="${html(role)}">${providers.filter(p=>p.role===role).map(p=>
@@ -349,7 +366,7 @@ function openSearch(pair=false){
     $('#hits').textContent=found.length+' 個系列 · '+hint
     paged($('#matches'),found,w=>{
       const labels=refsFor(w).map(p=>p.label)
-      const description=[w.media.join('・'),w.genre.join(' · '),labels.join(' · ')].filter(Boolean).join('　')
+      const description=[w.year,w.media.join('・'),w.genre.join(' · '),labels.join(' · ')].filter(Boolean).join('　')
       return row(w,null,pair?'add':'go',false,description)
     },'找不到作品，試試較短的片名、原名，或改選所有來源。')
   }
@@ -361,17 +378,18 @@ function openSearch(pair=false){
     if(e.key==='Enter'){e.preventDefault();$('#matches button')?.click()}
     if(e.key==='ArrowDown'){e.preventDefault();$('#matches button')?.focus()}
   })
-  update();input.focus()
+  update();input.focus({preventScroll:true})
 }
 function openLibrary(tab='saved'){
   libraryTab=tab
   const tabs={saved:'我的收藏',seen:'看過的作品',history:'探索紀錄'}
-  const list=data[tab].map(id=>row(byId.get(id),null,'go',tab!=='history')).join('')
+  const list=data[tab]
   openDialog('我的片單',`<div class="libraryTabs">${Object.entries(tabs).map(([k,v])=>`<button data-act="tab" data-id="${k}" aria-pressed="${k===tab}">${v}</button>`).join('')}</div>
     <p class="muted">${volatile?'目前只保留在這個分頁。':'只保存在這個瀏覽器。'}${tab==='history'?'顯示最近 24 部作為起點的作品。':''}</p>
-    <div class="libraryList">${list||'<p>還沒有作品。用書籤收藏，或點眼睛標記看過。</p>'}</div>
+    <div class="libraryList"></div>
     <div class="between"><button data-act="preferences" class="textBtn">個人偏好</button>
-    ${tab==='history'&&list?'<button data-act="clearHistory" class="textBtn">清除探索紀錄</button>':''}</div>`)
+    ${tab==='history'&&list.length?'<button data-act="clearHistory" class="textBtn">清除探索紀錄</button>':''}</div>`)
+  paged($('.libraryList'),list,id=>row(byId.get(id),null,'go',tab!=='history'),'還沒有作品。用書籤收藏，或點眼睛標記看過。')
 }
 function groups(){
   openDialog('作品社群',`<p class="muted">${catalog.length} 個系列，${graph.edges} 條連線。點選社群，從最常一起出現的故事元素找到下一部作品。</p>
@@ -422,12 +440,14 @@ function vote(id,value){
 function about(){
   openDialog('關於餘韻 Yoin',`<article>
     <h3>喜歡一部作品的哪一點？</h3>
-    <p>搜尋片名、原名、主題或來源。可用空格組合條件，例如「Netflix 科幻」，也能篩選串流平台、出版社、動畫公司或發行單位。點文字節點比較作品。按「加入第二部」找同時符合兩部的推薦。點起點標籤可保留一個元素。按 / 搜尋，Esc 關閉視窗。</p>
+    <p>搜尋片名、原名、主題或來源。延伸目錄還能搜尋放送年與形式，例如「2018 電視動畫」。可用空格組合條件，例如「Netflix 科幻」，也能篩選串流平台、出版社、動畫公司或發行單位。點文字節點比較作品。按「加入第二部」找同時符合兩部的推薦。點起點標籤可保留一個元素。按 / 搜尋，Esc 關閉視窗。</p>
+    <p>手機上下滑動可以捲頁。選節點後，按圖下方的「查看」閱讀詳情。需要放大時按「調整視野」，按「完成」回到原本比例。</p>
     <h3>怎麼解讀這張圖？</h3>
     <p>藍線連到這次的推薦，線越粗，排序分數越高。灰色虛線是推薦之間的部分全站鄰接關係。為避免標題重疊，位置採固定排列。色點代表全站社群，可按下方圖例查看。</p>
-    <p>綜合分數採用 75% 標籤相似度與 25% 潛在語意分析（LSA）。氛圍模式另加重情緒標籤，語意模式提高短評與標籤向量的比重。雙作品使用調和平均數，跨社群模式加入介數中心性。分數反映編目規則，不能當作觀眾評分或喜歡機率。</p>
+    <p>綜合分數採用 75% 標籤相似度與 25% 潛在語意分析（LSA）。氛圍模式另加重情緒標籤，語意模式提高短評與標籤向量的比重。延伸目錄的標籤較少，比對分數會打折。兩部都有放送年份時，同分優先顯示年份相近的作品。雙作品使用調和平均數，跨社群模式加入介數中心性。分數反映編目規則，不能當作觀眾評分或喜歡機率。</p>
     <h3>資料與隱私</h3>
     <p>本站選錄 ${catalog.length} 個系列，版本合併，分類與短評含主觀判斷。片名只用於識別，權利歸各自權利人。本站未提供內頁、圖像或影音，與出版社和製作單位無隸屬關係。</p>
+    <p>延伸目錄選用 <a href="https://github.com/bangumi-data/bangumi-data/tree/111b53de5a5848552bb87ee8cd3f5229317e5fd4" target="_blank" rel="noopener noreferrer">bangumi-data 貢獻者的放送資料</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>），經篩選、轉繁體及合併。部分譯名與台灣版不同。漫畫標記與題材為本站整理，巴哈姆特作品庫收錄不代表動畫瘋已上架。</p>
     <p>來源索引整理於 ${reviewed}。部分連結對應單集、特定版本、書籍或公司目錄，僅表示該系列有相關紀錄。動畫和漫畫共用一個節點，平台連結可能只對應動畫。各地上架時間、可觀看季別與獨家權利請向平台確認。</p>
     <p>搜尋、收藏、看過、最近起點與選用的偏好訓練都在瀏覽器內。本站程式不傳送這些紀錄。同一網域下的其他專案可能存取同源儲存。造訪網站或另開外部連結仍會向各主機發出請求。分享連結只帶作品代號。</p>
     <p><a href="https://github.com/tsy9542/yoin-graph" target="_blank" rel="noopener noreferrer">技術與授權說明</a>　<a href="https://github.com/tsy9542/yoin-graph/issues" target="_blank" rel="noopener noreferrer">勘誤與權利聯繫</a></p>
@@ -446,7 +466,7 @@ const actions={
   backMap:()=>window.scrollTo({top:0,behavior:'instant'}),
   shuffle:()=>navigate(catalog.filter(w=>w!==seed)[Math.floor(Math.random()*(catalog.length-1))]),
   view:id=>{
-    if(mode!==id){mode=id;render()}
+    if(mode!==id){adjust(false);mode=id;render()}
     surface.scrollTop=0
     if(mobile.matches)window.scrollTo({top:0,behavior:'instant'})
   },
@@ -455,8 +475,10 @@ const actions={
   media:id=>{media=id;changeFilters()},
   lens:id=>{lens=id;changeFilters()},
   reset:()=>{focus=media='';omit=false;lens='balanced';changeFilters();toggleFilters(false)},
-  plus:()=>{scale=Math.min(2,scale+.25);moveView()},
-  minus:()=>{scale=Math.max(.75,scale-.25);moveView()},
+  details:()=>detail.scrollIntoView({block:'start',behavior:'instant'}),
+  adjust:()=>adjust(!editing),
+  plus:()=>{if(touchLayout.matches&&!editing)return;scale=Math.min(2,scale+.25);moveView()},
+  minus:()=>{if(touchLayout.matches&&!editing)return;scale=Math.max(.75,scale-.25);moveView()},
   fit:resetView,about,share,groups,group,stats,path,preferences,
   pair:()=>openSearch(true),add:id=>navigate(seed,byId.get(id)),
   unpair:()=>navigate(seed),swap:()=>navigate(second,seed),
@@ -470,7 +492,10 @@ const actions={
 document.addEventListener('click',e=>{
   if(!e.target.closest('.settings'))toggleFilters(false)
   const button=e.target.closest('button[data-act]')
-  if(button) actions[button.dataset.act]?.(button.dataset.id)
+  if(button){
+    if(editing&&!['plus','minus','fit','adjust'].includes(button.dataset.act))adjust(false)
+    actions[button.dataset.act]?.(button.dataset.id)
+  }
   if(e.target===modal){
     const box=modal.getBoundingClientRect()
     if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)modal.close()
@@ -480,25 +505,39 @@ pop.addEventListener('change',e=>{if(e.target.id==='omit'){omit=e.target.checked
 document.addEventListener('keydown',e=>{
   if(modal.open||e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return
   if(e.key==='/'){e.preventDefault();toggleFilters(false);openSearch()}
+  if(e.key==='Escape'&&editing){adjust(false);return}
   if(e.key==='Escape'){if(!pop.hidden)toggleFilters(false);else inspect(seed)}
   if(e.key==='+' || e.key==='=')actions.plus()
   if(e.key==='-')actions.minus()
 })
 surface.addEventListener('pointerover',e=>emphasize(e.target.closest('.node')?.dataset.n))
 surface.addEventListener('pointerleave',()=>emphasize(null))
-let start=null
+// Normal touch gestures belong to the browser. Only explicit adjustment
+// at a magnified scale may pan the graph on a phone.
 surface.addEventListener('pointerdown',e=>{
-  if(mode!=='graph'||e.target.closest('button')||!e.isPrimary || e.button!==0)return
-  start=[e.clientX-dx,e.clientY-dy]
+  if(!e.isPrimary){start=null;return}
+  if(mode!=='graph'||e.target.closest('button')||e.button!==0)return
+  if((touchLayout.matches||e.pointerType==='touch')&&(!editing||scale<=1))return
+  start={id:e.pointerId,x:e.clientX,y:e.clientY,dx,dy}
   surface.setPointerCapture(e.pointerId)
 })
 surface.addEventListener('pointermove',e=>{
-  if(!start||!e.isPrimary)return
-  dx=e.clientX-start[0];dy=e.clientY-start[1];moveView()
+  if(start?.id!==e.pointerId)return
+  const x=e.clientX-start.x,y=e.clientY-start.y
+  if(Math.hypot(x,y)<6)return
+  dx=start.dx+x;dy=start.dy+y;moveView()
 })
-surface.addEventListener('lostpointercapture',()=>{start=null})
+for(const event of ['lostpointercapture','pointercancel','pointerup']){
+  surface.addEventListener(event,e=>{if(e.pointerId===start?.id)start=null})
+}
 window.addEventListener('popstate',restore)
 window.addEventListener('hashchange',restore)
 document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon))
 restore();train();render()
-new ResizeObserver(()=>{if(mode==='graph'){resetView();drawGraph()}}).observe(surface)
+let previousWidth=surface.clientWidth,previousLayout=layout().length
+new ResizeObserver(()=>{
+  const width=surface.clientWidth,count=layout().length
+  if(width===previousWidth&&count===previousLayout)return
+  previousWidth=width;previousLayout=count
+  if(mode==='graph'){adjust(false);drawGraph()}
+}).observe(surface)

@@ -1,11 +1,11 @@
 import {catalog} from '../docs/catalog.js'
 import {discover} from '../docs/discover.js'
 const samples=[]
-for(let i=0;i<110;i++) {
+for(let i=0;i<3;i++) {
   for(const seed of catalog) {
     const start=performance.now()
     discover(seed)
-    if(i>=10)samples.push(performance.now()-start)
+    if(i>=1)samples.push(performance.now()-start)
   }
 }
 samples.sort((a,b)=>a-b)

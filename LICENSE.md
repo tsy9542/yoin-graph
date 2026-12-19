@@ -8,3 +8,9 @@
 - 新增來源前須確認欄位、用途、取得方式、可否儲存與公開、署名、更新及撤回條件。記錄來源網址、版本、取得日期、適用條款與審核結果。來源不明或權利有疑義時先不收錄。公開可讀不等同取得重製許可。
 
 如需更正或提出權利疑義，請在[專案議題區](https://github.com/tsy9542/yoin-graph/issues/new)提供作品代號、頁面、爭議欄位與可公開的佐證連結。請勿公開個資、授權合約、證件或未發表素材。收到具體通知後，維護者應先檢查並視需要下架爭議項目，重建快照、檢查發布副本及快取，再依權利狀態處理。GitHub 另提供[著作權通知管道](https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy)。
+
+## 延伸目錄的開放授權資料
+
+[bangumi-data 貢獻者](https://github.com/bangumi-data/bangumi-data/tree/111b53de5a5848552bb87ee8cd3f5229317e5fd4)的放送資料採用[創用 CC 姓名標示 4.0 國際授權條款（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)。本次於 2026-12-19 選錄名稱、別稱、放送年、形式與部分網站識別碼，經選擇、去重、合併、轉繁體、補充別稱及重新編排，存放於 extensiona.js 與 extensionb.js。題材分類及漫畫標記由本站另行整理。
+
+上述兩個資料檔的改編與新增欄位也依 CC BY 4.0 釋出。第一段保留權利的說明不限制這些資料的再利用。轉用時請保留來源、作者、授權連結並註明變更。授權不包含外站的圖像、影音、漫畫內容或商標，也不表示原作者或平台背書。

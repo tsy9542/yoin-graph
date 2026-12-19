@@ -1,3 +1,4 @@
+import {extension} from "./topics.js"
 // 一列是一個系列。A 動畫、M 漫畫、B 兩種皆收錄。後三組標籤是題材、情節與氛圍。
 // 編輯資料為純文字，搜尋用的別稱用斜線串接。不收錄作品圖像。
 const rows = `
@@ -237,7 +238,7 @@ aoashi|青之蘆葦|アオアシ|Ao Ashi/青之芦苇|B|運動 劇情|修練 夢
 tsubasa|足球小將翼|キャプテン翼|Captain Tsubasa/足球小將/隊長小翼/足球小将翼/足球小将/队长小翼|B|運動 冒險|夢想 夥伴 競技 修練|熱血 勵志|足球既是朋友，也是通往世界的門票。
 days|DAYS 足球少年|DAYS|Days|B|運動 校園|友情 夥伴 成長 修練|勵志 溫暖|沒有球技的新手靠跑動跟上整支球隊。
 giantkilling|逆轉監督|GIANT KILLING|Giant Killing/逆转监督|B|運動 職場|競技 夥伴 職人 交鋒|機智 熱血|弱隊教練從對手的自信裡找破口。
-pedal|飆速宅男|弱虫ペダル|Yowamushi Pedal/弱蟲腳踏板/飙速宅男/弱虫脚踏板|B|運動 校園|夥伴 競技 修練 友情|熱血 勵志|騎車去買動漫周邊，意外練出了爬坡力。
+pedal|飆速宅男|弱虫ペダル|Yowamushi Pedal/弱蟲腳踏板/飙速宅男/弱虫脚踏板|B|運動 校園|夥伴 競技 修練 友情|熱血 勵志|騎車去買動畫周邊，意外練出了爬坡力。
 initial|頭文字D|頭文字D|Initial D/頭文字Ｄ/头文字D/头文字Ｄ|B|運動 動作|家人 競技 交鋒 修練|緊張 熱血|送豆腐的山道成了最熟悉的賽道。
 mf|MF GHOST 燃油車鬥魂|MFゴースト|MF Ghost/燃油車鬥魂/MF GHOST 燃油车斗魂/燃油车斗魂|B|運動 動作|競技 夢想 交鋒 追查|緊張 熱血|電動車普及的年代，公路仍響起引擎聲。
 medalist|金牌得主|メダリスト|Medalist/舞冰的祈願/舞冰的祈愿|B|運動 劇情|修練 夢想 競技 夥伴|勵志 細膩|錯過起跑線的師徒一起挑戰花式滑冰。
@@ -618,3 +619,4 @@ export const catalog = rows.trim().split('\n').map(line => {
   return { id,title,original,aliases:aliases.split('/'),media,
     genre:genre.split(' '), story:story.split(' '), mood:mood.split(' '),note }
 })
+catalog.push(...extension)

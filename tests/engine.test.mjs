@@ -6,7 +6,7 @@ const {find,byId,related} = makeIndex(catalog)
 test('unique valid series with text only',()=>{
   assert.equal(byId.size,catalog.length)
   for (const w of catalog) {
-    assert.match(w.id,/^[a-z-]+$/)
+    assert.match(w.id,/^(?:[a-z-]+|bgm-[1-9][0-9]{0,6})$/)
     assert.ok(w.title && w.note && w.original && w.media.length)
     assert.ok(!('art' in w || 'image' in w))
     assert.ok(fields.every(f=>w[f].length))
@@ -20,12 +20,13 @@ test('search normalizes multiple languages, punctuation and width',()=>{
   assert.equal(find('<script>alert(1)</script>').length,0)
 })
 test('all similarities symmetric, bounded and explicable',()=>{
+  const sets=new Map(catalog.map(w=>[w,new Set(tags(w))]))
   for(const a of catalog) for(const b of catalog) {
     const {score,shared}=compare(a,b)
     assert.ok(score>=0 && score<=1)
     assert.equal(score,compare(b,a).score)
     if(a===b)assert.ok(score>.999)
-    assert.deepEqual(shared,tags(a).filter(t=>tags(b).includes(t)))
+    assert.deepEqual(shared,[...sets.get(a)].filter(t=>sets.get(b).has(t)))
   }
 })
 test('indexed retrieval matches exhaustive truth on every seed',()=>{
