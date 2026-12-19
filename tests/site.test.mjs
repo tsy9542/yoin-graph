@@ -7,7 +7,7 @@ const root=new URL('../docs/',import.meta.url)
 const read=file=>readFileSync(new URL(file,root),'utf8')
 test('static release contains only modules, CSS and HTML, without embedded artwork',()=>{
   for(const name of readdirSync(root)){
-    assert.match(name,/^(?:[a-z]+\.js|index\.html|style\.css|\.nojekyll)$/)
+    assert.match(name,/^(?:[a-z]+\.js|(?:index|methods)\.html|style\.css|\.nojekyll)$/)
     assert.doesNotMatch(read(name),/<(?:img|image|picture|iframe|video|canvas)\b|data:image|url\s*\(\s*['"]?https?:/i)
   }
   for(const w of catalog)for(const tag of tags(w))assert.doesNotMatch(tag,/[<>"&]/)
@@ -30,6 +30,6 @@ test('manual map adjustment on touch keeps native page zoom and vertical scrolli
   assert.match(css,/touch-action:pan-y pinch-zoom/)
   assert.match(css,/font-size:max\(16px,1rem\)/)
   assert.match(js,/!editing\|\|scale<=1/)
-  assert.match(js,/if\(touchLayout.matches&&\!editing\)return;scale=/)
+  assert.match(js,/if\(touchLayout.matches&&\!editing\)return;zoom/)
   assert.doesNotMatch(js,/addEventListener\(['"](?:dblclick|wheel|gesturestart)['"]/)
 })

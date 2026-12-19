@@ -5,6 +5,7 @@ import {compare} from '../docs/engine.js'
 import {graph} from '../docs/network.js'
 import {build,louvain,modularity,betweenness} from '../tools/network.mjs'
 import {index,route,discover,info,bridges,harmonic} from '../docs/discover.js'
+import {affinity,adjustScore} from '../docs/feedback.js'
 import {learn,normalized} from '../docs/preference.js'
 const work=id=>index.byId.get(id)
 const first=work('frieren'),second=work('violet')
@@ -108,9 +109,10 @@ test('graph convolution requires opt-in and both classes, changes scores by at m
   const personal=learn(graph.nodes,votes,true)
   assert.ok(personal.every(x=>x>=0&&x<=1))
   assert.ok(personal[info(first).i]>personal[info(work('haikyu')).i])
+  const signal=affinity(catalog,votes,true)
   const scores=new Map(discover(first).map(m=>[m.work,m.score]))
-  for(const m of discover(first,{personal})){
-    close(m.score,.85*scores.get(m.work)+.15*personal[info(m.work).i])
+  for(const m of discover(first,{personal,signal})){
+    close(m.score,adjustScore(scores.get(m.work),signal[info(m.work).i],personal[info(m.work).i]))
     assert.ok(Math.abs(m.score-scores.get(m.work))<=.15)
   }
 })

@@ -1,8 +1,13 @@
+import {tr,t,lang,title,titleLang,labels,methodLink,languageSelect,languageChange} from './locale.js'
+import {newsCard,forWork,areas,inRegion,checked} from './news.js'
+import {intro,hasIntro} from './intro.js'
+import {positions,edgesFor} from './map.js'
+import {affinity} from './feedback.js'
 import {official,validOfficial} from './sources.js'
 import {catalog} from './catalog.js'
 import {compare,tags,scoreLabel} from './engine.js'
-import {providers,refsFor,reviewed} from './references.js'
-import {discover,info,route,index,bridges,groupName,search} from './discover.js'
+import {providers,refsFor} from './references.js'
+import {discover,info,route,index,bridges,search} from './discover.js'
 import {graph} from './network.js'
 import {icon} from './icons.js'
 
@@ -17,7 +22,7 @@ function adjust(on){
   start=null
   $('#workspace').classList.toggle('editing',editing)
   $('.adjust').setAttribute('aria-expanded',String(editing))
-  $('.adjust span').textContent=editing?'完成':'調整視野'
+  $('.adjust span').textContent=tr(editing?'完成':'調整視野')
   if(!editing)resetView()
 }
 touchLayout.addEventListener('change',()=>adjust(false))
@@ -26,7 +31,7 @@ const lenses={balanced:'綜合',mood:'氛圍',semantic:'語意',bridge:'跨社�
 const key='yoin.v2', prefKey='yoin.preference.v1'
 let seed,second,active,mode='graph',media='',focus='',lens='balanced',omit=false
 let results=[],scale=1,dx=0,dy=0,messageTimer,libraryTab='saved',volatile=false
-let worker=null,personal=null,learning=false,failed=false
+let worker=null,personal=null,signal=null
 const data={saved:[],seen:[],history:[],consent:false,votes:{}}
 // Project pages under the same origin share browser storage. Treat every field
 // as untrusted. Never accept code, free text, URLs or model weights from it.
@@ -59,14 +64,14 @@ function persistPreferences(){
     else localStorage.setItem(prefKey,JSON.stringify({consent:true,votes:data.votes}))
   }catch{
     volatile=true
-    toast(data.consent?'偏好只用於這次瀏覽':'已停止學習。無法確認刪除，請清除此網站的儲存空間。')
+    toast(t('無法儲存變更，請檢查瀏覽器的儲存空間。','保存できません。ブラウザの設定をご確認ください。','Could not save changes. Check browser storage.'))
   }
 }
 function syncPreferences(){
   let raw
   try{raw=localStorage.getItem(prefKey)}catch{return}
   readPreferences(raw)
-  train();render()
+  train();refreshRanking()
   if(modal.open&&modal.classList.contains('settingsDialog'))preferences()
 }
 window.addEventListener('storage',e=>{if(e.key===prefKey||e.key===null)syncPreferences()})
@@ -80,30 +85,20 @@ function tally(){
   return [v.filter(x=>x===1).length,v.filter(x=>x===-1).length]
 }
 function train(){
-  worker?.terminate();worker=null;personal=null;learning=false;failed=false
+  worker?.terminate();worker=null;personal=null;signal=affinity(catalog,data.votes,data.consent)
   if(!data.consent||Math.min(...tally())<2)return
   const finish=(scores,problem)=>{
-    personal=scores;learning=false;failed=problem
+    personal=scores
     worker?.terminate();worker=null
-    const top=detail.scrollTop
-    render();detail.scrollTop=top
-    if(modal.open&&modal.classList.contains('settingsDialog'))preferences()
+    refreshRanking()
   }
   try{
-    learning=true
     const task=new Worker(new URL('./train.js',import.meta.url),{type:'module'})
     worker=task
     task.onmessage=e=>{if(worker===task)finish(e.data,false)}
     task.onerror=()=>{if(worker===task)finish(null,true)}
     task.postMessage({votes:data.votes,consent:data.consent})
   }catch{finish(null,true)}
-}
-function prefsState(){
-  const [yes,no]=tally()
-  if(!data.consent)return '個人化已關閉'
-  if(failed)return '模型未能啟動，使用原始排序'
-  if(learning)return '正在本機學習偏好'
-  return personal?'已套用個人化排序':'還需 '+Math.max(0,2-yes)+' 個喜歡、'+Math.max(0,2-no)+' 個不感興趣'
 }
 function toast(text){
   $('#toast').textContent=text
@@ -112,23 +107,29 @@ function toast(text){
   messageTimer=setTimeout(()=>$('#toast').classList.remove('show'),2400)
 }
 function symbol(action,name,label){
+  label=tr(label)
   return `<button data-act="${action}" class="symbol" title="${label}" aria-label="${label}">${icon(name)}</button>`
 }
 function flag(w,key){
   const on=data[key].includes(w.id)
   const label=key==='saved'?(on?'取消收藏':'加入收藏'):(on?'取消看過':'標為看過')
-  return `<button class="flag" data-id="${w.id}" data-act="${key}" title="${label}" aria-pressed="${on}" aria-label="${label} ${html(w.title)}">${icon(key==='saved'?'bookmark':'eye')}</button>`
+  return `<button class="flag" data-id="${w.id}" data-act="${key}" title="${tr(label)}" aria-pressed="${on}" aria-label="${tr(label)} ${html(title(w))}">${icon(key==='saved'?'bookmark':'eye')}</button>`
 }
 const dot=w=>`<span class="dot g${info(w).group}" aria-hidden="true"></span>`
 function row(w,match=null,action='go',withMark=false,description=''){
-  const label=description||(match?(match.shared.length?match.shared.slice(0,3).join(' · '):'標籤與短評的語意相近'):w.media.join('・')+'　'+w.genre.join(' · '))
+  const label=description||(match?(match.shared.length?labels(match.shared.slice(0,3)):t('語意相近','意味が近い','Similar themes')):labels(w.media)+' · '+labels(w.genre))
   return `<div class="row">
     <button class="entry" data-act="${action}" data-id="${w.id}">${dot(w)}
-      <span class="entryText"><b>${html(w.title)}</b><small>${html(label)}</small></span>
-      ${match?`<span class="score" title="排序分數，滿分 100">${scoreLabel(match.score)}<small> 分</small></span>`:''}
+      <span class="entryText"><b lang="${titleLang(w)}">${html(title(w))}</b><small>${html(label)}</small></span>
+      ${match?`<span class="score" title="${t('排序分數，滿分 100','100点満点','Score out of 100')}">${scoreLabel(match.score)}<small>/100</small></span>`:''}
     </button>${withMark?flag(w,libraryTab):''}</div>`
 }
-function resetView(){scale=1;dx=dy=0;moveView()}
+function resetView(){
+  const compact=scale<1
+  scale=1;dx=dy=0
+  if(compact&&seed&&mode==='graph')drawGraph()
+  else moveView()
+}
 function moveView(){
   surface.classList.toggle('magnified',scale>1)
   const plane=$('#plane')
@@ -136,144 +137,189 @@ function moveView(){
   const slack=touchLayout.matches?1:.55
   const maxX=surface.clientWidth*Math.max(0,scale-slack)/2,maxY=(touchLayout.matches?plane.clientHeight+38:surface.clientHeight)*Math.max(0,scale-slack)/2
   dx=Math.max(-maxX,Math.min(maxX,dx));dy=Math.max(-maxY,Math.min(maxY,dy))
-  plane.style.transform=`translate(${dx}px,${dy}px) scale(${scale})`
-  $('[data-act="minus"]').disabled=scale<=.75
+  plane.style.transform=`translate(${dx}px,${dy}px) scale(${Math.max(1,scale)})`
+  $('[data-act="minus"]').disabled=scale<=.5
   $('[data-act="plus"]').disabled=scale>=2
 }
-function layout(){
-  const w=surface.clientWidth,h=surface.clientHeight
-  if(w<575)return [[50,49],[25,22],[75,22],[25,76],[75,76],[50,4],[50,95]]
-  if(w<805||h<545)return [[50,50],[24,19],[76,19],[19,51],[81,51],[25,81],[75,81],[50,6],[50,94]]
-  return [[50,49],[30,24],[69,23],[26,63],[72,65],[50,6],[12,41],[88,42],[50,92],[84,84],[15,84]]
+function zoom(change){
+  const before=scale
+  scale=Math.max(.5,Math.min(2,scale+change))
+  if(before===scale)return
+  dx=dy=0
+  if(Math.min(scale,before)<1)drawGraph()
+  else moveView()
+}
+function layout(at=scale){return positions(surface.clientWidth,surface.clientHeight,at)}
+function nextOverview(){
+  const capacity=level=>Math.min(layout(level).length,results.length+1)
+  for(const level of [.75,.5]){
+    if(level<scale&&capacity(level)>capacity(scale))return {level,size:capacity(level)}
+  }
+  return {level:1,size:capacity(1)}
 }
 function node(w,i,m){
-  const label=i?'排序分數 '+scoreLabel(m.score):'探索起點'
-  const text=`<span>${html(w.title)}</span>`
-  const pair=i===0&&second
-  return `<button class="node g${info(w).group} ${i?'':'seed'}" data-act="inspect" data-id="${w.id}" data-n="${i}" aria-label="${html(w.title)}${pair?' 與 '+html(second.title):''}，${label}" title="${html(w.title)}｜${label}">
-    ${i?dot(w):''}<span class="nodeLabel">${text}${pair?`<span>＋ ${html(second.title)}</span>`:''}</span>
+  const label=i?t('排序分數 ','スコア ','Score ')+scoreLabel(m.score):t('探索起點','起点','Starting point')
+  const text=html(title(w)), pair=i===0&&second
+  const caption=text+(pair?' ＋ '+html(title(second)):'')
+  const point=i&&scale<1
+  return `<button class="node g${info(w).group} ${point?'point':i?'':'seed'}" data-act="inspect" data-id="${w.id}" data-n="${i}" aria-label="${caption} · ${label}" data-tip="${caption} · ${label}" lang="${titleLang(w)}">
+    ${point?'<span aria-hidden="true"></span>':`${i?dot(w):''}<span class="nodeLabel"><span>${text}</span>${pair?`<span>＋ ${html(title(second))}</span>`:''}</span>`}
   </button>`
 }
 function drawGraph(){
   const coords=layout(),near=results.slice(0,coords.length-1)
-  if(!near.length){surface.innerHTML=empty();$('#graphFoot').hidden=true;return}
+  if(!near.length){surface.innerHTML=empty();$('#mapStatus').textContent='';$('#graphFoot').hidden=true;return}
+  $('#graphFoot').hidden=false
   const current=[seed,...near.map(m=>m.work)]
-  const edges=near.map((m,i)=>[0,i+1,m.score])
-  for(let i=1;i<current.length;i++)for(let j=i+1;j<current.length;j++){
-    const [x,y]=coords[i],[u,v]=coords[j]
-    if(Math.hypot(x-u,y-v)>54)continue
-    const link=info(current[i]).neighbors.find(([k])=>k===info(current[j]).i)
-    if(link)edges.push([i,j,link[1]])
-  }
-  const lines=edges.map(([a,b,score])=>{
-    const [x,y]=coords[a],[u,v]=coords[b]
-    const bend=(a+b)%2===0?.06:-.06
-    const cx=(x+u)/2+(v-y)*bend, cy=(y+v)/2-(u-x)*bend
-    return `<path class="${a===0?'primary':'secondary'}" data-a="${a}" data-b="${b}" d="M${x} ${y}Q${cx} ${cy} ${u} ${v}" vector-effect="non-scaling-stroke" stroke-width="${a===0?.55+score*3:.8+score}"/>`
-  })
-  surface.innerHTML=`<div id="plane"><svg class="links" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">${lines.join('')}</svg>
-    ${current.map((w,i)=>node(w,i,near[i-1])).join('')}</div>`
+  const lines=edgesFor(current,near,coords,info,scale<1)
+  surface.innerHTML=`<div id="plane" class="${scale<1?'overview':''}"><svg class="links" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg>
+    ${current.map((w,i)=>node(w,i,near[i-1])).join('')}</div><div id="mapTip" hidden></div>`
   surface.querySelectorAll('.node').forEach((el,i)=>{
     el.style.left=coords[i][0]+'%';el.style.top=coords[i][1]+'%'
   })
+  const next=nextOverview(),size=next.size
+  $('.expandMap').textContent=next.level===1?t('返回片名','作品名に戻る','Show titles'):
+    t('展開至 '+size+' 部',size+'作品に拡大','Show '+size+' titles')
+  $('.expandMap').title=t('目前顯示 '+current.length+' 部','表示中 '+current.length+'作品',current.length+' titles shown')
+  $('#mapStatus').textContent=$('.expandMap').title
+  $('.expandMap').hidden=scale>=1&&results.length<=near.length
   markSelection();moveView()
 }
 function markSelection(){
   const preview=mobile.matches&&mode==='graph'&&seed!==active
   $('.peek').hidden=!preview
-  $('.peek span').textContent=preview?'查看 '+active.title:''
+  $('.peek span').textContent=preview?t('查看 ','見る ','View ')+title(active):''
   $('.legend').hidden=preview
   surface.querySelectorAll('[data-act="inspect"]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.id===active.id)))
+  const selected=$('.point[aria-pressed=true]')
+  if(selected)emphasize(selected)
 }
-function emphasize(i){
+function emphasize(el){
+  const i=el?.dataset.n
   surface.querySelectorAll('.links path').forEach(p=>{
     const hit=p.dataset.a===i||p.dataset.b===i
     p.classList.toggle('faint',!!i&&!hit);p.classList.toggle('strong',!!i&&hit)
   })
+  const tip=$('#mapTip')
+  if(!tip)return
+  tip.hidden=!el
+  if(!el)return
+  tip.textContent=el.dataset.tip
+  const b=el.getBoundingClientRect(),s=surface.getBoundingClientRect()
+  tip.style.left=Math.min(s.width-tip.offsetWidth-6,Math.max(6,b.left-s.left+(b.width-tip.offsetWidth)/2))+'px'
+  const y=b.top-s.top-tip.offsetHeight-4
+  tip.style.top=(y<116?b.bottom-s.top+4:y)+'px'
 }
 function empty(){
-  return '<div class="empty"><b>沒有符合的作品</b><p>試試其他角度，或放寬篩選條件。</p><button class="primaryBtn" data-act="reset">清除篩選與角度</button></div>'
+  return `<div class="empty"><b>${t('沒有符合的作品','該当する作品がありません','No matches')}</b><p>${t('試試其他角度，或放寬篩選條件。','条件を変更してみてください。','Try another lens or a broader filter.')}</p><button class="primaryBtn" data-act="reset">${t('清除篩選與角度','条件をリセット','Reset filters')}</button></div>`
 }
-const seedLabel=()=>[seed,second].filter(Boolean).map(w=>'《'+html(w.title)+'》').join('與')
 function drawList(){
-  surface.innerHTML=results.length?`<div class="listing"><h2>${seedLabel()}的推薦</h2><p class="muted">共 ${results.length} 部，依${lenses[lens]}分數排序</p>
+  const name=[seed,second].filter(Boolean).map(w=>html(title(w))).join(' × ')
+  surface.innerHTML=results.length?`<div class="listing"><h2>${name}</h2><p class="muted">${results.length} ${t('部作品','作品','titles')} · ${tr(lenses[lens])}</p>
     <div class="listGrid"></div></div>`:empty()
   if(results.length)paged($('.listGrid'),results,m=>row(m.work,m,'inspect'),'')
   markSelection()
 }
 function chips(){
-  return tags(seed).map(t=>`<button data-act="focus" data-id="${html(t)}" aria-pressed="${t===focus}">${html(t)}</button>`).join('')
+  return tags(seed).map(k=>`<button data-act="focus" data-id="${html(k)}" aria-pressed="${k===focus}">${tr(k)}</button>`).join('')
 }
 function renderFilters(){
   const count=Number(!!media)+Number(omit)+Number(!!focus)
-  $('#filterLabel').textContent=count?'篩選 ('+count+')':'篩選'
+  $('#filterLabel').textContent=tr('篩選')+(count?' ('+count+')':'')
   $('.filters').classList.toggle('applied',count>0)
-  $('#lenses').innerHTML=Object.entries(lenses).map(([id,label])=>`<button data-act="lens" data-id="${id}" aria-pressed="${lens===id}">${label}</button>`).join('')
-  pop.innerHTML=`<div class="between"><b>作品篩選</b><button data-act="reset" class="textBtn">清除</button></div>
-    <p>媒體類型</p><div class="media">${['','動畫','漫畫'].map(k=>`<button data-act="media" data-id="${k}" aria-pressed="${k===media}">${k||'全部'}</button>`).join('')}</div>
-    <p>保留第一部的一個元素</p><div class="tags">${chips()}</div>
-    <label><input type="checkbox" id="omit" ${omit?'checked':''}> 隱藏看過的作品</label>
-    <button class="primaryBtn" data-act="filter">查看 ${results.length} 部作品</button>`
+  $('#lenses').innerHTML=Object.entries(lenses).map(([id,label])=>`<button data-act="lens" data-id="${id}" aria-pressed="${lens===id}">${tr(label)}</button>`).join('')
+  pop.innerHTML=`<div class="between"><b>${tr('篩選')}</b><button data-act="reset" class="textBtn">${t('清除','リセット','Reset')}</button></div>
+    <p>${t('媒體類型','種類','Format')}</p><div class="media">${['','動畫','漫畫'].map(k=>`<button data-act="media" data-id="${k}" aria-pressed="${k===media}">${k?tr(k):t('全部','すべて','All')}</button>`).join('')}</div>
+    <p>${t('保留第一部的一個元素','起点の要素を一つ選ぶ','Keep one theme from the first title')}</p><div class="tags">${chips()}</div>
+    <label><input type="checkbox" id="omit" ${omit?'checked':''}> ${t('隱藏看過的作品','視聴済みを隠す','Hide titles I’ve seen')}</label>
+    <button class="primaryBtn" data-act="filter">${t('查看結果','結果を見る','View matches')} · ${results.length}</button>`
 }
-function voteBar(w){
-  return `<div class="voteBar">${[1,-1].map(v=>`<button class="vote" data-act="${v===1?'like':'skip'}" data-id="${w.id}" aria-label="${v===1?'喜歡':'不感興趣'} ${html(w.title)}" aria-pressed="${data.votes[w.id]===v}">${v===1?'喜歡':'不感興趣'}</button>`).join('')}</div>`
+function feedbackPanel(w){
+  const v=data.votes[w.id]
+  const explanation=v?(v===1?
+    t('已提高這類作品的推薦權重。再按一次取消。','似た作品を優先します。もう一度押すと解除。','Similar titles get a boost. Tap again to undo.'):
+    t('已降低這類作品的推薦權重。再按一次取消。','似た作品を減らします。もう一度押すと解除。','Similar titles rank lower. Tap again to undo.')):
+    t('多推薦會提高相似作品的分數，少推薦會降低。','似た作品の点数を上げたり、下げたりできます。','More raises the scores of similar titles. Less lowers them.')
+  return `<section class="taste" aria-label="${t('個人偏好','好み','Preferences')}">
+    <div class="between"><b>${t('想看更多這類作品嗎？','似た作品をもっと見る？','Want more like this?')}</b>
+    <button class="textBtn" data-act="preferences">${t('管理偏好','好みの設定','Manage')}</button></div>
+    <div class="voteBar">${[1,-1].map(k=>`<button class="vote" data-act="${k===1?'like':'skip'}" data-id="${w.id}" aria-pressed="${v===k}">
+     ${icon(v===k?'check':k===1?'heart':'less')}${k===1?t('多推薦這類','もっと見る','More like this'):t('少推薦這類','少なくする','Less like this')}</button>`).join('')}</div>
+    <p role="status">${explanation}${volatile?t(' 僅限本次瀏覽。',' 今回のみ有効です。',' This session only.'):''}</p>
+  </section>`
 }
-function analysis(w){
-  const n=info(w)
-  return `<div class="metaLine"><button class="groupName" data-act="group" data-id="${n.group}">${dot(w)}${html(groupName(n.group))}</button>
-    <button class="textBtn" data-act="stats" data-id="${w.id}">橋接排名 #${bridges.indexOf(w)+1}</button></div>`
-}
+const groupTitle=i=>labels(graph.communities[i].labels.slice(0,2),lang==='en'?' · ':'・')
 function compareText(m,w){
-  const evidence=(a,e)=>`<section class="evidence"><b>與《${html(a.title)}》</b>
-    <p>${e.shared.length?'共同元素為'+html(e.shared.join('、'))+'。':'沒有相同標籤，短評與標籤的語意向量接近。'}</p>
-    <small>標籤 ${scoreLabel(e.score)}　氛圍 ${scoreLabel(e.mood)}　語意 ${scoreLabel(e.meaning)}</small></section>`
-  const extras=tags(w).filter(t=>!m.shared.includes(t))
+  const evidence=(a,e)=>`<section class="evidence"><b>${t('對照','比較','Compared with')} · ${html(title(a))}</b>
+    <p>${e.shared.length?t('共同元素','共通点','Shared')+' · '+html(labels(e.shared)):t('語意向量相近','意味が近い作品','Related by semantic similarity')}</p>
+    <small>${t('標籤','タグ','Tags')} ${scoreLabel(e.score)}　${tr('氛圍')} ${scoreLabel(e.mood)}　${tr('語意')} ${scoreLabel(e.meaning)}</small></section>`
+  const extras=tags(w).filter(k=>!m.shared.includes(k))
   return `<div class="compare">${evidence(seed,m.first)}${second?evidence(second,m.other):''}
-    ${extras.length?`<p>這部還有${html(extras.slice(0,3).join('、'))}的元素。</p>`:''}
-    ${lens==='bridge'?`<p>跨社群分數包含介數中心性，全站排名第 ${bridges.indexOf(w)+1}。</p>`:''}
-    </div><button class="primaryBtn" data-act="go" data-id="${w.id}">${icon('graph')}從這部繼續探索</button>
-    <button class="outlineBtn" data-act="add" data-id="${w.id}">${second?'換成第二部':'和起點一起找'}</button>`
-}
-function officialLink(w){
-  const url=official.get(w.id)
-  return validOfficial(url)?`<a href="${html(url)}" target="_blank" rel="noopener noreferrer">作品資料 ↗</a>`:''
+    ${extras.length?`<p>${t('其他特色','その他の要素','Also features')} · ${html(labels(extras.slice(0,3)))}</p>`:''}
+    ${lens==='bridge'?`<p>${t('橋接排名','橋渡し順位','Bridge rank')} #${bridges.indexOf(w)+1}</p>`:''}
+    </div><button class="primaryBtn" data-act="go" data-id="${w.id}">${icon('graph')}${t('從這部繼續探索','ここから探す','Explore from here')}</button>
+    <button class="outlineBtn" data-act="add" data-id="${w.id}">${second?t('換成第二部','2作品目を変更','Replace second title'):t('和起點一起找','起点と一緒に探す','Pair with starting title')}</button>`
 }
 function sourceLinks(w){
-  const sources=refsFor(w)
-  if(!sources.length)return ''
-  return `<nav class="sourceLinks" aria-label="系列相關來源"><span>來源</span>${sources.map(p=>
-    `<a href="${html(p.links[w.id])}" target="_blank" rel="noopener noreferrer" title="${html(p.role)} · 可能僅涵蓋部分版本或季別">${html(p.label)} ↗</a>`
-  ).join('')}</nav>`
+  const sources=refsFor(w), url=official.get(w.id)
+  return `<nav class="sourceLinks" aria-label="${t('系列相關來源','参考情報','Series sources')}"><span>${t('來源','出典','Sources')}</span>
+    ${validOfficial(url)?`<a href="${html(url)}" target="_blank" rel="noopener noreferrer">${tr('作品資訊')} ↗</a>`:''}
+    ${sources.map(p=>`<a href="${html(p.links[w.id])}" target="_blank" rel="noopener noreferrer" title="${html(tr(p.role))}">${html(tr(p.label))} ↗</a>`).join('')}</nav>`
 }
 function renderDetail(){
-  const w=active,isRoot=w===seed,m=results.find(m=>m.work===w)
-  const wtitle=html(w.title)
-  detail.innerHTML=`<div class="between detailHead"><strong>${icon(isRoot?'pin':'graph')}${isRoot?(second?'雙作品交集':'探索起點'):'關聯作品'}</strong>
-    <div class="actions"><button class="textBtn backMap" data-act="backMap">回到${mode==="graph"?"圖上":"清單"}</button>
-    ${isRoot?symbol('history','history','探索紀錄'):'<button class="textBtn" data-act="root">回到起點</button>'}
+  const w=active,isRoot=w===seed,m=results.find(m=>m.work===w), related=forWork(w.id)
+  const wtitle=html(title(w)),sub=title(w)===w.original?w.title:w.original
+  const n=info(w)
+  const demo=(!isRoot?w:second||results[0]?.work)
+  const method=$('#footer a')
+  method.href='./methods.html?lang='+lang+'#'+fragment(seed,demo).slice(1)
+  detail.innerHTML=`<div class="between detailHead"><strong>${icon(isRoot?'pin':'graph')}${isRoot?(second?t('雙作品交集','2作品の共通点','Pair'):t('探索起點','起点','Start')):t('關聯作品','関連作品','Match')}</strong>
+    <div class="actions"><button class="textBtn backMap" data-act="backMap">↑ ${tr(mode==='graph'?'關聯圖':'清單')}</button>
+    ${isRoot?symbol('history','history','探索紀錄'):`<button class="textBtn" data-act="root">${t('回到起點','起点へ','Back')}</button>`}
     ${symbol('share','link','複製作品連結')}</div></div>
-    <div class="between titleRow"><h1>${wtitle}</h1><div class="flags">${flag(w,'seen')}${flag(w,'saved')}</div></div>
-    ${w.original!==w.title?`<div class="original" lang="ja">${html(w.original)}</div>`:''}
-    <div class="formats">${w.media.map(t=>`<span>${t}</span>`).join('')}${m?`<strong>排序 ${scoreLabel(m.score)} 分</strong>`:''}
-    ${officialLink(w)}</div>
+    <div class="between titleRow"><h1 lang="${titleLang(w)}">${wtitle}</h1><div class="flags">${flag(w,'seen')}${flag(w,'saved')}</div></div>
+    ${sub!==title(w)?`<div class="original" lang="${sub===w.original?'ja':'zh-Hant'}">${html(sub)}</div>`:''}
+    <div class="formats">${w.media.map(k=>`<span>${tr(k)}</span>`).join('')}${w.year?`<small>${w.year} · ${tr(w.format)}</small>`:''}
+    ${m?`<strong>${t('排序','スコア','Score')} ${scoreLabel(m.score)}</strong>`:''}</div>
+    <p class="note">${html(intro(w))}</p>
+    ${hasIntro(w)?'':`<details class="readSource"><summary>${t('','繁体字中国語のあらすじ','Read synopsis in Chinese')}</summary><p lang="zh-Hant">${html(w.note)}</p></details>`}
     ${sourceLinks(w)}
-    ${analysis(w)}
-    ${isRoot&&second?`<div class="second"><div class="between"><button data-act="swap" title="交換起點">＋ ${html(second.title)}</button>${symbol('unpair','close','移除第二部')}</div>
-    <div class="between"><button class="textBtn" data-act="pair">更換第二部</button><button class="textBtn" data-act="path">查看最短路徑</button></div></div>`:`<p class="note">${html(w.note)}</p>`}
-    ${isRoot?`${second?'':'<button class="outlineBtn" data-act="pair">'+icon('plus')+'加入第二部，找共同推薦</button>'}
-      <p class="choose">想延續${second?'第一部的':''}哪個元素？</p><div class="tags rootTags">${chips()}</div>`:compareText(m,w)}
-    <div class="prefs">${data.consent?voteBar(w):''}<button class="textBtn" data-act="preferences">${data.consent?prefsState():'設定個人偏好'}</button></div>
+    <div class="metaLine"><button class="groupName" data-act="group" data-id="${n.group}">${dot(w)}${html(groupTitle(n.group))}</button>
+    <button class="textBtn" data-act="stats" data-id="${w.id}">${t('橋接排名','橋渡し順位','Bridge rank')} #${bridges.indexOf(w)+1}</button></div>
+    ${related.length?`<details class="workNews"><summary>${icon('calendar')}${tr('近期消息')} · ${related.length}<small>${areas()[related[0].region]}　${related[0].date}</small></summary>${related.map(n=>newsCard(n)).join('')}<button class="textBtn" data-act="news">${t('各地活動與新作','イベント・新作一覧','All news')} →</button></details>`:''}
+    ${isRoot&&second?`<div class="second"><div class="between"><button data-act="swap" title="${t('交換起點','起点を交換','Swap')}">＋ ${html(title(second))}</button>${symbol('unpair','close','移除第二部')}</div>
+    <div class="between"><button class="textBtn" data-act="pair">${t('更換第二部','2作品目を変更','Replace')}</button><button class="textBtn" data-act="path">${t('查看最短路徑','最短経路を見る','Shortest path')}</button></div></div>`:''}
+    ${isRoot?`${second?'':`<button class="outlineBtn" data-act="pair">${icon('plus')}${t('加入第二部，找共同推薦','2作品目を加えて探す','Add a title to find shared matches')}</button>`}
+      <div class="between choose"><b>${t('想延續哪個元素？','どの要素を残したい？','Which theme should stay?')}</b>${focus?`<button class="textBtn" data-act="focus" data-id="${html(focus)}">${t('清除','解除','Clear')}</button>`:''}</div>
+      <div class="tags rootTags">${chips()}</div>`:compareText(m,w)}
+    ${feedbackPanel(w)}
     <section class="more">
-      <div class="between"><h2>${icon('spark')}${second?'共同推薦':lens==='bridge'?'跨社群推薦':'相似作品'}</h2><button class="textBtn" data-act="view" data-id="list">查看全部 (${results.length})</button></div>
-      ${results.filter(m=>m.work!==w).slice(0,6).map(m=>row(m.work,m,'inspect')).join('')||'<p>沒有其他作品，試著調整篩選。</p>'}
+      <div class="between"><h2>${icon('spark')}${second?t('共同推薦','共通のおすすめ','Shared picks'):lens==='bridge'?tr('跨社群'):t('相似作品','似た作品','Similar titles')}</h2><button class="textBtn" data-act="view" data-id="list">${t('全部','すべて','All')} (${results.length})</button></div>
+      ${results.filter(m=>m.work!==w).slice(0,6).map(m=>row(m.work,m,'inspect')).join('')||`<p>${t('請調整篩選條件。','条件を変更してください。','Try broader filters.')}</p>`}
     </section>
-    <button class="credits" data-act="about">排序方法、資料與授權</button>`
+    <button class="credits" data-act="about">${t('操作、資料與授權','使い方・データと権利','Help, data and licensing')}</button>`
   detail.scrollTop=0
 }
+function renderChrome(){
+  // Keep original interface keys so switching does not translate translated text.
+  for(const el of document.querySelectorAll('header *,#workspace,.toolbar *,#lenses,#graphFoot *,#detail,header')){
+    for(const attr of ['title','aria-label']){
+      const key=el.dataset[attr==='title'?'hint':'aria']
+      if(key)el.setAttribute(attr,tr(key))
+    }
+  }
+  for(const [text,key] of chromeLabels)text.nodeValue=tr(key)
+  $('.searchBar').dataset.short=t('搜尋','検索','Search')
+  $('.adjust span').textContent=tr(editing?'完成':'調整視野')
+  $('#language').innerHTML=languageSelect()
+  languageChange($('.language'),()=>{toggleFilters(false);renderChrome();render();$('.language').focus({preventScroll:true})})
+  $('#footer').innerHTML=`<button data-act="about">${t('操作與授權','ヘルプ','Help')}</button>${methodLink()}<button data-act="news">${tr('近期消息')}</button><button class="mobileGroups" data-act="groups">${tr('作品社群')}</button><a href="https://github.com/tsy9542/yoin-graph" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
+}
+
 function render(){
-  results=discover(seed,{second,lens,focus,media,personal,omit:new Set(omit?data.seen:[])})
+  results=discover(seed,{second,lens,focus,media,personal,signal,omit:new Set(omit?data.seen:[])})
   if(!results.some(m=>m.work===active))active=seed
-  document.title=seed.title+(second?' × '+second.title:'')+' · 餘韻 Yoin'
+  document.title=title(seed)+(second?' × '+title(second):'')+' · 餘韻 yoin'
   document.querySelectorAll('.switch button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.id===mode)))
   $('#workspace').classList.toggle('list',mode==='list')
   $('#graphFoot').hidden=mode!=='graph'
@@ -297,6 +343,12 @@ function restore(){
   const w=byId.get(a)||catalog[0],v=byId.has(a)&&b!==a?byId.get(b)||null:null
   if(w!==seed||v!==second)navigate(w,v,false)
 }
+function adjustPreservingOverview(){
+  editing=false;start=null
+  $('#workspace').classList.remove('editing')
+  $('.adjust').setAttribute('aria-expanded','false')
+  $('.adjust span').textContent=tr('調整視野')
+}
 function inspect(w){
   if(!w)return
   active=w;markSelection();renderDetail()
@@ -316,7 +368,7 @@ function toggleMark(key,w){
   if(omit&&key==='seen')render()
   else detail.querySelectorAll(`[data-act="${key}"][data-id="${w.id}"]`).forEach(el=>el.outerHTML=flag(w,key))
   if(modal.open)openLibrary(key)
-  toast((key==='saved'?(before?'已取消收藏':'已加入收藏'):(before?'已取消看過':'已標為看過'))+(volatile?'（僅限本次瀏覽）':''))
+  toast(before?t('已移除標記','解除しました','Mark removed'):key==='saved'?t('已加入收藏','保存しました','Saved'):t('已標為看過','視聴済みにしました','Marked as seen'))
 }
 function openDialog(title,body,cls=''){
   modal.className=cls
@@ -338,7 +390,7 @@ function paged(list,items,template,empty,initial=36){
     if(shown<items.length){
       const more=document.createElement('button')
       more.className='outlineBtn loadMore'
-      more.textContent='顯示更多（還有 '+(items.length-shown)+' 部）'
+      more.textContent=t('顯示更多','もっと表示','Show more')+' · '+(items.length-shown)
       more.addEventListener('click',()=>{more.remove();append(36,true)})
       list.append(more)
     }
@@ -349,26 +401,23 @@ function paged(list,items,template,empty,initial=36){
 }
 function openSearch(pair=false){
   const roles=[...new Set(providers.map(p=>p.role))]
-  openDialog(pair?'和《'+seed.title+'》一起找':'從哪部作品出發？',`
-    <label class="searchField">${icon('search')}<input type="search" id="query" maxlength="80" placeholder="試試「愚者之夜」或「Netflix 科幻」" aria-label="搜尋作品"></label>
+  openDialog(pair?t('選第二部作品','2作品目を選ぶ','Pick a second title'):t('從哪部作品出發？','どの作品から探す？','Where shall we start?'),`
+    <label class="searchField">${icon('search')}<input type="search" id="query" maxlength="160" placeholder="${t('試試「螢火蟲的出嫁」或「Netflix 科幻」','ホタルの嫁入り、Netflix SF…','Firefly Wedding, Netflix sci-fi…')}" aria-label="${t('搜尋作品','作品を検索','Search')}"></label>
     <div class="sourceFilters">
-      <select id="sourceChoice" aria-label="篩選來源"><option value="">所有來源</option>${roles.map(role=>
-        `<optgroup label="${html(role)}">${providers.filter(p=>p.role===role).map(p=>
-          `<option value="${p.key}">${html(p.label)}（${Object.keys(p.links).length}）</option>`).join('')}</optgroup>`).join('')}</select>
-      <select id="kindChoice" aria-label="篩選作品類型"><option value="">動畫與漫畫</option><option>動畫</option><option>漫畫</option></select>
+      <select id="sourceChoice" aria-label="${t('篩選來源','出典','Sources')}"><option value="">${t('所有來源','すべての出典','All sources')}</option>${roles.map(role=>
+        `<optgroup label="${tr(role)}">${providers.filter(p=>p.role===role).map(p=>
+          `<option value="${p.key}">${html(tr(p.label))} (${Object.keys(p.links).length})</option>`).join('')}</optgroup>`).join('')}</select>
+      <select id="kindChoice" aria-label="${t('媒體類型','種類','Format')}"><option value="">${t('動畫與漫畫','すべて','All formats')}</option>${['動畫','漫畫'].map(k=>`<option value="${k}">${tr(k)}</option>`).join('')}</select>
     </div>
     <p id="hits" class="muted" aria-live="polite"></p><div id="matches"></div>`,'searchDialog')
   const input=$('#query'),source=$('#sourceChoice'),kind=$('#kindChoice')
   const update=()=>{
     const found=search(input.value,{source:source.value,kind:kind.value,exclude:pair?seed:null})
-    const hint=kind.value==='漫畫'&&providers.find(p=>p.key===source.value)?.role==='串流平台'
-      ?'同系列有漫畫，平台連結僅供查核動畫':'來源依系列整理，供應以各平台為準'
-    $('#hits').textContent=found.length+' 個系列 · '+hint
+    $('#hits').textContent=found.length+t(' 個系列 · 供應以各平台為準',' 作品 · 配信状況は各サービスでご確認ください',' series · Availability varies by region')
     paged($('#matches'),found,w=>{
-      const labels=refsFor(w).map(p=>p.label)
-      const description=[w.year,w.media.join('・'),w.genre.join(' · '),labels.join(' · ')].filter(Boolean).join('　')
+      const description=[w.year,labels(w.media),labels(w.genre),labels(refsFor(w).map(p=>p.label))].filter(Boolean).join('　')
       return row(w,null,pair?'add':'go',false,description)
-    },'找不到作品，試試較短的片名、原名，或改選所有來源。')
+    },t('試試較短的片名或其他譯名。','別の作品名をお試しください。','Try a shorter name or a different spelling.'))
   }
   source.addEventListener('change',update)
   kind.addEventListener('change',update)
@@ -382,83 +431,109 @@ function openSearch(pair=false){
 }
 function openLibrary(tab='saved'){
   libraryTab=tab
-  const tabs={saved:'我的收藏',seen:'看過的作品',history:'探索紀錄'}
+  const tabs={saved:t('我的收藏','保存済み','Saved'),seen:t('看過的作品','視聴済み','Seen'),history:tr('探索紀錄')}
   const list=data[tab]
-  openDialog('我的片單',`<div class="libraryTabs">${Object.entries(tabs).map(([k,v])=>`<button data-act="tab" data-id="${k}" aria-pressed="${k===tab}">${v}</button>`).join('')}</div>
-    <p class="muted">${volatile?'目前只保留在這個分頁。':'只保存在這個瀏覽器。'}${tab==='history'?'顯示最近 24 部作為起點的作品。':''}</p>
-    <div class="libraryList"></div>
-    <div class="between"><button data-act="preferences" class="textBtn">個人偏好</button>
-    ${tab==='history'&&list.length?'<button data-act="clearHistory" class="textBtn">清除探索紀錄</button>':''}</div>`)
-  paged($('.libraryList'),list,id=>row(byId.get(id),null,'go',tab!=='history'),'還沒有作品。用書籤收藏，或點眼睛標記看過。')
+  openDialog(tr('我的片單'),`<div class="libraryTabs">${Object.entries(tabs).map(([k,v])=>`<button data-act="tab" data-id="${k}" aria-pressed="${k===tab}">${v}</button>`).join('')}</div>
+    <p class="muted">${volatile?t('僅保留於這個分頁','このタブのみ','Session only'):t('只保存在這個瀏覽器','このブラウザだけに保存','Saved in this browser only')}${tab==='history'?t(' · 最近 24 個起點',' · 最近の24作品',' · Last 24 starts'):''}</p>
+    <div class="libraryList"></div><div class="between"><button data-act="preferences" class="textBtn">${t('管理偏好','好みの設定','Preferences')}</button>
+    ${tab==='history'&&list.length?`<button data-act="clearHistory" class="textBtn">${t('清除探索紀錄','履歴を消去','Clear history')}</button>`:''}</div>`)
+  paged($('.libraryList'),list,id=>row(byId.get(id),null,'go',tab!=='history'),t('還沒有作品。','まだ作品がありません。','No titles yet.'))
 }
 function groups(){
-  openDialog('作品社群',`<p class="muted">${catalog.length} 個系列，${graph.edges} 條連線。點選社群，從最常一起出現的故事元素找到下一部作品。</p>
-    <div class="groupGrid">${graph.communities.map((g,i)=>`<button class="groupCard g${i}" data-act="group" data-id="${i}"><b><span class="dot"></span>${html(groupName(i))}</b><small>${g.size} 部 · ${html(g.labels.slice(2).join('、'))}</small></button>`).join('')}</div>
-    <h3>串起不同作品的橋梁</h3><p class="muted">依全圖介數中心性排名。點選可查看連到哪些作品。</p>
-    ${bridges.slice(0,5).map((w,i)=>row(w,null,'stats',false,'第 '+(i+1)+' 名 · '+groupName(info(w).group))).join('')}`)
+  openDialog(tr('作品社群'),`<p class="muted">${catalog.length} ${t('個系列','作品','series')} · ${graph.edges} ${t('條連線。點選社群探索作品。','本の線。グループを選んでください。','links. Pick a group to explore.')}</p>
+    <div class="groupGrid">${graph.communities.map((g,i)=>`<button class="groupCard g${i}" data-act="group" data-id="${i}"><b><span class="dot"></span>${html(groupTitle(i))}</b><small>${g.size} · ${html(labels(g.labels.slice(2)))}</small></button>`).join('')}</div>
+    <h3>${t('串起不同作品的橋梁','グループをつなぐ作品','Bridges between groups')}</h3>
+    ${bridges.slice(0,5).map((w,i)=>row(w,null,'stats',false,'#'+(i+1)+' · '+groupTitle(info(w).group))).join('')}`)
 }
 function group(i){
   const subset=bridges.filter(w=>info(w).group===Number(i))
-  openDialog(groupName(i),`<button class="textBtn" data-act="groups">所有社群</button>
-    <p class="muted">${subset.length} 部 · 依橋接排名排列。選擇作品作為新起點。</p>${subset.map(w=>row(w)).join('')}`)
+  openDialog(groupTitle(i),`<button class="textBtn" data-act="groups">← ${tr('作品社群')}</button>
+    <p class="muted">${subset.length} · ${t('依橋接排名排列，點作品設為起點。','橋渡し順位順。作品を選んで出発。','Sorted by bridge rank. Pick a starting title.')}</p><div id="members"></div>`)
+  paged($('#members'),subset,w=>row(w),'')
 }
 function stats(id){
   const w=byId.get(id), n=info(w), neighbors=n.neighbors.map(([j])=>catalog[j])
   const cross=neighbors.filter(b=>info(b).group!==n.group)
-  openDialog(w.title+'的網絡位置',`<button class="textBtn" data-act="groups">所有社群</button>
-    <p class="note">介數中心性（betweenness centrality）為 ${n.central.toFixed(4)}，全站排名第 ${bridges.indexOf(w)+1}。計算方式是看其他作品兩兩相連的最短路徑，有多大比例經過這一部。</p>
-    <p class="muted">共 ${neighbors.length} 個直接鄰居，其中 ${cross.length} 個來自其他社群。排名會隨選集與連線規則改變。</p>
-    <button class="primaryBtn" data-act="go" data-id="${id}">從這部出發</button>
-    ${[...cross,...neighbors.filter(b=>!cross.includes(b))].map(b=>row(b,null,'go',false,groupName(info(b).group))).join('')}`)
+  openDialog(title(w),`<button class="textBtn" data-act="groups">← ${tr('作品社群')}</button>
+    <p class="note">${t('介數中心性','媒介中心性','Betweenness centrality')} ${n.central.toFixed(5)} · #${bridges.indexOf(w)+1}</p>
+    <p>${t('衡量其他作品間的最短路徑，有多少比例經過這部作品。','他の作品間の最短経路がこの作品を通る割合です。','How often this title lies on shortest paths between other titles.')}</p>
+    <p class="muted">${neighbors.length} ${t('個直接鄰居','隣接作品','neighbors')} · ${cross.length} ${t('個來自其他社群','別グループ','from other groups')}</p>
+    ${methodLink()}<button class="primaryBtn" data-act="go" data-id="${id}">${t('從這部出發','ここから探す','Start here')}</button>
+    <div id="neighbors"></div>`)
+  paged($('#neighbors'),[...cross,...neighbors.filter(b=>!cross.includes(b))],b=>row(b,null,'go',false,groupTitle(info(b).group)),'')
 }
 function path(){
   const series=route(seed,second)
-  openDialog('兩部作品之間的路徑',series.length?`<p class="muted">全站關聯網絡中相隔 ${series.length-1} 步。若有多條等長路徑，這裡顯示其中一條。</p>
-    ${series.map((w,i)=>(i?`<p class="via">共同元素 · ${html(compare(series[i-1],w).shared.join('、'))}</p>`:'')+row(w)).join('')}`:'兩部作品所在的群組沒有連通路徑。')
+  openDialog(t('兩部作品之間的路徑','2作品をつなぐ経路','Shortest path'),series.length?`<p class="muted">${series.length-1} ${t('步 · 等長路徑僅顯示其中一條','ステップ · 最短経路の一例','steps · one shortest path')}</p>
+    ${series.map((w,i)=>(i?`<p class="via">↓ ${html(labels(compare(series[i-1],w).shared))}</p>`:'')+row(w)).join('')}`:t('無路徑','経路なし','No path'))
+}
+function showNews(region=''){
+  const choices={'':t('全部','すべて','All'),...areas()}
+  openDialog(tr('近期消息'),`<div class="regions">${Object.entries(choices).map(([key,v])=>`<button data-act="region" data-id="${key}" aria-pressed="${region===key}">${v}</button>`).join('')}</div>
+    <p class="muted">${t('編輯選錄，依活動當地日期。場次、休館與異動請看來源。查核於','現地の日付です。休館・変更は公式情報をご確認ください。確認日','Selected updates in local dates. Check sources for closures or changes. Reviewed')} ${checked}</p>
+    ${inRegion(region).map(n=>newsCard(n,byId)).join('')}`,'newsDialog')
 }
 function preferences(){
-  const top=$('.ratingList')?.scrollTop||0
-  const previous=$('.ratingList')?.querySelectorAll('.rating').length||36
-  const q=$('#voteQuery')?.value||''
-  openDialog('個人偏好',`<p class="muted">只用你明確選的「喜歡」和「不感興趣」訓練本機圖神經網路。各兩部後，偏好占排序 15%。關閉會清除偏好，收藏和看過不受影響。</p>
-    <p class="muted">不傳送偏好。此網域的其他網頁也可能讀取同源儲存，請勿在共用裝置保存私密資訊。</p>
-    <button class="outlineBtn" data-act="consent">${data.consent?'關閉並清除偏好':'同意在本機學習我的偏好'}</button>
-    ${data.consent?`<p class="muted" role="status">${prefsState()}${volatile?' · 僅限這次瀏覽':''}</p>
-    <label class="searchField">${icon('search')}<input type="search" id="voteQuery" maxlength="70" placeholder="搜尋想評價的作品" aria-label="搜尋想評價的作品"></label><div class="ratingList"></div>`:''}`,'settingsDialog')
-  if(!data.consent)return
-  const field=$('#voteQuery'), list=$('.ratingList')
-  const update=()=>paged(list,find(field.value),w=>`<div class="rating"><b>${html(w.title)}</b>${voteBar(w)}</div>`,'沒有符合的作品',field.value===q?previous:36)
-  field.value=q;field.addEventListener('input',update);update();list.scrollTop=top
+  const list=Object.keys(data.votes).filter(id=>byId.has(id))
+  openDialog(t('管理偏好','好みの設定','Preferences'),`
+    <p>${t('第一筆偏好就會調整相似作品的排序。收藏和看過只用來整理片單。','1件目から似た作品の順位に反映します。保存や視聴済みはリスト用です。','Your first choice adjusts the ranking of similar titles. Saving and marking as seen only organize your library.')}</p>
+    <p class="muted">${t('偏好只保存在這個瀏覽器，不會傳給我們。同一網域的其他網站可能讀取。','好みはブラウザにのみ保存し、送信しません。同一オリジンのページから読める場合があります。','Preferences stay in your browser. Other pages on the same origin may read them.')}</p>
+    ${methodLink()}
+    ${list.length?`<h3>${t('我的選擇','設定した作品','Your choices')} · ${list.length}</h3><div class="ratingList"></div>`:`<p class="muted">${t('還沒有偏好。到作品頁選「多推薦這類」或「少推薦這類」。','作品ページから好みを設定できます。','No choices yet. Choose More or Less on a title.')}</p>`}
+    <button class="outlineBtn" data-act="${data.consent?'clearPrefs':'consent'}">${data.consent?t('關閉並清除所有偏好','オフにして好みを消去','Turn off and clear choices'):t('開啟本機個人化','この端末で有効にする','Enable on this device')}</button>`,'settingsDialog')
+  if(list.length)paged($('.ratingList'),list.reverse(),id=>`<div class="rating"><div><b>${html(title(byId.get(id)))}</b><small>${data.votes[id]>0?t('多推薦','もっと見る','More'):t('少推薦','少なくする','Less')}</small></div><button class="textBtn" data-act="unvote" data-id="${id}">${t('移除','削除','Remove')}</button></div>`,'')
 }
-function vote(id,value){
-  if(!data.consent||!byId.has(id))return
-  if(data.votes[id]===value)delete data.votes[id]
+function vote(id,value,accepted=false){
+  if(!byId.has(id))return
+  if(!data.consent&&!accepted){
+    openDialog(t('開啟個人化推薦？','好みを反映しますか？','Personalize recommendations?'),`
+      <p>${html(title(byId.get(id)))} · ${value>0?t('多推薦這類','もっと見る','More like this'):t('少推薦這類','少なくする','Less like this')}</p>
+      <p>${t('同意後立即調整相似作品的排序。選擇只存在這個瀏覽器，不會上傳。可隨時取消或到「管理偏好」清除。','好みをすぐに反映します。保存先はこのブラウザのみです。いつでも設定で取り消せます。','This changes the order of similar titles right away. Choices stay in this browser. Undo anytime or clear them in Preferences.')}</p>
+      <button class="primaryBtn" data-id="${id}" data-act="${value>0?'acceptMore':'acceptLess'}">${t('同意並套用','同意して反映','Enable and apply')}</button>
+      <button class="outlineBtn" data-act="close">${t('先不要','今はしない','Not now')}</button>`)
+    return
+  }
+  if(accepted){modal.close();data.consent=true}
+  const previous=data.votes[id]
+  if(previous===value||!value)delete data.votes[id]
   else data.votes[id]=value
-  persistPreferences();train();render()
+  persistPreferences();train();refreshRanking()
   if(modal.open)preferences()
+  else{
+    const button=detail.querySelector('[data-act="'+(value===1?'like':'skip')+'"]')
+    button?.focus({preventScroll:true})
+    toast(!data.votes[id]?t('已取消這筆偏好','取り消しました','Choice removed'):t('已依偏好重新排序','好みを反映しました','Ranking updated'))
+  }
+}
+function refreshRanking(){
+  const y=detail.scrollTop,scroll=surface.scrollTop
+  const target=detail.contains(document.activeElement)?document.activeElement.dataset.act:null
+  const opened=$('.workNews')?.open,original=$('.readSource')?.open
+  render()
+  if(original&&$('.readSource'))$('.readSource').open=true
+  if(opened&&$('.workNews'))$('.workNews').open=true
+  detail.scrollTop=y;surface.scrollTop=scroll
+  if(target==='like'||target==='skip')detail.querySelector('[data-act="'+target+'"]')?.focus({preventScroll:true})
 }
 function about(){
-  openDialog('關於餘韻 Yoin',`<article>
-    <h3>喜歡一部作品的哪一點？</h3>
-    <p>搜尋片名、原名、主題或來源。延伸目錄還能搜尋放送年與形式，例如「2018 電視動畫」。可用空格組合條件，例如「Netflix 科幻」，也能篩選串流平台、出版社、動畫公司或發行單位。點文字節點比較作品。按「加入第二部」找同時符合兩部的推薦。點起點標籤可保留一個元素。按 / 搜尋，Esc 關閉視窗。</p>
-    <p>手機上下滑動可以捲頁。選節點後，按圖下方的「查看」閱讀詳情。需要放大時按「調整視野」，按「完成」回到原本比例。</p>
-    <h3>怎麼解讀這張圖？</h3>
-    <p>藍線連到這次的推薦，線越粗，排序分數越高。灰色虛線是推薦之間的部分全站鄰接關係。為避免標題重疊，位置採固定排列。色點代表全站社群，可按下方圖例查看。</p>
-    <p>綜合分數採用 75% 標籤相似度與 25% 潛在語意分析（LSA）。氛圍模式另加重情緒標籤，語意模式提高短評與標籤向量的比重。延伸目錄的標籤較少，比對分數會打折。兩部都有放送年份時，同分優先顯示年份相近的作品。雙作品使用調和平均數，跨社群模式加入介數中心性。分數反映編目規則，不能當作觀眾評分或喜歡機率。</p>
-    <h3>資料與隱私</h3>
-    <p>本站選錄 ${catalog.length} 個系列，版本合併，分類與短評含主觀判斷。片名只用於識別，權利歸各自權利人。本站未提供內頁、圖像或影音，與出版社和製作單位無隸屬關係。</p>
-    <p>延伸目錄選用 <a href="https://github.com/bangumi-data/bangumi-data/tree/111b53de5a5848552bb87ee8cd3f5229317e5fd4" target="_blank" rel="noopener noreferrer">bangumi-data 貢獻者的放送資料</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>），經篩選、轉繁體及合併。部分譯名與台灣版不同。漫畫標記與題材為本站整理，巴哈姆特作品庫收錄不代表動畫瘋已上架。</p>
-    <p>來源索引整理於 ${reviewed}。部分連結對應單集、特定版本、書籍或公司目錄，僅表示該系列有相關紀錄。動畫和漫畫共用一個節點，平台連結可能只對應動畫。各地上架時間、可觀看季別與獨家權利請向平台確認。</p>
-    <p>搜尋、收藏、看過、最近起點與選用的偏好訓練都在瀏覽器內。本站程式不傳送這些紀錄。同一網域下的其他專案可能存取同源儲存。造訪網站或另開外部連結仍會向各主機發出請求。分享連結只帶作品代號。</p>
-    <p><a href="https://github.com/tsy9542/yoin-graph" target="_blank" rel="noopener noreferrer">技術與授權說明</a>　<a href="https://github.com/tsy9542/yoin-graph/issues" target="_blank" rel="noopener noreferrer">勘誤與權利聯繫</a></p>
+  openDialog(t('關於餘韻','余韻について','About Yoin'),`<article>
+    <h3>${t('怎麼開始？','使い方','Getting started')}</h3>
+    <p>${t('搜尋一部作品，用標籤挑選想延續的元素。加入第二部可找交集。按 / 搜尋、Esc 關閉。手機先點節點，再按「查看」。','作品を検索して、残したい要素を選びます。2作品を組み合わせることもできます。検索は /、閉じるには Esc。スマホでは点を選び「見る」を押します。','Search for a title, keep a theme, or pair two titles. Use / for search and Esc to close. On mobile, tap a node, then View.')}</p>
+    <p>${t('實線越粗，這次排序越靠前。虛線是作品間的固定關聯。縮小可看到更多圓點，移入、聚焦或輕點可讀片名。','太い実線ほど今回の順位が高く、破線は作品間の固定リンクです。縮小すると作品が増えます。点にカーソルを当てるか、フォーカスまたはタップで作品名を表示します。','Thicker solid lines mean higher scores in this view. Dashed lines link neighbors on the fixed graph. Zoom out for more. Hover, focus or tap a dot to read its title.')}</p>
+    ${methodLink()}
+    <h3>${t('資料與隱私','データとプライバシー','Data and privacy')}</h3>
+    <p>${catalog.length} ${t('個系列。分類、漫畫標記與短評為本站編輯判斷。譯名依地區而異。來源連結不代表當地供應或獨家權。','作品。分類やマンガの有無は編集上の判断です。翻訳名・配信状況は地域により異なります。','series. Categories and manga flags are editorial. Titles and availability vary by region. Links do not imply exclusivity.')}</p>
+    <p>${t('延伸目錄取自','追加データの出典','Extended catalog by')} <a href="https://github.com/bangumi-data/bangumi-data/tree/111b53de5a5848552bb87ee8cd3f5229317e5fd4" target="_blank" rel="noopener noreferrer">bangumi-data contributors</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · ${t('經選錄、合併及繁體轉換。','選定・統合・繁体字変換。','Selected, grouped and converted to Traditional Chinese.')}</p>
+    <p>${t('搜尋與偏好在瀏覽器處理。同一網域的其他頁面可能讀取本機片單與偏好。分享只帶作品代號。','検索と好みの処理はブラウザ内です。同一オリジンのページは保存情報を読める場合があります。共有するのは作品IDだけです。','Search and personalization run locally. Other pages on the same origin may read stored choices. Shared links carry title IDs only.')}</p>
+    <a href="https://github.com/tsy9542/yoin-graph/issues" target="_blank" rel="noopener noreferrer">${t('勘誤與權利聯繫','訂正・権利のご連絡','Corrections and rights')} ↗</a>
   </article>`)
 }
 async function share(){
   const url=new URL(location.href)
   url.hash=active===seed?fragment(seed,second):fragment(active)
   url.search=''
-  try{await navigator.clipboard.writeText(url.href);toast('已複製探索連結')}
-  catch{openDialog('複製作品連結','<input id="permalink" aria-label="作品連結" readonly>');$('#permalink').value=url.href;$('#permalink').select()}
+  try{await navigator.clipboard.writeText(url.href);toast(t('已複製探索連結','コピーしました','Link copied'))}
+  catch{openDialog(tr('複製作品連結'),'<input id="permalink" aria-label="URL" readonly>');$('#permalink').value=url.href;$('#permalink').select()}
 }
 const actions={
   home:()=>{media='';omit=false;lens='balanced';navigate(catalog[0])},
@@ -476,14 +551,19 @@ const actions={
   lens:id=>{lens=id;changeFilters()},
   reset:()=>{focus=media='';omit=false;lens='balanced';changeFilters();toggleFilters(false)},
   details:()=>detail.scrollIntoView({block:'start',behavior:'instant'}),
-  adjust:()=>adjust(!editing),
-  plus:()=>{if(touchLayout.matches&&!editing)return;scale=Math.min(2,scale+.25);moveView()},
-  minus:()=>{if(touchLayout.matches&&!editing)return;scale=Math.max(.75,scale-.25);moveView()},
+  adjust:()=>editing&&scale<1?adjustPreservingOverview():adjust(!editing),
+  plus:()=>{if(touchLayout.matches&&!editing)return;zoom(.25)},
+  minus:()=>{if(touchLayout.matches&&!editing)return;zoom(-.25)},
+  expandMap:()=>{scale=nextOverview().level;dx=dy=0;drawGraph()},
+  news:()=>showNews(),region:showNews,
   fit:resetView,about,share,groups,group,stats,path,preferences,
   pair:()=>openSearch(true),add:id=>navigate(seed,byId.get(id)),
   unpair:()=>navigate(seed),swap:()=>navigate(second,seed),
   like:id=>vote(id,1),skip:id=>vote(id,-1),
-  consent:()=>{data.consent=!data.consent;data.votes={};persistPreferences();train();render();preferences()},
+  unvote:id=>vote(id,0),acceptMore:id=>vote(id,1,true),acceptLess:id=>vote(id,-1,true),
+  consent:()=>{data.consent=true;persistPreferences();modal.close();refreshRanking();toast(t('已開啟本機個人化','有効にしました','Personalization enabled'))},
+  clearPrefs:()=>openDialog(t('清除所有偏好？','好みを消去しますか？','Clear all preferences?'),`<p>${t('片單會保留，推薦將恢復原始排序。','リストを残して順位を元に戻します。','Your library will stay intact. Ranking will reset.')}</p><button class="primaryBtn" data-act="erase">${t('確認清除','消去する','Clear choices')}</button><button class="outlineBtn" data-act="preferences">${t('取消','キャンセル','Cancel')}</button>`),
+  erase:()=>{data.consent=false;data.votes={};persistPreferences();train();modal.close();refreshRanking()},
   search:()=>openSearch(),history:()=>openLibrary('history'),library:()=>openLibrary(),tab:openLibrary,
   seen:id=>toggleMark('seen',byId.get(id)),saved:id=>toggleMark('saved',byId.get(id)),
   clearHistory:()=>{data.history=[];persist();openLibrary('history')},
@@ -493,8 +573,10 @@ document.addEventListener('click',e=>{
   if(!e.target.closest('.settings'))toggleFilters(false)
   const button=e.target.closest('button[data-act]')
   if(button){
-    if(editing&&!['plus','minus','fit','adjust'].includes(button.dataset.act))adjust(false)
+    if(editing&&!['plus','minus','fit','adjust','inspect'].includes(button.dataset.act))adjust(false)
+    if(editing&&button.dataset.act==='inspect'&&scale>1)adjust(false)
     actions[button.dataset.act]?.(button.dataset.id)
+    if(mobile.matches&&button.dataset.act==='inspect'&&scale<1)adjustPreservingOverview()
   }
   if(e.target===modal){
     const box=modal.getBoundingClientRect()
@@ -510,8 +592,10 @@ document.addEventListener('keydown',e=>{
   if(e.key==='+' || e.key==='=')actions.plus()
   if(e.key==='-')actions.minus()
 })
-surface.addEventListener('pointerover',e=>emphasize(e.target.closest('.node')?.dataset.n))
-surface.addEventListener('pointerleave',()=>emphasize(null))
+surface.addEventListener('pointerover',e=>emphasize(e.target.closest('.node')))
+surface.addEventListener('pointerleave',()=>emphasize($('.point[aria-pressed=true]')))
+surface.addEventListener('focusin',e=>emphasize(e.target.closest('.node')))
+surface.addEventListener('focusout',()=>emphasize(null))
 // Normal touch gestures belong to the browser. Only explicit adjustment
 // at a magnified scale may pan the graph on a phone.
 surface.addEventListener('pointerdown',e=>{
@@ -533,11 +617,18 @@ for(const event of ['lostpointercapture','pointercancel','pointerup']){
 window.addEventListener('popstate',restore)
 window.addEventListener('hashchange',restore)
 document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon))
-restore();train();render()
+const chromeLabels=new Map()
+for(const el of document.querySelectorAll('header,header *,#workspace,.toolbar *,#lenses,#graphFoot *,#detail')){
+  if(el.title)el.dataset.hint=el.title
+  if(el.hasAttribute('aria-label'))el.dataset.aria=el.getAttribute('aria-label')
+  for(const text of el.childNodes)if(text.nodeType===3&&text.nodeValue.trim())chromeLabels.set(text,text.nodeValue.trim())
+}
+renderChrome();train();restore()
+if(new URLSearchParams(location.search).get('news')==='1')showNews()
 let previousWidth=surface.clientWidth,previousLayout=layout().length
 new ResizeObserver(()=>{
   const width=surface.clientWidth,count=layout().length
   if(width===previousWidth&&count===previousLayout)return
   previousWidth=width;previousLayout=count
-  if(mode==='graph'){adjust(false);drawGraph()}
+  if(mode==='graph'){if(scale>1)adjust(false);drawGraph()}
 }).observe(surface)

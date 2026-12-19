@@ -1,9 +1,12 @@
+import {translations} from './locale.js'
+import {adjustScore} from './feedback.js'
+import {tags} from './engine.js'
 import {catalog} from './catalog.js'
 import {graph} from './network.js'
 import {makeIndex,compare} from './engine.js'
 import {providers,refsFor} from './references.js'
 
-export const index=makeIndex(catalog,w=>[...w.media,...(w.year?[String(w.year),w.format]:[]),...refsFor(w).flatMap(p=>[p.label,...p.aliases])])
+export const index=makeIndex(catalog,w=>[...[...w.media,...tags(w)].flatMap(translations),...(w.year?[String(w.year),...translations(w.format)]:[]),...refsFor(w).flatMap(p=>[...translations(p.label),...p.aliases])])
 export function search(text,{source='',kind='',exclude=null}={}){
   const provider=providers.find(p=>p.key===source)
   return index.find(text).filter(w=>w!==exclude&&(!kind||w.media.includes(kind))&&
@@ -31,7 +34,7 @@ export function evidence(a,b,lens){
 }
 
 // Pair mode must match BOTH seeds. Never pad sparse results with unrelated titles.
-export function discover(a,{second=null,media='',focus='',lens='balanced',omit=new Set(),personal=null}={}){
+export function discover(a,{second=null,media='',focus='',lens='balanced',omit=new Set(),personal=null,signal=null}={}){
   const result=[]
   for(const w of catalog){
     if(w===a||w===second||omit.has(w.id)||(media&&!w.media.includes(media)))continue
@@ -46,7 +49,7 @@ export function discover(a,{second=null,media='',focus='',lens='balanced',omit=n
       if(info(w).group===info(a).group||!info(w).central)continue
       score=.62*score+.38*info(w).central/maxCentral
     }
-    if(personal)score=.85*score+.15*personal[info(w).i]
+    if(signal)score=adjustScore(score,signal[info(w).i],personal?.[info(w).i])
     result.push({work:w,score,first,other,shared:[...new Set([...first.shared,...(other?.shared||[])])]})
   }
   return result.sort((x,y)=>y.score-x.score||x.work.id.localeCompare(y.work.id,'en'))

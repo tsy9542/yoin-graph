@@ -1,5 +1,8 @@
 // Small custom monoline icons drawn in a 24-unit viewport.
 const paths = {
+  calendar:'M4 5h16a1 1 0 0 1 1 1v14H3V6l1-1M7 3v5M17 3v5M3 10h18M7 14h3M14 14h3M7 17h3',
+  heart:'M12 20 4 12C-3 4 8 0 12 7 16 0 27 4 20 12Z',
+  less:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12h8',
   search:'M19 10.5a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16.7 16.2l5 5',
   bookmark:'M5 5q0-2 2-2h10q2 0 2 2v16l-7-4.7L5 21Z',
   shuffle:'M3 6h2c7 0 7 12 14 12h2M3 18h2q3 0 5-3.5M14 9q2-3 5-3h2m-3-3 3 3-3 3m0 6 3 3-3 3',
