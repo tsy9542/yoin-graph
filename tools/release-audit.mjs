@@ -15,7 +15,7 @@ function measure(file){
   const data=readFileSync(new URL(file,root))
   bytes+=data.length
   gzip+=gzipSync(data).length
-  if(file.endsWith('.js'))for(const [,child] of data.toString().matchAll(/^import .*?from ['"]\.\/([a-z]+\.js)['"]/gm))measure(child)
+  if(file.endsWith('.js'))for(const [,child] of data.toString().matchAll(/^import .*?from ['"]\.\/([a-z]+\.js)(?:\?v=\d+)?['"]/gm))measure(child)
 }
 for(const file of ['index.html','style.css','app.js'])measure(file)
 const display=[[320,516],[390,560],[420,640],[950,728]].map(([w,h])=>({

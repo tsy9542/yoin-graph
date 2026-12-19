@@ -42,3 +42,12 @@ test('manual map adjustment on touch keeps native page zoom and vertical scrolli
   assert.match(js,/if\(touchLayout.matches&&\!editing\)return;zoom/)
   assert.doesNotMatch(js,/addEventListener\(['"](?:dblclick|wheel|gesturestart)['"]/)
 })
+
+test('fresh releases request compatible UI assets and keep the daily edition independent',()=>{
+  const page=read('index.html')
+  const version=page.match(/app\.js\?v=(\d+)/)?.[1]
+  assert.ok(version)
+  for(const name of ['index.html','methods.html'])assert.ok(read(name).includes('style.css?v='+version))
+  for(const module of ['news','intro'])assert.ok(read('app.js').includes(module+'.js?v='+version))
+  assert.ok(read('news.js').includes("from './edition.js'"))
+})
