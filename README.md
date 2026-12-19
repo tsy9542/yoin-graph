@@ -168,7 +168,7 @@ flowchart TD
 
 ### 字體與閱讀層次
 
-首頁保留一行「餘韻 yoin」。繁中標誌與主標題用 Noto Serif CJK TC 粗體，內文採 Noto Sans CJK TC，日文用 Noto Sans CJK JP。Outfit 可變字體負責拉丁字與數字。只有字標的 yoin 使用較粗字重、獨立字距、[文字描邊](https://developer.mozilla.org/en-US/docs/Web/CSS/-webkit-text-stroke)和[先描邊再填色](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/paint-order)。白色字面蓋住筆畫交疊處，留下外框。高對比環境或不支援的瀏覽器顯示實心字。桌機游標移入變實心，減少動態效果的設定會關閉此變化。
+首頁與計算說明頁共用「餘韻 yoin」字標。「餘韻」用 Noto Serif CJK TC 粗體，英文 yoin 用深藍色實心 Lora Italic 400。英文維持較小的尺寸，保留字體原生的斜度與筆畫收尾。字標字型只包含四個字母，壓縮後約 1.4 kB，從本站預先載入。內文採 Noto Sans CJK TC，日文用 Noto Sans CJK JP，一般拉丁字與數字則沿用 Outfit。
 
 排版參考 [AXIS Font](https://typeproject.com/fonts/axisfont/) 的字寬與留白、[東京科學大學](https://design-system.isct.ac.jp/ja/brand/elements/typography)的多語字體規劃，以及 [pixiv 招募網站](https://fontworks.co.jp/case/3219/)用明體與黑體區分閱讀層次的做法。字標、版面與程式在本專案獨立設計。僅使用內附授權的 [OFL 字型子集](docs/fonts)，不連線到外部字體服務。罕見字會使用裝置字體，筑紫 AM ゴシック 僅列為本機日文候補。
 
@@ -513,7 +513,7 @@ flowchart TD
 
 維護端使用 SQLite 管理和查核整批資料，瀏覽器不必載入資料庫、WebAssembly 或機密憑證。3,044 個系列的推薦目前可在裝置完成。GitHub Pages 能沿用同源靜態發布，現階段不需要 Cloudflare Workers、D1 或常駐資料庫。若加入跨裝置同步或多人編輯，需再處理身分、每位使用者的存取權、刪除、備份及還原。
 
-[發布量測](tools/release-audit.mjs)依首頁引用的模組遞迴估算。這版首頁加樣式與模組共約 1.40 MB，逐檔以 gzip 壓縮約 510 kB。另外四份按需載入的 WOFF2 字型合計約 425 kB，瀏覽器依語言與字形決定使用哪些檔案。未含獨立方法頁、選用的訓練程式、傳輸標頭和伺服器快取。預先載入大型目錄與圖資料可減少等待相依模組的回合數。這些檔案大小和 Node.js 計時無法反映真機點擊延遲。
+[發布量測](tools/release-audit.mjs)依首頁引用的模組遞迴估算。這版首頁加樣式與模組共約 1.40 MB，逐檔以 gzip 壓縮約 510 kB。另外五份 WOFF2 字型合計約 427 kB，瀏覽器依語言與字形決定使用哪些檔案。未含獨立方法頁、選用的訓練程式、傳輸標頭和伺服器快取。預先載入大型目錄與圖資料可減少等待相依模組的回合數。這些檔案大小和 Node.js 計時無法反映真機點擊延遲。
 
 | 情況 | 下一步 | 驗證方式 |
 | --- | --- | --- |

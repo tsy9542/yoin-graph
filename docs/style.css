@@ -515,6 +515,7 @@ html[lang=en] .switch button,html[lang=en] #lenses button{letter-spacing:0}
 body:has(.startup) :is(header nav,.searchBar,.toolbar,#graphFoot){visibility:hidden}
 
 /* Locally hosted OFL subsets. Missing glyphs fall through to native text faces. */
+@font-face{font-family:YoinWordmark;src:url("./fonts/YoinWordmark.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
 @font-face{font-family:YoinLatin;src:url("./fonts/YoinLatin.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:YoinDisplay;src:url("./fonts/YoinDisplay.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:YoinText;src:url("./fonts/YoinText.woff2") format("woff2");font-display:swap}
@@ -533,16 +534,11 @@ button,input,select{font-family:inherit}
   gap:10px;height:50px;color:var(--ink);text-decoration:none;white-space:nowrap;
 }
 .brand span{font:700 2rem/1 var(--display);letter-spacing:.04em}
-.brand b{display:inline-block;font:820 2.16rem/.92 YoinLatin,Arial,sans-serif;
-  letter-spacing:.035em;font-kerning:none;color:var(--blue);margin-top:-.11em}
-@supports (-webkit-text-stroke:1px currentColor) and (paint-order:stroke fill){
-  .brand b{paint-order:stroke fill;color:white;-webkit-text-stroke:1.9px var(--blue)}
-  @media(hover:hover) and (prefers-reduced-motion:no-preference){
-    .brand b{transition:color .28s ease}
-    .brand:hover b{color:var(--blue)}
-  }
+.brand b{
+  display:inline-block;font:italic 400 2.16rem/1 YoinWordmark,Georgia,serif;
+  color:var(--blue);letter-spacing:.02em;font-kerning:normal;margin-top:-.06em
 }
-@media(forced-colors:active){.brand b{color:ButtonText;-webkit-text-stroke:0}}
+@media(forced-colors:active){.brand b{color:ButtonText}}
 .language{font-family:var(--text);border:0;background:transparent;color:var(--ink);font-weight:500}
 header nav button{color:var(--ink);font-weight:500}
 header nav button[data-act=news]{position:relative}
@@ -611,7 +607,7 @@ dialog::backdrop{background:#0a233858;backdrop-filter:blur(3px)}
 @media(max-width:800px){
   .brand{gap:7px}
   .brand span{font-size:1.56rem}
-  .brand b{font-size:1.52rem;-webkit-text-stroke-width:1.65px}
+  .brand b{font-size:1.52rem}
   #lenses{top:64px;gap:2px}
   #lenses button{min-height:42px}
   .toolbar{top:10px}

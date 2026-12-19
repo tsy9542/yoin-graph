@@ -9,7 +9,7 @@ test('static release contains only modules, licensed fonts, CSS and HTML, withou
   for(const name of readdirSync(root)){
     if(name==='fonts'){
       const files=readdirSync(new URL('fonts/',root))
-      assert.deepEqual(files.sort(),['Noto-OFL.txt','Outfit-OFL.txt','YoinDisplay.woff2','YoinJapanese.woff2','YoinLatin.woff2','YoinText.woff2'])
+      assert.deepEqual(files.sort(),['Lora-OFL.txt','Noto-OFL.txt','Outfit-OFL.txt','YoinDisplay.woff2','YoinJapanese.woff2','YoinLatin.woff2','YoinText.woff2','YoinWordmark.woff2'])
       for(const file of files){
         if(file.endsWith('.txt'))assert.match(read('fonts/'+file),/SIL OPEN FONT LICENSE Version 1.1/i)
         else assert.equal(readFileSync(new URL('fonts/'+file,root)).toString('ascii',0,4),'wOF2')
@@ -50,4 +50,15 @@ test('fresh releases request compatible UI assets and keep the daily edition ind
   for(const name of ['index.html','methods.html'])assert.ok(read(name).includes('style.css?v='+version))
   for(const module of ['news','intro'])assert.ok(read('app.js').includes(module+'.js?v='+version))
   assert.ok(read('news.js').includes("from './edition.js'"))
+})
+
+test('the home page and methods guide share a solid, self-hosted italic wordmark',()=>{
+  for(const page of ['index.html','methods.html']){
+    assert.ok(read(page).includes('href="./fonts/YoinWordmark.woff2"'))
+    assert.ok(read(page).includes('<b>yoin</b>'))
+  }
+  const css=read('style.css')
+  assert.match(css,/font:italic 400 [^;]*YoinWordmark/)
+  assert.doesNotMatch(css,/text-stroke|paint-order:stroke/)
+  assert.ok(read('app.js').includes('./fonts/Lora-OFL.txt'))
 })
