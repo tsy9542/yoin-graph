@@ -323,7 +323,7 @@ function renderChrome(){
 function render(){
   results=discover(seed,{second,lens,focus,media,personal,signal,omit:new Set(omit?data.seen:[])})
   if(!results.some(m=>m.work===active))active=seed
-  document.title=title(seed)+(second?' × '+title(second):'')+' · 餘韻 yoin'
+  document.title=!location.hash ? document.querySelector('meta[property="og:title"]').content : title(seed)+(second?' × '+title(second):'')+' · 餘韻 yoin'
   document.querySelectorAll('.switch button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.id===mode)))
   $('#workspace').classList.toggle('list',mode==='list')
   $('#graphFoot').hidden=mode!=='graph'
@@ -346,6 +346,7 @@ function restore(){
   const [a,b]=location.hash.slice(1,80).split('+')
   const w=byId.get(a)||catalog[0],v=byId.has(a)&&b!==a?byId.get(b)||null:null
   if(w!==seed||v!==second)navigate(w,v,false)
+  else render()
 }
 function adjustPreservingOverview(){
   editing=false;start=null
