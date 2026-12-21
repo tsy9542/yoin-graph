@@ -48,6 +48,22 @@
     ]
   },
   {
+    "key": "oshi-kagoshima",
+    "type": "exhibit",
+    "region": "JP",
+    "date": "2026-11-07",
+    "end": "2027-01-11",
+    "zh": "【我推的孩子】漫畫展「星のキセキ」於鹿兒島縣民交流中心 6 樓展出",
+    "ja": "マンガ【推しの子】展「星のキセキ」がかごしま県民交流センター6階で開催",
+    "en": "The Oshi no Ko manga exhibition Hoshi no Kiseki runs on the sixth floor of the Kagoshima Prefectural Citizens Exchange Center",
+    "source": "Shueisha",
+    "url": "https://www.shueisha.co.jp/event_calendar/",
+    "verified": "2026-12-21",
+    "ids": [
+      "oshi"
+    ]
+  },
+  {
     "key": "attack-busan",
     "type": "exhibit",
     "region": "KR",
@@ -277,6 +293,22 @@
     ]
   },
   {
+    "key": "hero-new-film",
+    "type": "notice",
+    "region": "JP",
+    "date": "2026-12-19",
+    "end": "",
+    "zh": "《我的英雄學院》宣布製作全新劇場版，由原作者堀越耕平擔任製作總指揮",
+    "ja": "堀越耕平が製作総指揮を務める『僕のヒーローアカデミア』の新作映画が制作決定",
+    "en": "My Hero Academia announces a new film with manga creator Kohei Horikoshi as executive producer",
+    "source": "Heroaca",
+    "url": "https://heroaca.com/news/29107/",
+    "verified": "2026-12-21",
+    "ids": [
+      "hero"
+    ]
+  },
+  {
     "key": "jjk-jf2027",
     "type": "live",
     "region": "JP",
@@ -309,6 +341,22 @@
     ]
   },
   {
+    "key": "haikyu-special-pv",
+    "type": "notice",
+    "region": "JP",
+    "date": "2026-12-20",
+    "end": "",
+    "zh": "《排球少年!!》特別動畫《バケモノたちの行くところ》公開前導預告，預定 2027 年播出",
+    "ja": "2027年放送の『ハイキュー!! バケモノたちの行くところ』がティザー映像を公開",
+    "en": "Haikyu!! unveils a teaser for its 2027 TV special Bakemono-tachi no Iku Tokoro",
+    "source": "Haikyu!!",
+    "url": "https://haikyu.jp/news/6285/",
+    "verified": "2026-12-21",
+    "ids": [
+      "haikyu"
+    ]
+  },
+  {
     "key": "dandadan-huashan",
     "type": "exhibit",
     "region": "TW",
@@ -330,12 +378,12 @@
     "region": "TW",
     "date": "2026-12-30",
     "end": "2027-03-01",
-    "zh": "進擊的巨人 The Final Season 快閃店｜台北・松山文創園區",
-    "ja": "進撃の巨人 The Final Season ポップアップ｜台北・松山文創園区",
-    "en": "Attack on Titan The Final Season pop-up · Songshan Cultural Park, Taipei",
+    "zh": "《進擊的巨人 The Final Season》台北松菸快閃店首日 13:00 開放，除夕休館",
+    "ja": "台北・松山文創園区の『進撃の巨人 The Final Season』ポップアップは初日13時開場、旧暦の大晦日は休館",
+    "en": "The Attack on Titan The Final Season pop-up at Taipei’s Songshan Cultural Park opens at 1 pm on day one and closes for Lunar New Year’s Eve",
     "source": "SCCP",
     "url": "https://www.songshanculturalpark.org/exhibition/activity/03e40c55-b1d3-468b-8ae8-aba3cba1840e",
-    "verified": "2026-12-19",
+    "verified": "2026-12-21",
     "ids": [
       "attack"
     ]
@@ -357,19 +405,19 @@
     ]
   },
   {
-    "key": "haikyu-film",
+    "key": "spy-film-2",
     "type": "cinema",
     "region": "JP",
     "date": "2027",
     "end": "",
-    "zh": "排球少年!! 劇場版《VS 小さな巨人》預定上映",
-    "ja": "劇場版ハイキュー!! VS 小さな巨人 公開予定",
-    "en": "Haikyu!! VS the Little Giant · planned theatrical release",
-    "source": "Haikyu!!",
-    "url": "https://haikyu.jp/news/5693/",
-    "verified": "2026-12-19",
+    "zh": "《SPY×FAMILY 間諜家家酒》第二部劇場版預定 2027 年冬季在日本上映",
+    "ja": "劇場版『SPY×FAMILY』第2弾が2027年冬に日本で公開予定",
+    "en": "The second SPY×FAMILY film is set to open in Japan in winter 2027",
+    "source": "SPY×FAMILY",
+    "url": "https://spy-family.net/news/?p=2358",
+    "verified": "2026-12-21",
     "ids": [
-      "haikyu"
+      "spy"
     ]
   },
   {
@@ -549,6 +597,38 @@
     ]
   },
   {
+    "key": "haikyu-festa-2027",
+    "type": "live",
+    "region": "JP",
+    "date": "2027-05-15",
+    "end": "2027-05-16",
+    "zh": "《排球少年!!》FESTA 2027 於東京國立代代木競技場第一、第二體育館舉行",
+    "ja": "ハイキュー!! フェスタ 2027 が東京の国立代々木競技場第一・第二体育館で開催",
+    "en": "Haikyu!! Festa 2027 takes place in both gymnasiums at Tokyo’s Yoyogi National Stadium",
+    "source": "Haikyu!!",
+    "url": "https://haikyu.jp/haikyufesta2027/",
+    "verified": "2026-12-21",
+    "ids": [
+      "haikyu"
+    ]
+  },
+  {
+    "key": "haikyu-film",
+    "type": "cinema",
+    "region": "JP",
+    "date": "2027-06-04",
+    "end": "",
+    "zh": "《排球少年!!》劇場版《VS 小さな巨人》於日本上映",
+    "ja": "劇場版『ハイキュー!! VS 小さな巨人』が日本で公開",
+    "en": "Haikyu!! VS the Little Giant opens in Japanese theaters",
+    "source": "Haikyu!!",
+    "url": "https://haikyu.jp/news/6288/",
+    "verified": "2026-12-21",
+    "ids": [
+      "haikyu"
+    ]
+  },
+  {
     "key": "jojo-sbr-4-6",
     "type": "release",
     "region": "WW",
@@ -594,6 +674,22 @@
     "verified": "2026-12-19",
     "ids": [
       "jjk"
+    ]
+  },
+  {
+    "key": "spy-season4",
+    "type": "release",
+    "region": "JP",
+    "date": "2027-10",
+    "end": "",
+    "zh": "《SPY×FAMILY 間諜家家酒》第四季預定 2027 年 10 月於東京電視台系列頻道開播",
+    "ja": "『SPY×FAMILY』第4期が2027年10月からテレ東系列ほかで放送予定",
+    "en": "SPY×FAMILY season four premieres on the TV Tokyo network in October 2027",
+    "source": "SPY×FAMILY",
+    "url": "https://spy-family.net/news/?p=2354",
+    "verified": "2026-12-21",
+    "ids": [
+      "spy"
     ]
   }
 ]
