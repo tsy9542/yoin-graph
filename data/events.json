@@ -325,6 +325,22 @@
     ]
   },
   {
+    "key": "jjk-s4-cast",
+    "type": "notice",
+    "region": "JP",
+    "date": "2026-12-19",
+    "end": "",
+    "zh": "《咒術迴戰》第四季公布來栖華與天使的配音陣容",
+    "ja": "『呪術廻戦』第4期で来栖華と天使のキャストが発表",
+    "en": "Jujutsu Kaisen Season 4 reveals the voice cast for Hana Kurusu and Angel",
+    "source": "Jujutsu Kaisen",
+    "url": "https://jujutsukaisen.jp/news/20261219_02.php",
+    "verified": "2026-12-22",
+    "ids": [
+      "jjk"
+    ]
+  },
+  {
     "key": "spy-jf",
     "type": "live",
     "region": "JP",
@@ -338,6 +354,22 @@
     "verified": "2026-12-19",
     "ids": [
       "spy"
+    ]
+  },
+  {
+    "key": "haikyu-mujinazaka-cast",
+    "type": "notice",
+    "region": "JP",
+    "date": "2026-12-20",
+    "end": "",
+    "zh": "《排球少年!!》特別動畫公布狢坂高中桐生八與臼利滿的配音陣容",
+    "ja": "スペシャルアニメ『ハイキュー!!』で狢坂高校の桐生八と臼利満のキャストが発表",
+    "en": "The Haikyu!! anime special reveals the voice cast for two players from Mujinazaka High",
+    "source": "Haikyu!!",
+    "url": "https://haikyu.jp/news/6283/",
+    "verified": "2026-12-22",
+    "ids": [
+      "haikyu"
     ]
   },
   {
@@ -357,6 +389,22 @@
     ]
   },
   {
+    "key": "pokemon-30-tainan",
+    "type": "popup",
+    "region": "TW",
+    "date": "2026-12-23",
+    "end": "2027-02-22",
+    "zh": "《寶可夢》30 週年快閃店在新光三越台南西門新天地本館 6 樓 C 區文化館登場",
+    "ja": "ポケモン30周年ポップアップストアが新光三越台南西門新天地本館6階C区で開催",
+    "en": "The Pokémon 30th anniversary pop-up opens at Shin Kong Mitsukoshi Tainan Ximen, Main Building, 6F, Zone C",
+    "source": "CCPA",
+    "url": "https://www.ccpa.org.tw/ccpa/data.php?id=826",
+    "verified": "2026-12-22",
+    "ids": [
+      "pokemon"
+    ]
+  },
+  {
     "key": "dandadan-huashan",
     "type": "exhibit",
     "region": "TW",
@@ -370,6 +418,54 @@
     "verified": "2026-12-19",
     "ids": [
       "dandadan"
+    ]
+  },
+  {
+    "key": "jjk-finale-shinjuku",
+    "type": "exhibit",
+    "region": "JP",
+    "date": "2026-12-25",
+    "end": "2027-01-25",
+    "zh": "《咒術迴戰》漫畫完結展在東京新宿住友大樓三角廣場舉行，元旦休館，須指定入場時段",
+    "ja": "『呪術廻戦』完結展は新宿住友ビル三角広場で日時指定制で開催、元日は休業",
+    "en": "The Jujutsu Kaisen finale exhibition at Shinjuku Sumitomo Building’s Sankaku Hiroba requires timed entry and closes on New Year’s Day",
+    "source": "Jujutsu Kaisen",
+    "url": "https://jujutsukaisen.jp/news/20260830_01.php",
+    "verified": "2026-12-22",
+    "ids": [
+      "jjk"
+    ]
+  },
+  {
+    "key": "jjk-night-parade-2026",
+    "type": "cinema",
+    "region": "JP",
+    "date": "2026-12-25",
+    "end": "",
+    "zh": "《咒術迴戰》「百鬼夜行」通宵放映會於日本時間 12 月 25 日零時在七座城市同步開場",
+    "ja": "『呪術廻戦』百鬼夜行オールナイト上映会が12月24日24時から全国7都市の7劇場で開催",
+    "en": "The Jujutsu Kaisen Night Parade marathon starts at midnight on December 25 in seven Japanese cities",
+    "source": "Jujutsu Kaisen",
+    "url": "https://jujutsukaisen.jp/news/20261123_01.php",
+    "verified": "2026-12-22",
+    "ids": [
+      "jjk"
+    ]
+  },
+  {
+    "key": "hero-pop-natori",
+    "type": "popup",
+    "region": "JP",
+    "date": "2026-12-26",
+    "end": "2027-01-17",
+    "zh": "《我的英雄學院》角色快閃店進駐宮城縣永旺夢樂城名取 3 樓的萬代南夢宮 Cross Store 仙台店",
+    "ja": "『僕のヒーローアカデミア』キャラポップストアがイオンモール名取3階のバンダイナムコ Cross Store 仙台に登場",
+    "en": "The My Hero Academia character pop-up opens at Bandai Namco Cross Store Sendai on the third floor of Aeon Mall Natori",
+    "source": "Heroaca",
+    "url": "https://heroaca.com/news/28138/",
+    "verified": "2026-12-22",
+    "ids": [
+      "hero"
     ]
   },
   {
@@ -533,6 +629,22 @@
     ]
   },
   {
+    "key": "keroro-film-tw",
+    "type": "cinema",
+    "region": "TW",
+    "date": "2027-01-29",
+    "end": "",
+    "zh": "《Keroro 軍曹》新劇場版預定於台灣上映",
+    "ja": "『ケロロ軍曹』の新作劇場版が台湾で公開予定",
+    "en": "The new Sgt. Frog film is scheduled to open in Taiwan",
+    "source": "CCPA",
+    "url": "https://www.ccpa.org.tw/ccpa/data.php?id=844",
+    "verified": "2026-12-22",
+    "ids": [
+      "keroro"
+    ]
+  },
+  {
     "key": "onepiece-new",
     "type": "release",
     "region": "WW",
@@ -546,6 +658,22 @@
     "verified": "2026-12-19",
     "ids": [
       "onepiece"
+    ]
+  },
+  {
+    "key": "jjk-animate-part3",
+    "type": "popup",
+    "region": "JP",
+    "date": "2027-02-27",
+    "end": "2027-03-21",
+    "zh": "《咒術迴戰》「死滅迴游」第三波回顧活動在日本 animate 門市與網店登場",
+    "ja": "『呪術廻戦』「死滅回游」おさらいフェア第3弾が全国のアニメイトと通販で開催",
+    "en": "Animate stores across Japan and its online shop host the third Jujutsu Kaisen Culling Game recap fair",
+    "source": "Jujutsu Kaisen",
+    "url": "https://jujutsukaisen.jp/news/20261221_01.php",
+    "verified": "2026-12-22",
+    "ids": [
+      "jjk"
     ]
   },
   {
