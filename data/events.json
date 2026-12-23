@@ -181,6 +181,22 @@
     ]
   },
   {
+    "key": "apothecary-loft-shibuya-2026",
+    "type": "popup",
+    "region": "JP",
+    "date": "2026-12-18",
+    "end": "2027-01-12",
+    "zh": "《藥師少女的獨語》「宴」快閃店進駐東京澀谷 Loft，最後一天預計 18 時閉店",
+    "ja": "「薬屋のひとりごと」ポップアップストア「宴」を渋谷ロフトで開催、最終日は18時閉場予定",
+    "en": "The Apothecary Diaries pop-up at Shibuya Loft is scheduled to close at 6 pm on its final day",
+    "source": "Kusuriya",
+    "url": "https://kusuriyanohitorigoto.jp/news/3688/",
+    "verified": "2026-12-23",
+    "ids": [
+      "apothecary"
+    ]
+  },
+  {
     "key": "chiikawa-clinic",
     "type": "popup",
     "region": "TW",
@@ -389,6 +405,22 @@
     ]
   },
   {
+    "key": "spy-film-2-teaser-art",
+    "type": "notice",
+    "region": "JP",
+    "date": "2026-12-20",
+    "end": "",
+    "zh": "《SPY×FAMILY 間諜家家酒》第二部劇場版公開原作者遠藤達哉繪製的前導視覺圖",
+    "ja": "劇場版「SPY×FAMILY」第2弾で原作者・遠藤達哉描き下ろしのティザービジュアルが公開",
+    "en": "The second SPY×FAMILY film reveals teaser art by series creator Tatsuya Endo",
+    "source": "SPY×FAMILY",
+    "url": "https://spy-family.net/news/?p=2360",
+    "verified": "2026-12-23",
+    "ids": [
+      "spy"
+    ]
+  },
+  {
     "key": "pokemon-30-tainan",
     "type": "popup",
     "region": "TW",
@@ -405,6 +437,22 @@
     ]
   },
   {
+    "key": "conan-cafe-tw-2026",
+    "type": "notice",
+    "region": "TW",
+    "date": "2026-12-24",
+    "end": "",
+    "zh": "《名偵探柯南》主題咖啡廳在台北三創、高雄夢時代開幕，台中 LaLaport 同步推出飲品外帶",
+    "ja": "「名探偵コナン」カフェが台北・三創と高雄・夢時代に開店し、ららぽーと台中にはドリンクのテイクアウト専門店が登場",
+    "en": "Detective Conan cafés open at Taipei Syntrend and Kaohsiung Dream Mall, with a takeaway drinks stand at LaLaport Taichung",
+    "source": "CCPA",
+    "url": "https://www.ccpa.org.tw/ccpa/data.php?id=849",
+    "verified": "2026-12-23",
+    "ids": [
+      "conan"
+    ]
+  },
+  {
     "key": "dandadan-huashan",
     "type": "exhibit",
     "region": "TW",
@@ -418,6 +466,22 @@
     "verified": "2026-12-19",
     "ids": [
       "dandadan"
+    ]
+  },
+  {
+    "key": "haikyu-10-taipei-2026",
+    "type": "exhibit",
+    "region": "TW",
+    "date": "2026-12-25",
+    "end": "2027-03-28",
+    "zh": "《排球少年!!》動畫十週年沉浸展在台北松菸 2 樓多功能展演廳登場，2 月 5 日休館",
+    "ja": "アニメ「ハイキュー!!」10周年の没入型展覧会を台北・松山文創園区の2階で開催、2月5日は休館",
+    "en": "The Haikyu!! anime tenth anniversary immersive exhibition opens on 2F at Taipei’s Songshan Cultural and Creative Park, closed February 5",
+    "source": "SCCP",
+    "url": "https://www.songshanculturalpark.org/exhibition/activity/643e7202-39bd-4162-b058-4154bf9aeebc",
+    "verified": "2026-12-23",
+    "ids": [
+      "haikyu"
     ]
   },
   {
@@ -450,6 +514,22 @@
     "verified": "2026-12-22",
     "ids": [
       "jjk"
+    ]
+  },
+  {
+    "key": "apothecary-film-booklets-2026",
+    "type": "notice",
+    "region": "JP",
+    "date": "2026-12-26",
+    "end": "",
+    "zh": "《藥師少女的獨語》劇場版在日本推出第二波入場贈禮，隨機贈送日向夏新寫的三款短篇小說小冊之一",
+    "ja": "劇場版「薬屋のひとりごと」の第2弾入場者特典として日向夏書き下ろし短編小説の小冊子を全3種からランダムで配布",
+    "en": "Japanese screenings of The Apothecary Diaries film begin a second giveaway with one of three new short story booklets by Natsu Hyuga distributed at random",
+    "source": "Kusuriya",
+    "url": "https://kusuriyanohitorigoto.jp/news/3842/",
+    "verified": "2026-12-23",
+    "ids": [
+      "apothecary"
     ]
   },
   {
@@ -517,6 +597,22 @@
     ]
   },
   {
+    "key": "oishinbo-tv-2027",
+    "type": "release",
+    "region": "JP",
+    "date": "2027-01-04",
+    "end": "",
+    "zh": "《美味大挑戰》新動畫《新 美味しんぼ》於東京電視台每週一深夜播出",
+    "ja": "「新 美味しんぼ」がテレ東で毎週月曜深夜2時に放送開始",
+    "en": "Shin Oishinbo joins TV Tokyo’s Monday late-night lineup",
+    "source": "TV Tokyo",
+    "url": "https://www.tv-tokyo.co.jp/anime/shin-oishinbo/",
+    "verified": "2026-12-23",
+    "ids": [
+      "bgm-198025"
+    ]
+  },
+  {
     "key": "hero-10-tokyo",
     "type": "exhibit",
     "region": "JP",
@@ -528,6 +624,22 @@
     "source": "OUR HERO",
     "url": "https://heroaca-anime-10th-ex.com/information-tokyo",
     "verified": "2026-12-19",
+    "ids": [
+      "hero"
+    ]
+  },
+  {
+    "key": "hero-yomiuriland-2027",
+    "type": "live",
+    "region": "JP",
+    "date": "2027-01-08",
+    "end": "2027-02-28",
+    "zh": "《我的英雄學院》與讀賣樂園推出聯名活動，1 月 8 日至 11 日採事前抽選限制入場",
+    "ja": "「僕のヒーローアカデミア」とよみうりランドのコラボは1月8日から11日まで事前抽選による入場制限を実施",
+    "en": "The My Hero Academia event at Yomiuriland limits entry by advance lottery from January 8 to 11",
+    "source": "Heroaca",
+    "url": "https://heroaca.com/news/29024/",
+    "verified": "2026-12-23",
     "ids": [
       "hero"
     ]
