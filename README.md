@@ -1,5 +1,7 @@
 # 餘韻 Yoin｜Anime 探索地圖
 
+[支持這個專案](https://sponsor.madebyseren.com/support?project=yoin)
+
 看完《葬送的芙莉蓮》，你想延續的是一行人結伴旅行的樂趣，還是多年之後才懂得告別的心情？
 
 [開啟餘韻](https://tsy9542.github.io/yoin-graph/) · [試試芙莉蓮 × 紫羅蘭永恆花園](https://tsy9542.github.io/yoin-graph/#frieren+violet) · [安全說明](SECURITY.md) · [資料與授權](LICENSE.md)
