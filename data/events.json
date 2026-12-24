@@ -389,6 +389,22 @@
     ]
   },
   {
+    "key": "haikyu-music-talk",
+    "type": "notice",
+    "region": "JP",
+    "date": "2026-12-20",
+    "end": "",
+    "zh": "《排球少年!!》公開導演與三位作曲家暢談動畫配樂製作的對談",
+    "ja": "『ハイキュー!!』の劇伴制作を監督と作曲家3人が語る座談会を公開",
+    "en": "Haikyu!! publishes a conversation with the director and three composers about scoring the anime",
+    "source": "Haikyu!!",
+    "url": "https://haikyu.jp/news/6291/",
+    "verified": "2026-12-24",
+    "ids": [
+      "haikyu"
+    ]
+  },
+  {
     "key": "haikyu-special-pv",
     "type": "notice",
     "region": "JP",
@@ -418,6 +434,22 @@
     "verified": "2026-12-23",
     "ids": [
       "spy"
+    ]
+  },
+  {
+    "key": "onepiece-30th-site",
+    "type": "notice",
+    "region": "JP",
+    "date": "2026-12-21",
+    "end": "",
+    "zh": "《週刊少年 Jump》公布《航海王》漫畫連載 30 週年專題網站已上線",
+    "ja": "週刊少年ジャンプが『ONE PIECE』連載30周年特設サイトの開設を告知",
+    "en": "Weekly Shonen Jump announces the launch of a website marking 30 years of the One Piece manga",
+    "source": "Shonen Jump",
+    "url": "https://www.shonenjump.com/j/rensai/onepiece/",
+    "verified": "2026-12-24",
+    "ids": [
+      "onepiece"
     ]
   },
   {
@@ -661,6 +693,22 @@
     ]
   },
   {
+    "key": "akane-s2-tv",
+    "type": "release",
+    "region": "JP",
+    "date": "2027-01-09",
+    "end": "",
+    "zh": "《朱音落語》第二季將在日本朝日電視台系列等頻道開播",
+    "ja": "『あかね噺』第2期がテレビ朝日系ほかで放送開始",
+    "en": "Akane-banashi season 2 premieres in Japan on TV Asahi affiliates and other channels",
+    "source": "Shonen Jump",
+    "url": "https://www.shonenjump.com/j/rensai/akane/",
+    "verified": "2026-12-24",
+    "ids": [
+      "akane"
+    ]
+  },
+  {
     "key": "yamishibai-s18",
     "type": "release",
     "region": "JP",
@@ -720,6 +768,22 @@
     "source": "Netflix Tudum",
     "url": "https://www.netflix.com/tudum/articles/sakamoto-days-season-2-release-date-news",
     "verified": "2026-12-20",
+    "ids": [
+      "sakamoto"
+    ]
+  },
+  {
+    "key": "sakamoto-s2-tv-jp",
+    "type": "release",
+    "region": "JP",
+    "date": "2027-01-18",
+    "end": "",
+    "zh": "《坂本日常》第二季將在日本東京電視台系列等頻道開播",
+    "ja": "『SAKAMOTO DAYS』第2期がテレ東系列ほかで放送開始",
+    "en": "Sakamoto Days season 2 begins its Japanese TV broadcast on the TV Tokyo network and other channels",
+    "source": "Shonen Jump",
+    "url": "https://www.shonenjump.com/j/rensai/sakamoto/",
+    "verified": "2026-12-24",
     "ids": [
       "sakamoto"
     ]
@@ -789,17 +853,33 @@
     ]
   },
   {
+    "key": "mash-animate-2027",
+    "type": "notice",
+    "region": "JP",
+    "date": "2027-03",
+    "end": "",
+    "zh": "《肌肉魔法使-MASHLE-》預定 3 月在日本 animate 舉辦戰術時裝主題活動",
+    "ja": "アニメ『マッシュル-MASHLE-』が3月にアニメイトでタクティカルファッションをテーマにしたフェアを開催予定",
+    "en": "Animate plans a tactical fashion merchandise fair in Japan for Mashle: Magic and Muscles in March",
+    "source": "Shonen Jump",
+    "url": "https://www.shonenjump.com/j/rensai/mashle/",
+    "verified": "2026-12-24",
+    "ids": [
+      "mash"
+    ]
+  },
+  {
     "key": "hero-10-osaka",
     "type": "exhibit",
     "region": "JP",
     "date": "2027-03-05",
     "end": "2027-03-28",
-    "zh": "我的英雄學院動畫十週年展 OUR HERO 移師大阪南港 ATC Gallery",
-    "ja": "僕のヒーローアカデミアのアニメ10周年展 OUR HERO が大阪南港ATC Galleryで開催",
-    "en": "My Hero Academia’s 10th anniversary anime exhibition OUR HERO opens at ATC Gallery in Osaka",
+    "zh": "《我的英雄學院》動畫十週年展 OUR HERO 大阪南港 ATC Gallery 場次於 1 月 16 日日本時間中午 12 點開放一般售票",
+    "ja": "『僕のヒーローアカデミア』アニメ10周年展 OUR HERO 大阪南港ATC Gallery会場の一般販売は1月16日正午から先着順",
+    "en": "General ticket sales for the My Hero Academia 10th anniversary exhibition OUR HERO at Osaka’s ATC Gallery start January 16 at noon JST",
     "source": "OUR HERO",
     "url": "https://heroaca-anime-10th-ex.com/information-osaka",
-    "verified": "2026-12-20",
+    "verified": "2026-12-24",
     "ids": [
       "hero"
     ]
