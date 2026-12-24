@@ -317,7 +317,7 @@ function renderChrome(){
   badge()
   $('#language').innerHTML=languageSelect()
   languageChange($('.language'),()=>{toggleFilters(false);renderChrome();render();$('.language').focus({preventScroll:true})})
-  $('#footer').innerHTML=`<button data-act="about">${t('操作與授權','ヘルプ','Help')}</button>${methodLink()}<button data-act="news">${tr('近期消息')}</button><button class="mobileGroups" data-act="shuffle">${tr('隨機探索')}</button><button class="mobileGroups" data-act="groups">${tr('作品社群')}</button><a href="https://github.com/tsy9542/yoin-graph" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
+  $('#footer').innerHTML=`<button data-act="about">${t('操作與授權','ヘルプ','Help')}</button>${methodLink()}<button data-act="news">${tr('近期消息')}</button><button class="mobileGroups" data-act="shuffle">${tr('隨機探索')}</button><button class="mobileGroups" data-act="groups">${tr('作品社群')}</button><a href="https://github.com/tsy9542/yoin-graph" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://sponsor.madebyseren.com/support?project=yoin${lang==='en'?'&amp;lang=en':''}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">${t('支持餘韻','応援する','Support Yoin')} ↗</a>`
 }
 
 function render(){
