@@ -485,6 +485,22 @@
     ]
   },
   {
+    "key": "apothecary-film-pv-dec25",
+    "type": "notice",
+    "region": "JP",
+    "date": "2026-12-25",
+    "end": "",
+    "zh": "《藥師少女的獨語》劇場版《亡妃の秘宝》公開上映後新預告",
+    "ja": "劇場版『薬屋のひとりごと 亡妃の秘宝』が公開後の新映像を披露",
+    "en": "The Apothecary Diaries film unveils a new trailer following its theatrical debut",
+    "source": "Kusuriya",
+    "url": "https://kusuriyanohitorigoto.jp/news/3880/",
+    "verified": "2026-12-25",
+    "ids": [
+      "apothecary"
+    ]
+  },
+  {
     "key": "dandadan-huashan",
     "type": "exhibit",
     "region": "TW",
@@ -546,6 +562,26 @@
     "verified": "2026-12-22",
     "ids": [
       "jjk"
+    ]
+  },
+  {
+    "key": "mighty-dream-opening-2026",
+    "type": "notice",
+    "region": "TW",
+    "date": "2026-12-25",
+    "end": "",
+    "zh": "曼迪聯合快閃店在高雄夢時代 8 樓開幕，主打《Keroro 軍曹》並展售《守護甜心！》等作品周邊",
+    "ja": "『ケロロ軍曹』をメインに『しゅごキャラ！』などのグッズを扱う曼迪の合同ショップが高雄・夢時代8階にオープン",
+    "en": "Mighty Media opens a pop-up featuring Sgt. Frog, Shugo Chara! and other series on the eighth floor of Dream Mall in Kaohsiung",
+    "source": "CCPA",
+    "url": "https://www.ccpa.org.tw/ccpa/data.php?id=853",
+    "verified": "2026-12-25",
+    "ids": [
+      "keroro",
+      "shugo",
+      "reborn",
+      "link",
+      "bgm-490"
     ]
   },
   {
@@ -645,6 +681,38 @@
     ]
   },
   {
+    "key": "hero-lawson-2027",
+    "type": "notice",
+    "region": "JP",
+    "date": "2027-01-05",
+    "end": "",
+    "zh": "《我的英雄學院》與日本 Lawson 合作推出聯名活動，部分門市除外",
+    "ja": "『僕のヒーローアカデミア』のコラボ企画が一部を除く全国のローソンでスタート",
+    "en": "My Hero Academia launches a collaboration at participating Lawson stores across Japan",
+    "source": "Heroaca",
+    "url": "https://heroaca.com/news/29028/",
+    "verified": "2026-12-25",
+    "ids": [
+      "hero"
+    ]
+  },
+  {
+    "key": "apothecary-spotify-shibuya-2027",
+    "type": "popup",
+    "region": "JP",
+    "date": "2027-01-08",
+    "end": "2027-01-11",
+    "zh": "《藥師少女的獨語》與 Spotify 在東京澀谷三千里舊址推出「猫猫の音薬局」音樂快閃體驗",
+    "ja": "『薬屋のひとりごと』とSpotifyが渋谷の三千里跡地で「猫猫の音薬局」を開催",
+    "en": "Spotify and The Apothecary Diaries bring a music pop-up to the former Sanzenri site in Shibuya, Tokyo",
+    "source": "Kusuriya",
+    "url": "https://kusuriyanohitorigoto.jp/news/3857/",
+    "verified": "2026-12-25",
+    "ids": [
+      "apothecary"
+    ]
+  },
+  {
     "key": "hero-10-tokyo",
     "type": "exhibit",
     "region": "JP",
@@ -706,6 +774,22 @@
     "verified": "2026-12-24",
     "ids": [
       "akane"
+    ]
+  },
+  {
+    "key": "futsutsuka-tv-jp",
+    "type": "release",
+    "region": "JP",
+    "date": "2027-01-10",
+    "end": "",
+    "zh": "《我是不才惡女～雛宮蝶鼠互換傳～》在東京電視台系列頻道開播，每週日晚間 11 點 45 分播出",
+    "ja": "『ふつつかな悪女ではございますが』がテレ東系列ほかで毎週日曜23時45分から放送開始",
+    "en": "Though I Am an Inept Villainess premieres on the TV Tokyo network with weekly episodes on Sundays at 11:45 pm JST",
+    "source": "TV Tokyo",
+    "url": "https://www.tv-tokyo.co.jp/anime/futsutsuka/",
+    "verified": "2026-12-25",
+    "ids": [
+      "bgm-545008"
     ]
   },
   {
