@@ -485,6 +485,38 @@
     ]
   },
   {
+    "key": "haikyu-ball-cafe-2026",
+    "type": "popup",
+    "region": "JP",
+    "date": "2026-12-24",
+    "end": "2027-02-07",
+    "zh": "Production I.G 的《排球少年!!》主題咖啡廳在東京原宿、大阪梅田與宮城利府同步開幕",
+    "ja": "「ハイキュー!! ボールと一緒カフェ」が東京・原宿、大阪・梅田、宮城・利府の3か所で同時オープン",
+    "en": "Production I.G’s Haikyu!! cafés open in Harajuku, Umeda and Rifu on the same day",
+    "source": "Haikyu!!",
+    "url": "https://haikyu.jp/news/6154/",
+    "verified": "2026-12-26",
+    "ids": [
+      "haikyu"
+    ]
+  },
+  {
+    "key": "haikyu-wakayama-2026",
+    "type": "popup",
+    "region": "JP",
+    "date": "2026-12-24",
+    "end": "2027-01-11",
+    "zh": "《排球少年!!》巡迴快閃店進駐永旺夢樂城和歌山 3 樓，最後一天營業至 18 時",
+    "ja": "「ハイキュー!!」の巡回ショップがイオンモール和歌山3階に出店し、最終日は18時まで営業",
+    "en": "The Haikyu!! pop-up on the third floor of Aeon Mall Wakayama closes at 6 p.m. on its final day",
+    "source": "Haikyu!!",
+    "url": "https://haikyu.jp/news/5805/",
+    "verified": "2026-12-26",
+    "ids": [
+      "haikyu"
+    ]
+  },
+  {
     "key": "apothecary-film-pv-dec25",
     "type": "notice",
     "region": "JP",
@@ -498,6 +530,22 @@
     "verified": "2026-12-25",
     "ids": [
       "apothecary"
+    ]
+  },
+  {
+    "key": "conan-concert-announcement-2027",
+    "type": "notice",
+    "region": "JP",
+    "date": "2026-12-25",
+    "end": "",
+    "zh": "《名偵探柯南》公布劇場版 30 週年音樂會場次，2027 年 3 月 6、7 日在大阪，5 月 1、2 日在東京",
+    "ja": "劇場版『名探偵コナン』30周年記念コンサートは2027年3月6・7日に大阪、5月1・2日に東京で開催と発表",
+    "en": "Detective Conan announces film anniversary concerts in Osaka on March 6–7 and Tokyo on May 1–2, 2027",
+    "source": "Conan Movie",
+    "url": "https://www.conan-movie.jp/2027/news/261225.html",
+    "verified": "2026-12-26",
+    "ids": [
+      "conan"
     ]
   },
   {
@@ -633,6 +681,22 @@
     ]
   },
   {
+    "key": "bluebox-live-action-2027",
+    "type": "cinema",
+    "region": "JP",
+    "date": "2027",
+    "end": "",
+    "zh": "《青春之箱》真人電影預定 2027 年上映",
+    "ja": "『アオのハコ』の実写映画が2027年に公開予定",
+    "en": "A live-action Blue Box film is set for release in 2027",
+    "source": "Shueisha",
+    "url": "https://www.shueisha.co.jp/news/",
+    "verified": "2026-12-26",
+    "ids": [
+      "bluebox"
+    ]
+  },
+  {
     "key": "firefly-drama",
     "type": "release",
     "region": "JP",
@@ -646,6 +710,22 @@
     "verified": "2026-12-19",
     "ids": [
       "bgm-621108"
+    ]
+  },
+  {
+    "key": "plain-anime-2027",
+    "type": "release",
+    "region": "JP",
+    "date": "2027",
+    "end": "",
+    "zh": "《普通輕音部》確定改編為電視動畫，預定 2027 年播出",
+    "ja": "『ふつうの軽音部』のテレビアニメが2027年に放送予定",
+    "en": "A TV anime adaptation of Futsuu no Keionbu is slated for 2027",
+    "source": "Shueisha",
+    "url": "https://www.shueisha.co.jp/news/media/",
+    "verified": "2026-12-26",
+    "ids": [
+      "plain"
     ]
   },
   {
@@ -910,14 +990,30 @@
     "region": "WW",
     "date": "2027-02-04",
     "end": "",
-    "zh": "新版動畫 THE ONE PIECE 預定於 Netflix 上線",
-    "ja": "新作アニメ THE ONE PIECE がNetflixで配信予定",
-    "en": "THE ONE PIECE anime remake premieres on Netflix",
+    "zh": "新版《航海王》動畫《THE ONE PIECE》全 7 集將在 Netflix 一次上線",
+    "ja": "新作アニメ『THE ONE PIECE』全7話をNetflixで一挙配信予定",
+    "en": "All seven episodes of THE ONE PIECE will premiere together on Netflix",
     "source": "Netflix Tudum",
     "url": "https://www.netflix.com/tudum/articles/the-one-piece-release-date",
-    "verified": "2026-12-19",
+    "verified": "2026-12-26",
     "ids": [
       "onepiece"
+    ]
+  },
+  {
+    "key": "frieren-shima-2027",
+    "type": "live",
+    "region": "JP",
+    "date": "2027-02-13",
+    "end": "2027-05-05",
+    "zh": "《葬送的芙莉蓮》與志摩西班牙村推出園區語音導覽，可聽見角色新錄製的對白",
+    "ja": "志摩スペイン村で『葬送のフリーレン』の録りおろしボイスを楽しめるサウンドウォークを開催",
+    "en": "Shima Spain Village hosts a Frieren sound walk featuring newly recorded character dialogue",
+    "source": "Frieren",
+    "url": "https://frieren-anime.jp/news/6511/",
+    "verified": "2026-12-26",
+    "ids": [
+      "frieren"
     ]
   },
   {
