@@ -1,9 +1,9 @@
 import {translations} from './locale.js'
-import {adjustScore} from './feedback.js?v=68'
-import {catalog} from './catalog.js?v=68'
-import {graph} from './network.js?v=68'
-import {makeIndex,compare,normalize,tags} from './engine.js?v=68'
-import {providers,refsFor} from './references.js?v=68'
+import {adjustScore} from './feedback.js?v=69'
+import {catalog} from './catalog.js?v=69'
+import {graph} from './network.js?v=69'
+import {makeIndex,compare,normalize,tags} from './engine.js?v=69'
+import {providers,refsFor} from './references.js?v=69'
 
 export {catalog,graph}
 export const index=makeIndex(catalog,w=>{
@@ -64,7 +64,7 @@ function measure(a,b,lens,{score,shared,mood},meaning){
 }
 
 // Pair mode must match BOTH seeds. Never pad sparse results with unrelated titles.
-export function discover(a,{second=null,media='',focus='',lens='balanced',omit=new Set(),personal=null,signal=null}={}){
+export function discover(a,{second=null,media='',focus='',lens='balanced',omit=new Set(),personal=null,signal=null,preview=false}={}){
   const result=[], left=info(a), right=second&&info(second)
   // Unfocused semantic search may qualify with no shared labels.
   const semantic=lens==='semantic'&&!second&&!focus
@@ -101,29 +101,76 @@ export function discover(a,{second=null,media='',focus='',lens='balanced',omit=n
     if(other)for(const tag of other.shared)if(!shared.includes(tag))shared.push(tag)
     result.push({work:w,score,first,other,shared})
   }
-  // IDs contain only ASCII lowercase letters, digits and hyphens.
-  return result.sort((x,y)=>y.score-x.score||(x.work.id<y.work.id?-1:x.work.id>y.work.id?1:0))
+  return rank(result,preview)
 }
+const byScore=(x,y)=>y.score-x.score||(x.work.id<y.work.id?-1:x.work.id>y.work.id?1:0)
+
+// The initial graph shows at most ten neighbors. Keep that prefix in
+// exact order and retain every other result for expansion or the list.
+export const previewSize=10
+export function rank(rows,preview=false){
+  const k=previewSize
+  if(!preview||rows.length<=4*k)return rows.sort(byScore)
+  for(let i=1;i<rows.length;i++){
+    const row=rows[i]
+    let j=Math.min(i,k)
+    if(i>=k&&byScore(row,rows[k-1])>=0)continue
+    if(i>=k)rows[i]=rows[--j]
+    while(j&&byScore(row,rows[j-1])<0){rows[j]=rows[j-1];j--}
+    rows[j]=row
+  }
+  return rows
+}
+
+// Requires a fully ranked list. Use the complete, order-independent set of tags. Keep the best ranked
+// representative after all filters and personal scores have been applied.
+export function distinctTags(rows){
+  const seen=new Set()
+  return rows.filter(({work})=>{
+    const key=tags(work).sort().join('|')
+    if(seen.has(key))return false
+    seen.add(key)
+    return true
+  })
+}
+
 export function route(a,b){
   const start=info(a).i, end=info(b).i
   if(start===end)return [catalog[start]]
-  // Each vertex enters the queue once. Stop on first discovery of the
-  // destination to preserve the original breadth-first tie order.
-  const queue=new Uint32Array(catalog.length), pred=new Int32Array(catalog.length).fill(-1)
+  // One allocation. Zero means unvisited, positive values are parent + 1,
+  // negative values are distances to the destination in the undirected graph.
+  const n=catalog.length, Entry=n<=32767?Int16Array:Int32Array
+  const pred=new Entry(2*n), queue=pred.subarray(n)
+  const nodes=graph.nodes
+  const last=nodes[end].neighbors
+  for(let k=0;k<last.length;k++)pred[last[k][0]]=-1
+  if(pred[start])return [catalog[start],catalog[end]]
+  for(let k=0;k<last.length;k++){
+    const edges=nodes[last[k][0]].neighbors
+    for(let j=0;j<edges.length;j++){
+      const v=edges[j][0]
+      if(!pred[v]&&v!==end)pred[v]=-2
+    }
+  }
+  // Match the original BFS order even when several two-hop suffixes tie.
+  function finish(v){
+    const middle=nodes[v].neighbors.find(([j])=>pred[j]===-1)[0]
+    const path=[catalog[end],catalog[middle],catalog[v]]
+    while(v!==start){v=pred[v]-1;path.push(catalog[v])}
+    return path.reverse()
+  }
+  if(pred[start])return finish(start)
+  pred[start]=start+1
   queue[0]=start
-  pred[start]=start
   let tail=1
   for(let head=0;head<tail;head++){
-    const current=queue[head]
-    for(const [j] of graph.nodes[current].neighbors){
-      if(pred[j]!==-1)continue
-      pred[j]=current
-      if(j===end){
-        const path=[catalog[end]]
-        for(let i=end;i!==start;i=pred[i])path.push(catalog[pred[i]])
-        return path.reverse()
-      }
-      queue[tail++]=j
+    const v=queue[head],edges=nodes[v].neighbors
+    for(let j=0;j<edges.length;j++){
+      const next=edges[j][0], state=pred[next]
+      if(state>0)continue
+      pred[next]=v+1
+      if(state<0)return finish(next)
+      queue[tail++]=next
     }
   }
   return []

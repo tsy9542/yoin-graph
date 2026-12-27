@@ -1,15 +1,15 @@
 import {tr,t,lang,title,titleLang,labels,methodLink,languageSelect,languageChange} from './locale.js'
-import {watchlist,library,libraryKey} from './tracking.js?v=68'
-import {news,newsCard,forWork,areas,inRegion,checked,downloadEvent} from './news.js?v=68'
-import {intro,hasIntro} from './intro.js?v=68'
-import {positions,edgesFor,summaryTags} from './map.js?v=68'
-import {affinity,trainingInput} from './feedback.js?v=68'
+import {watchlist,library,libraryKey} from './tracking.js?v=69'
+import {news,newsCard,forWork,areas,inRegion,checked,downloadEvent} from './news.js?v=69'
+import {intro,hasIntro} from './intro.js?v=69'
+import {positions,edgesFor,summaryTags} from './map.js?v=69'
+import {affinity,trainingInput} from './feedback.js?v=69'
 import {official,validOfficial} from './sources.js'
-import {catalog} from './catalog.js?v=68'
-import {compare,tags,scoreLabel} from './engine.js?v=68'
-import {providers,refsFor} from './references.js?v=68'
-import {discover,info,route,index,bridges,search,exactTags,differentThemes,viewLink,parseView} from './discover.js?v=68'
-import {graph} from './network.js?v=68'
+import {catalog} from './catalog.js?v=69'
+import {compare,tags,scoreLabel} from './engine.js?v=69'
+import {providers,refsFor} from './references.js?v=69'
+import {discover,rank,previewSize,distinctTags,info,route,index,bridges,search,exactTags,differentThemes,viewLink,parseView} from './discover.js?v=69'
+import {graph} from './network.js?v=69'
 import {icon} from './icons.js'
 
 const $=q=>document.querySelector(q)
@@ -30,7 +30,7 @@ touchLayout.addEventListener('change',()=>adjust(false))
 const html=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const lenses={balanced:'綜合',mood:'氛圍',semantic:'語意',bridge:'跨社群'}
 const prefKey='yoin.preference.v1'
-let seed,second,active,mode='graph',media='',focus='',lens='balanced',omit=false
+let seed,second,active,mode='graph',media='',focus='',lens='balanced',omit=false,distinct=false,prefixOnly=false
 let results=[],scale=1,dx=0,dy=0,messageTimer,libraryTab='saved',volatile=false
 let worker=null,personal=null,signal=null
 const data={saved:[],seen:[],history:[],consent:false,votes:{}}
@@ -95,7 +95,7 @@ function train(){
     refreshRanking()
   }
   try{
-    const task=new Worker(new URL('./train.js?v=68',import.meta.url),{type:'module'})
+    const task=new Worker(new URL('./train.js?v=69',import.meta.url),{type:'module'})
     worker=task
     task.onmessage=e=>{if(worker===task)finish(e.data,false)}
     task.onerror=()=>{if(worker===task)finish(null,true)}
@@ -172,8 +172,12 @@ function node(w,i,m){
     ${point?'<span aria-hidden="true"></span>':`${i?dot(w):''}<span class="nodeLabel"><span>${text}</span>${pair?`<span>＋ ${html(title(second))}</span>`:''}</span>`}
   </button>`
 }
+function ordered(count=Infinity){
+  if(prefixOnly&&count>previewSize){rank(results);prefixOnly=false}
+  return results
+}
 function drawGraph(){
-  const coords=layout(),near=results.slice(0,coords.length-1)
+  const coords=layout(),near=ordered(coords.length-1).slice(0,coords.length-1)
   if(!near.length){surface.innerHTML=empty();$('#mapStatus').textContent=t('沒有符合的作品','該当する作品がありません','No matches');$('#graphFoot').hidden=true;return}
   $('#graphFoot').hidden=false
   const current=[seed,...near.map(m=>m.work)]
@@ -220,6 +224,7 @@ function empty(){
   return `<div class="empty"><b>${t('沒有符合的作品','該当する作品がありません','No matches')}</b><p>${t('試試其他角度，或放寬篩選條件。','条件を変更してみてください。','Try another lens or a broader filter.')}</p><button class="primaryBtn" data-act="reset">${t('清除篩選與角度','条件をリセット','Reset filters')}</button></div>`
 }
 function drawList(){
+  ordered()
   const status=shown=>{
     $('#mapStatus').textContent=tr(lenses[lens])+' · '+shown+' / '+results.length+t(' 部作品',' 作品',' titles')
   }
@@ -234,7 +239,7 @@ function chips(){
   return tags(seed).map(k=>`<button data-act="focus" data-id="${html(k)}" aria-pressed="${k===focus}">${tr(k)}</button>`).join('')
 }
 function renderFilters(){
-  const count=Number(!!media)+Number(omit)+Number(!!focus)
+  const count=Number(!!media)+Number(omit)+Number(!!focus)+Number(distinct)
   $('#filterLabel').textContent=tr('篩選')+(count?' ('+count+')':'')
   $('.filters').classList.toggle('applied',count>0)
   const bar=$('#lenses')
@@ -248,6 +253,7 @@ function renderFilters(){
     <p>${t('媒體類型','種類','Format')}</p><div class="media">${['','動畫','漫畫'].map(k=>`<button data-act="media" data-id="${k}" aria-pressed="${k===media}">${k?tr(k):t('全部','すべて','All')}</button>`).join('')}</div>
     <p>${t('保留第一部的一個元素','起点の要素を一つ選ぶ','Keep one theme from the first title')}</p><div class="tags">${chips()}</div>
     <label><input type="checkbox" id="omit" ${omit?'checked':''}> ${t('隱藏看過的作品','視聴済みを隠す','Hide titles I’ve seen')}</label>
+    <label><input type="checkbox" id="distinct" ${distinct?'checked':''}> ${t('相同標籤組合只顯示第一名','同じタグ構成なら最上位だけ表示','Keep the top title per tag set')}</label>
     <button class="primaryBtn" data-act="filter">${t('查看結果','結果を見る','View matches')} · ${results.length}</button>
     <button class="outlineBtn" data-act="shareView">${icon('link')}${t('複製探索連結','探索リンクをコピー','Copy exploration link')}</button>
     <small>${t('只分享起點、語言、角度與指定元素。','起点・言語・視点・選択した要素のみ共有。','Only start, language, lens and chosen theme are shared.')}</small>`
@@ -286,7 +292,7 @@ function sourceLinks(w){
 }
 const differentLabel=()=>t('看不同元素','別の要素を探す','Explore other themes')
 function explore(){
-  const picks=differentThemes(results,seed,second)
+  const picks=differentThemes(ordered(),seed,second)
   const hint=t('從第 7 名起，找出起點和前六部都沒有的情節。與第六名相差不超過 15 分。','起点と上位6作品にない要素を、7位以下で6位との差が15点以内の作品から探します。','New story themes beyond your starting titles and top six, within 15 points of #6.')
   const rows=picks.map(({match,extra,rank})=>{
     const shared=focus||match.shared[0]
@@ -352,7 +358,11 @@ function renderChrome(){
 function render(recalculate=true){
   const target=document.activeElement
   const parent=pop.contains(target)?pop:target?.dataset.act==='focus'&&detail.contains(target)?detail:null
-  if(recalculate)results=discover(seed,{second,lens,focus,media,personal,signal,omit:new Set(omit?data.seen:[])})
+  if(recalculate){
+    prefixOnly=mode==='graph'&&scale>=1&&!distinct
+    results=discover(seed,{second,lens,focus,media,personal,signal,preview:prefixOnly,omit:new Set(omit?data.seen:[])})
+    if(distinct)results=distinctTags(results)
+  }
   if(!results.some(m=>m.work===active))active=seed
   document.title=!location.hash ? document.querySelector('meta[property="og:title"]').content : title(seed)+(second?' × '+title(second):'')+' · 餘韻 yoin'
   document.querySelectorAll('.switch button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.id===mode)))
@@ -363,7 +373,7 @@ function render(recalculate=true){
   else drawList()
   renderDetail()
   if(parent){
-    const next=target.id==='omit'?$('#omit'):[...parent.querySelectorAll('button[aria-pressed]')].find(el=>
+    const next=target.id==='omit'||target.id==='distinct'?$('#'+target.id):[...parent.querySelectorAll('button[aria-pressed]')].find(el=>
       el.dataset.act===target.dataset.act&&el.dataset.id===target.dataset.id)
     next?.focus({preventScroll:true})
   }
@@ -808,7 +818,7 @@ const actions={
     if(mobile.matches)actions.details()
   },
   shareView:()=>{toggleFilters(false);copyLink(viewLink(location,seed,second,lang,lens,focus))},
-  home:()=>{media='';omit=false;lens='balanced';navigate(catalog[0])},
+  home:()=>{media='';omit=distinct=false;lens='balanced';navigate(catalog[0])},
   go:id=>navigate(byId.get(id)),inspect:id=>inspect(byId.get(id)),root:()=>inspect(seed),
   backMap:()=>window.scrollTo({top:0,behavior:'instant'}),
   shuffle:()=>navigate(catalog.filter(w=>w!==seed)[Math.floor(Math.random()*(catalog.length-1))]),
@@ -821,7 +831,7 @@ const actions={
   focus:id=>{focus=focus===id?'':id;changeFilters();if(mobile.matches&&pop.hidden)actions.backMap()},
   media:id=>{media=id;changeFilters()},
   lens:id=>{lens=id;changeFilters()},
-  reset:()=>{focus=media='';omit=false;lens='balanced';toggleFilters(false);changeFilters()},
+  reset:()=>{focus=media='';omit=distinct=false;lens='balanced';toggleFilters(false);changeFilters()},
   details:()=>detail.scrollIntoView({block:'start',behavior:'instant'}),
   adjust:()=>editing&&scale<1?adjustPreservingOverview():adjust(!editing),
   plus:()=>{if(touchLayout.matches&&!editing)return;zoom(.25)},
@@ -859,7 +869,12 @@ document.addEventListener('click',e=>{
     if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)modal.close()
   }
 })
-pop.addEventListener('change',e=>{if(e.target.id==='omit'){omit=e.target.checked;changeFilters()}})
+pop.addEventListener('change',e=>{
+  if(e.target.id==='omit')omit=e.target.checked
+  else if(e.target.id==='distinct')distinct=e.target.checked
+  else return
+  changeFilters()
+})
 document.addEventListener('keydown',e=>{
   if(modal.open||e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return
   if(e.key==='/'){e.preventDefault();toggleFilters(false);openSearch()}
