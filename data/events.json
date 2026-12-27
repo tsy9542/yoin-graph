@@ -453,6 +453,38 @@
     ]
   },
   {
+    "key": "natsume-line-bubble-2026",
+    "type": "notice",
+    "region": "JP",
+    "date": "2026-12-22",
+    "end": "2027-01-20",
+    "zh": "《夏目友人帳》角色登場《LINE Bubble 2》，完成指定任務可獲得聯名 LINE 貼圖",
+    "ja": "『夏目友人帳』と『LINE バブル2』のコラボでミッションをクリアすると限定LINEスタンプがもらえる",
+    "en": "Players can earn exclusive LINE stickers by completing missions in the Natsume’s Book of Friends crossover with LINE Bubble 2",
+    "source": "Natsume",
+    "url": "https://www.natsume-anime.jp/goods/sonota-261222",
+    "verified": "2026-12-27",
+    "ids": [
+      "natsume"
+    ]
+  },
+  {
+    "key": "tongli-ebooks-2027",
+    "type": "notice",
+    "region": "TW",
+    "date": "2026-12-22",
+    "end": "",
+    "zh": "東立公布 2027 年電子書七折活動將於 1 月 15 日至 31 日及 2 月 1 日至 14 日分兩波舉行，書單包含《鏈鋸人》",
+    "ja": "東立出版社が『チェンソーマン』を含む電子書籍の30％オフ企画を2027年1月15日～31日と2月1日～14日の2回に分けて開催すると発表",
+    "en": "Tong Li announced two rounds of 30% discounts on selected e-books including Chainsaw Man, running January 15–31 and February 1–14, 2027",
+    "source": "CCPA",
+    "url": "https://www.ccpa.org.tw/ccpa/data.php?id=854",
+    "verified": "2026-12-27",
+    "ids": [
+      "chainsaw"
+    ]
+  },
+  {
     "key": "pokemon-30-tainan",
     "type": "popup",
     "region": "TW",
@@ -514,6 +546,22 @@
     "verified": "2026-12-26",
     "ids": [
       "haikyu"
+    ]
+  },
+  {
+    "key": "ninjala-tv-special-2027",
+    "type": "notice",
+    "region": "JP",
+    "date": "2026-12-24",
+    "end": "",
+    "zh": "東京電視台宣布《泡泡糖忍戰》特別節目將於 2027 年 1 月 9 日、16 日播出，邀請動畫聲優參與",
+    "ja": "テレビ東京が『ニンジャラ』の声優陣も出演する特番を2027年1月9日と16日に放送すると発表",
+    "en": "TV Tokyo announced Ninjala specials featuring the anime’s voice cast for January 9 and 16, 2027",
+    "source": "TV Tokyo",
+    "url": "https://www.tv-tokyo.co.jp/anime/ninjala/news/index.html",
+    "verified": "2026-12-27",
+    "ids": [
+      "bgm-360611"
     ]
   },
   {
@@ -921,6 +969,22 @@
     ]
   },
   {
+    "key": "hero-originals-sendai-2027",
+    "type": "exhibit",
+    "region": "JP",
+    "date": "2027-01-16",
+    "end": "2027-02-28",
+    "zh": "堀越耕平《我的英雄學院》原畫展仙台站將在東北福祉大學 Gallery Mini Mori 舉行",
+    "ja": "堀越耕平『僕のヒーローアカデミア』原画展の仙台会場は東北福祉大学ギャラリーミニモリに決定",
+    "en": "Kohei Horikoshi’s My Hero Academia original art exhibition comes to Gallery Mini Mori at Tohoku Fukushi University in Sendai",
+    "source": "Shueisha",
+    "url": "https://www.shueisha.co.jp/news/event_campaign/",
+    "verified": "2026-12-27",
+    "ids": [
+      "hero"
+    ]
+  },
+  {
     "key": "sakamoto-s2",
     "type": "release",
     "region": "WW",
@@ -1113,6 +1177,22 @@
     ]
   },
   {
+    "key": "gintama-20-seoul-2027",
+    "type": "exhibit",
+    "region": "KR",
+    "date": "2027-05-27",
+    "end": "2027-08-31",
+    "zh": "《銀魂》20 週年巡迴展將在首爾弘大 AK PLAZA 4 樓 SMG 博物館展出",
+    "ja": "『銀魂』生誕20周年記念展がソウルのAK PLAZA弘大4階のSMGミュージアムで開催される",
+    "en": "The Gintama 20th anniversary exhibition comes to the SMG Museum on the fourth floor of AK PLAZA Hongdae in Seoul",
+    "source": "Shonen Jump",
+    "url": "https://www.shonenjump.com/j/gintama20th-ten/",
+    "verified": "2026-12-27",
+    "ids": [
+      "gintama"
+    ]
+  },
+  {
     "key": "haikyu-film",
     "type": "cinema",
     "region": "JP",
@@ -1142,6 +1222,22 @@
     "verified": "2026-12-20",
     "ids": [
       "jojo"
+    ]
+  },
+  {
+    "key": "yuru-music-festival-2027",
+    "type": "live",
+    "region": "JP",
+    "date": "2027-06-26",
+    "end": "2027-06-26",
+    "zh": "《搖曳露營△》2027 音樂祭將在春日部市民文化會館舉行，日夜兩場分別於 13 時和 17 時開演",
+    "ja": "『ゆるキャン△』音楽祭2027は春日部市民文化会館で昼の部が13時、夜の部が17時に開演予定",
+    "en": "The 2027 Laid-Back Camp music festival will hold shows at 1 pm and 5 pm at Kasukabe Civic Cultural Hall",
+    "source": "Yuru Camp",
+    "url": "https://yurucamp.jp/news/information/9926",
+    "verified": "2026-12-27",
+    "ids": [
+      "yuru"
     ]
   },
   {
