@@ -37,7 +37,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,28vw,442px);he
 .media,.libraryTabs{display:flex;gap:4px;border-radius:10px;padding:4px;background:#f2f5fa}
 .media button,.libraryTabs button{flex:1;font-size:.94rem;padding:6px 0;border-radius:8px;color:#526381}
 .media [aria-pressed=true],.libraryTabs [aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:var(--card)}
-#choices label{display:flex;align-items:center;gap:8px;margin:20px 0;font-size:.92rem}
+#choices label{display:flex;align-items:center;gap:8px;margin:4px 0;min-height:44px;cursor:pointer;font-size:.92rem}
 input[type=checkbox]{margin:0;width:17px;height:17px;accent-color:var(--blue)}
 #surface{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #surface:active{cursor:grabbing}

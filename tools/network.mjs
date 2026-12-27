@@ -265,9 +265,9 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
     await write(name,'export const '+name+'='+JSON.stringify(text))
   }
   await write('network',[
-    ...parts.map(name=>"import {"+name+"} from './"+name+".js?v=68'"),
+    ...parts.map(name=>"import {"+name+"} from './"+name+".js?v=69'"),
     // The graph already rounds vectors to six decimals and centrality to seven.
-    "import {catalog} from './catalog.js?v=68'",
+    "import {catalog} from './catalog.js?v=69'",
     '// Each edge encodes its lower endpoint and an index into the exact weight table.',
     '// Negative keys reference verified tag-only vectors. Other keys use packed coordinates.',
     fromTags.toString(),

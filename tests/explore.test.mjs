@@ -72,3 +72,50 @@ test('explicit editorial additions are found by tag while a food court setting a
   }
   assert.ok(!search('',{tag:'料理'}).includes(get('bgm-528438')))
 })
+
+test('graph prefix, deferred full order and score ties match the complete list',async()=>{
+  const {rank}=await import('../docs/discover.js')
+  for(const n of [0,1,9,10,11,40,41,64,604]){
+    const rows=catalog.slice(0,n).map((work,i)=>({work,score:i%4}))
+    const full=rank(rows.slice())
+    for(const input of [rows,full.slice().reverse(),full.slice()]){
+      const quick=rank(input,true)
+      assert.deepEqual(quick.slice(0,10),full.slice(0,10))
+      assert.deepEqual(rank(quick),full)
+    }
+  }
+  for(const lens of Object.keys(lenses))for(const second of [null,b])for(const focus of ['','告別']){
+    const opts={second,lens,focus,omit:new Set(['maquia']),media:'動畫'}
+    const full=discover(a,opts), preview=discover(a,{...opts,preview:true})
+    assert.deepEqual(preview.slice(0,10),full.slice(0,10))
+    assert.deepEqual(rank(preview),full)
+  }
+})
+test('distinct results retain the first matching set without changing the ranking',async()=>{
+  const {distinctTags}=await import('../docs/discover.js')
+  const w=(genre,story,mood)=>({work:{genre,story,mood}})
+  const x=w(['A','B'],['C'],['D']),y=w(['B','A'],['C'],['D']),z=w(['A','B'],['C'],['E'])
+  const input=[x,y,z]
+  assert.deepEqual(distinctTags(input),[x,z])
+  assert.deepEqual(input,[x,y,z])
+  assert.deepEqual(distinctTags([]),[])
+})
+test('two-hop destination marks preserve the exact queue order of shortest paths',async()=>{
+  const {graph,route}=await import('../docs/discover.js')
+  for(const start of [0,41,145,733,2014]){
+    const pred=new Int32Array(catalog.length).fill(-1)
+    pred[start]=start
+    const queue=[start]
+    for(const i of queue)for(const [j] of graph.nodes[i].neighbors){
+      if(pred[j]===-1){pred[j]=i;queue.push(j)}
+    }
+    for(let end=0;end<catalog.length;end+=71){
+      const expected=[]
+      if(pred[end]!==-1){
+        for(let j=end;j!==start;j=pred[j])expected.push(catalog[j])
+        expected.push(catalog[start])
+      }
+      assert.deepEqual(route(catalog[start],catalog[end]),expected.reverse())
+    }
+  }
+})

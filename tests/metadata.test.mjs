@@ -69,3 +69,25 @@ test('shared templates no longer hide distinct subjects',()=>{
     for(const tag of omit.split(' ').filter(Boolean))assert.ok(!search('',{tag}).includes(w),w.id+' '+tag)
   }
 })
+
+test('every compact correction has its original ID, fields and label order',async()=>{
+  const {corrections}=await import('../docs/notes.js')
+  const [header,...rows]=readFileSync(new URL('../data/topics.tsv',import.meta.url),'utf8').trimEnd().split(/\r?\n/)
+  assert.equal(header,'uid\tgenre\tstory\tmood')
+  const ids=new Set()
+  for(const line of rows){
+    const [uid,...fields]=line.split('\t')
+    const w=extended(uid)
+    assert.ok(w&&!ids.has(uid))
+    ids.add(uid)
+    assert.deepEqual(fields.map(s=>s.split(' ')),[w.genre,w.story,w.mood])
+    assert.deepEqual(corrections[uid],[w.genre,w.story,w.mood])
+  }
+  assert.equal(ids.size,Object.keys(corrections).length)
+})
+test('reviewed corrections distinguish music, police and science fiction',()=>{
+  for(const [uid,tag] of [[993,'音樂'],[88750,'警察'],[41705,'科幻'],[19703,'科技'],[469437,'陰謀']])
+    assert.ok(search('',{tag}).includes(extended(uid)),String(uid))
+  assert.ok(!tags(extended(993)).includes('魔法'))
+  assert.ok(!tags(extended(19703)).includes('競技'))
+})
