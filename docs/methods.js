@@ -1,7 +1,7 @@
 import {t,lang,esc,title,labels,languageChange,languageSelect,tr} from './locale.js'
-import {evidence,index} from './discover.js?v=64'
-import {graph} from './network.js?v=64'
-import {fields} from './engine.js?v=64'
+import {evidence,index} from './discover.js?v=65'
+import {graph} from './network.js?v=65'
+import {fields} from './engine.js?v=65'
 
 const refs=[
  ['Deerwester et al. (1990)','Indexing by Latent Semantic Analysis','https://eric.ed.gov/?id=EJ415308'],

@@ -1,4 +1,4 @@
-import {scoreLabel} from './engine.js?v=64'
+import {scoreLabel} from './engine.js?v=65'
 // A pair can match the mood of either start. The candidate's mood tags
 // intersected with the actual evidence cover both without inventing a match.
 export function summaryTags(match,lens,focus){
@@ -8,7 +8,7 @@ export function summaryTags(match,lens,focus){
   return first.length?[...new Set([...first,...shared])].slice(0,3):shared.slice(0,3)
 }
 // Layout uses pixels for hit testing and percentages for drawing the paths.
-export function positions(width,height,scale){
+export function positions(width,height,scale,touch=false){
   if(scale>=1){
     if(width<575)return [[50,49],[25,22],[75,22],[25,76],[75,76],[50,4],[50,95]]
     if(width<805||height<545)return [[50,50],[24,19],[76,19],[19,51],[81,51],[25,81],[75,81],[50,6],[50,94]]
@@ -18,14 +18,19 @@ export function positions(width,height,scale){
   const w=Math.max(240,width*.96), h=Math.max(218,height-220)
   const small=width<575, outer=scale<.75
   const capacities=small?(outer?[9,13,18]:[8,12]):(outer?[16,28,40]:[14,22])
+  // On wide touch layouts, approximate equal arc spacing on each ellipse.
+  // Two corrections spread the crowded ends without dropping neighbors.
+  const skew=touch&&!small?(w-h)/(2*(w+h)):0
   const points=[[50,50]]
   capacities.forEach((count,i)=>{
     const radius=(small?.25:.22)+(.455-(small?.25:.22))*i/(capacities.length-1)
     for(let j=0;j<count;j++){
-      const angle=(j+i*.48)*2*Math.PI/count-Math.PI/2
+      const base=(j+i*.48)*2*Math.PI/count-Math.PI/2
+      let angle=base
+      if(skew)for(let step=0;step<2;step++)angle=base+skew*Math.sin(2*angle)
       const x=50+Math.cos(angle)*100*radius,y=50+Math.sin(angle)*100*radius
       if(Math.abs((x-50)*w/100)<(small?64:87)&&Math.abs((y-50)*h/100)<40)continue
-      if(points.some(([a,b])=>Math.hypot((a-x)*w,(b-y)*h)<(small?3050:2700)))continue
+      if(points.some(([a,b])=>Math.hypot((a-x)*w,(b-y)*h)<(small||touch?3050:2700)))continue
       points.push([x,y])
     }
   })

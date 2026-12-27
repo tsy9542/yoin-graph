@@ -7,15 +7,16 @@ export const normalize = text => text.normalize('NFKC').toLowerCase()
   .replace(/[\p{P}\p{Z}\p{S}\s]/gu, '')
 export const scoreLabel = score => Math.round(100 * score)
 
+const weights = [0.28,0.38,0.34]
 export function compare(a,b) {
+  // Keep field and tag order while avoiding a temporary array per field.
   const shared = []
   let score = 0
-  const weights = [0.28,0.38,0.34]
-  for (const [i,f] of fields.entries()) {
-    const match = a[f].filter(t => b[f].includes(t))
-    shared.push(...match)
-    const norm = Math.sqrt(a[f].length * b[f].length)
-    if (norm) score += weights[i] * match.length / norm
+  for (let i=0;i<fields.length;i++) {
+    const left=a[fields[i]], right=b[fields[i]], start=shared.length
+    for (const tag of left) if (right.includes(tag)) shared.push(tag)
+    const norm = Math.sqrt(left.length * right.length)
+    if (norm) score += weights[i] * (shared.length-start) / norm
   }
   return {work:b,score:Math.min(1,score),shared}
 }

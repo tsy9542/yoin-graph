@@ -1,15 +1,15 @@
 import {tr,t,lang,title,titleLang,labels,methodLink,languageSelect,languageChange} from './locale.js'
-import {watchlist,library,libraryKey} from './tracking.js?v=64'
-import {news,newsCard,forWork,areas,inRegion,checked,downloadEvent} from './news.js?v=64'
-import {intro,hasIntro} from './intro.js?v=64'
-import {positions,edgesFor,summaryTags} from './map.js?v=64'
-import {affinity} from './feedback.js?v=64'
+import {watchlist,library,libraryKey} from './tracking.js?v=65'
+import {news,newsCard,forWork,areas,inRegion,checked,downloadEvent} from './news.js?v=65'
+import {intro,hasIntro} from './intro.js?v=65'
+import {positions,edgesFor,summaryTags} from './map.js?v=65'
+import {affinity} from './feedback.js?v=65'
 import {official,validOfficial} from './sources.js'
-import {catalog} from './catalog.js?v=64'
-import {compare,tags,scoreLabel} from './engine.js?v=64'
-import {providers,refsFor} from './references.js?v=64'
-import {discover,info,route,index,bridges,search,exactTag} from './discover.js?v=64'
-import {graph} from './network.js?v=64'
+import {catalog} from './catalog.js?v=65'
+import {compare,tags,scoreLabel} from './engine.js?v=65'
+import {providers,refsFor} from './references.js?v=65'
+import {discover,info,route,index,bridges,search,exactTag,differentThemes,viewLink,parseView} from './discover.js?v=65'
+import {graph} from './network.js?v=65'
 import {icon} from './icons.js'
 
 const $=q=>document.querySelector(q)
@@ -95,7 +95,7 @@ function train(){
     refreshRanking()
   }
   try{
-    const task=new Worker(new URL('./train.js?v=64',import.meta.url),{type:'module'})
+    const task=new Worker(new URL('./train.js?v=65',import.meta.url),{type:'module'})
     worker=task
     task.onmessage=e=>{if(worker===task)finish(e.data,false)}
     task.onerror=()=>{if(worker===task)finish(null,true)}
@@ -152,7 +152,7 @@ function zoom(change){
   if(Math.min(scale,before)<1)drawGraph()
   else moveView()
 }
-function layout(at=scale){return positions(surface.clientWidth,surface.clientHeight,at)}
+function layout(at=scale){return positions(surface.clientWidth,surface.clientHeight,at,touchLayout.matches)}
 function nextOverview(){
   const capacity=level=>Math.min(layout(level).length,results.length+1)
   for(const level of [.75,.5]){
@@ -245,7 +245,9 @@ function renderFilters(){
     <p>${t('媒體類型','種類','Format')}</p><div class="media">${['','動畫','漫畫'].map(k=>`<button data-act="media" data-id="${k}" aria-pressed="${k===media}">${k?tr(k):t('全部','すべて','All')}</button>`).join('')}</div>
     <p>${t('保留第一部的一個元素','起点の要素を一つ選ぶ','Keep one theme from the first title')}</p><div class="tags">${chips()}</div>
     <label><input type="checkbox" id="omit" ${omit?'checked':''}> ${t('隱藏看過的作品','視聴済みを隠す','Hide titles I’ve seen')}</label>
-    <button class="primaryBtn" data-act="filter">${t('查看結果','結果を見る','View matches')} · ${results.length}</button>`
+    <button class="primaryBtn" data-act="filter">${t('查看結果','結果を見る','View matches')} · ${results.length}</button>
+    <button class="outlineBtn" data-act="shareView">${icon('link')}${t('複製探索連結','探索リンクをコピー','Copy exploration link')}</button>
+    <small>${t('只分享起點、語言、角度與指定元素。','起点・言語・視点・選択した要素のみ共有。','Only start, language, lens and chosen theme are shared.')}</small>`
 }
 function feedbackPanel(w){
   const v=data.votes[w.id]
@@ -279,6 +281,17 @@ function sourceLinks(w){
     ${validOfficial(url)?`<a href="${html(url)}" target="_blank" rel="noopener noreferrer">${tr('作品資訊')} ↗</a>`:''}
     ${sources.map(p=>`<a href="${html(p.links[w.id])}" target="_blank" rel="noopener noreferrer" title="${html(tr(p.role))}">${html(tr(p.label))} ↗</a>`).join('')}</nav>`
 }
+const differentLabel=()=>t('看不同元素','別の要素を探す','Explore other themes')
+function explore(){
+  const picks=differentThemes(results,seed,second)
+  const hint=t('從第 7 名起，找出起點和前六部都沒有的情節。與第六名相差不超過 15 分。','起点と上位6作品にない要素を、7位以下で6位との差が15点以内の作品から探します。','New story themes beyond your starting titles and top six, within 15 points of #6.')
+  const rows=picks.map(({match,extra,rank})=>{
+    const shared=focus||match.shared[0]
+    const text='#'+rank+' · '+t('共同','共通','Shared')+' '+tr(shared)+'　＋ '+tr(extra)
+    return row(match.work,match,'preview',false,text)
+  }).join('')
+  openDialog(differentLabel(),`<p class="muted">${hint}</p>${rows||`<p>${t('目前沒有其他情節元素，試試放寬篩選。','別の要素はありません。条件を広げてください。','No new themes. Try broader filters.')}</p>`}`,'alternatives')
+}
 function renderDetail(){
   const w=active,isRoot=w===seed,m=results.find(m=>m.work===w), related=forWork(w.id)
   const wtitle=html(title(w)),sub=title(w)===w.original?w.title:w.original
@@ -311,6 +324,7 @@ function renderDetail(){
     <section class="more">
       <div class="between"><h2>${icon('spark')}${second?t('共同推薦','共通のおすすめ','Shared picks'):lens==='bridge'?tr('跨社群'):t('相似作品','似た作品','Similar titles')}</h2><button class="textBtn" data-act="view" data-id="list">${t('全部','すべて','All')} (${results.length})</button></div>
       ${results.filter(m=>m.work!==w).slice(0,6).map(m=>row(m.work,m,'inspect')).join('')||`<p>${t('請調整篩選條件。','条件を変更してください。','Try broader filters.')}</p>`}
+      ${isRoot&&results.length>6?`<button class="outlineBtn" data-act="explore">${differentLabel()} →</button>`:''}
     </section>
     <button class="credits" data-act="about">${t('操作、資料與授權','使い方・データと権利','Help, data and licensing')}</button>`
   detail.scrollTop=0
@@ -352,19 +366,20 @@ function render(recalculate=true){
   }
 }
 function fragment(a,b){return '#'+a.id+(b?'+'+b.id:'')}
-function navigate(a,b=null,push=true){
+function navigate(a,b=null,push=true,theme=''){
   if(!a)return
   if(modal.open)modal.close()
   seed=active=a;second=b&&a!==b?b:null
-  mode='graph';focus=''
+  mode='graph';focus=theme
   if(push&&location.hash!==fragment(seed,second))history.pushState(null,'',fragment(seed,second))
   lists.change('history',seed.id);adjust(false);render()
   if(mobile.matches)window.scrollTo({top:0,behavior:'instant'})
 }
 function restore(){
-  const [a,b]=location.hash.slice(1,80).split('+')
-  const w=byId.get(a)||catalog[0],v=byId.has(a)&&b!==a?byId.get(b)||null:null
-  if(w!==seed||v!==second)navigate(w,v,false)
+  const view=parseView(location.hash,lenses)
+  const changed=view.lens&&(view.lens!==lens||view.focus!==focus)
+  if(view.lens)lens=view.lens
+  if(view.first!==seed||view.second!==second||changed)navigate(view.first,view.second,false,view.focus)
   else render(false)
 }
 function adjustPreservingOverview(){
@@ -484,10 +499,10 @@ function openLibrary(tab='saved'){
     ${['saved','following'].includes(tab)?`<p class="muted trackNotice">${trackNotice()}</p>`:`<p class="muted">${volatile?t('僅保留於這個分頁','このタブのみ','Session only'):t('只保存在這個瀏覽器','このブラウザだけに保存','Saved in this browser only')}${tab==='history'?t(' · 最近 24 個起點',' · 最近の24作品',' · Last 24 starts'):''}</p>`}
     <div class="libraryList"></div><div class="between"><button data-act="preferences" class="textBtn">${t('管理偏好','好みの設定','Preferences')}</button>
     ${tab==='history'&&list.length?`<button data-act="clearHistory" class="textBtn">${t('清除探索紀錄','履歴を消去','Clear history')}</button>`:''}</div>`)
-  const tracking=tab==='following'
+  const tracking=tab==='following',recent=tracking?recentIds():null
   paged($('.libraryList'),list,id=>{
     const w=byId.get(id)
-    return row(w,null,'go',!tracking&&tab!=='history','',tracking||tab==='saved'?trackButton(w,true):'')
+    return row(w,null,'go',!tracking&&tab!=='history',tracking?coverage(id,recent)+' · '+labels(w.media)+' · '+labels(w.genre):'',tracking||tab==='saved'?trackButton(w,true):'')
   },tracking?t('尚未追蹤作品。到「收藏」或作品介紹按下追蹤。','保存リストや作品ページからフォローできます。','Follow a title from Saved or its page.'):t('還沒有作品。','まだ作品がありません。','No titles yet.'))
 }
 function groups(){
@@ -541,28 +556,58 @@ function trackButton(w,short=false){
   const hint=on?t('取消追蹤','フォロー解除','Unfollow'):label
   return `<button class="track" data-act="follow" data-id="${w.id}" aria-pressed="${on}" aria-label="${hint} ${html(title(w))}" title="${hint}">${short?'':icon(on?'check':'plus')}${label}</button>`
 }
-function followBar(w){
-  return trackButton(w)+(tracks.ids.has(w.id)?
-    `<button class="textBtn" data-act="following">${followingLabel()} →</button>`:
-    `<small>${t('有新消息時在站內提醒','新着をサイト内でお知らせ','Updates appear here on your next visit')}</small>`)
+function coverage(id,recent){
+  if(recent.has(id))return t('近期有消息','直近の情報あり','Recent news')
+  if(news.some(n=>n.ids.includes(id)))return t('僅有歷史消息','過去の情報のみ','Past news only')
+  return t('尚無收錄消息','情報未掲載','No news listed')
 }
-function saveTracks(){
-  try{
-    if(tracks.ids.size)localStorage.setItem(trackingKey,tracks.serialize())
-    else localStorage.removeItem(trackingKey)
-    temporary=false
-  }catch{temporary=true}
+const recentIds=(saved=null)=>new Set(inRegion('',{when:'recent',saved}).flatMap(n=>n.ids))
+function followBar(w){
+  const status=coverage(w.id,recentIds([w.id]))
+  const on=tracks.ids.has(w.id)
+  return trackButton(w)+`<div><small>${status}</small>${on?
+    `<button class="textBtn" data-act="following">${followingLabel()} →</button>`:
+    `<small> · ${t('追蹤後有新消息時會在站內提醒','フォローで新着をサイト内に表示','Follow for updates here')}</small>`}</div>`
+}
+// Apply the same explicit action to the latest watchlist at write time.
+let pendingTracks=0
+function changeTracks(apply){
+  apply(tracks)
   badge()
+  if(temporary){toast(trackNotice());return}
+  pendingTracks++
+  function write(){
+    if(temporary)return
+    try{
+      const latest=watchlist(byId,news,localStorage.getItem(trackingKey))
+      apply(latest)
+      if(latest.ids.size)localStorage.setItem(trackingKey,latest.serialize())
+      else localStorage.removeItem(trackingKey)
+    }catch{
+      temporary=true
+      if(modal.open&&$('.trackNotice'))$('.trackNotice').textContent=trackNotice()
+      toast(trackNotice())
+    }
+  }
+  function done(){pendingTracks--;syncTracks()}
+  try{if(locks)return locks.request(trackingKey,write).catch(write).then(done)}catch{/* No lock access. */}
+  write();done()
+}
+function refreshBars(){
+  for(const bar of document.querySelectorAll('.followBar')){
+    const id=bar.querySelector('.track')?.dataset.id
+    if(!byId.has(id))continue
+    const focused=bar.contains(document.activeElement)
+    bar.innerHTML=followBar(byId.get(id))
+    if(focused)bar.querySelector('button').focus({preventScroll:true})
+  }
 }
 function follow(id){
   if(!byId.has(id))return
   const on=!tracks.ids.has(id)
-  tracks.follow(id,on);saveTracks()
-  if(active.id===id){
-    $('.followBar').innerHTML=followBar(active)
-    if(!modal.open)$('.followBar button').focus({preventScroll:true})
-  }
-  if(modal.open){
+  changeTracks(state=>state.follow(id,on))
+  refreshBars()
+  if(modal.open&&$('.libraryList')){
     const list=$('.libraryList'),pos=list.scrollTop
     if(libraryTab==='following'){
       const target=list.querySelector(`[data-act="follow"][data-id="${id}"]`)?.closest('.row')
@@ -581,9 +626,11 @@ function trackNotice(){
     t('追蹤只存在這個瀏覽器。下次開啟網站時會顯示新消息。','このブラウザにのみ保存。次の訪問時に新着を表示します。','Saved in this browser only. Updates appear when you return.')
 }
 function syncTracks(){
-  if(temporary)return
-  loadTracks();badge()
-  if(active&&$('.followBar'))$('.followBar').innerHTML=followBar(active)
+  if(temporary||pendingTracks)return
+  const previous=tracks.serialize()
+  loadTracks()
+  if(!temporary&&previous===tracks.serialize())return
+  badge();refreshBars()
   if(modal.open&&modal.classList.contains('newsDialog'))newsResults()
   else if(modal.open&&$('.libraryList'))openLibrary(libraryTab)
 }
@@ -641,7 +688,7 @@ function newsResults(region=$('.regions [aria-pressed=true]').dataset.id){
   if(watching&&!saved.length)$('#bulletins').insertAdjacentHTML('beforeend',`<button class="outlineBtn" data-act="tab" data-id="saved">${t('從收藏選擇作品','保存済みから選ぶ','Choose from saved titles')}</button>`)
 }
 function acknowledge(keys){
-  tracks.mark(keys);saveTracks();newsResults()
+  changeTracks(state=>state.mark(keys));newsResults()
 }
 function preferences(){
   const list=Object.keys(data.votes).filter(id=>byId.has(id))
@@ -699,14 +746,25 @@ function about(){
     <a href="https://github.com/tsy9542/yoin-graph/issues" target="_blank" rel="noopener noreferrer">${t('勘誤與權利聯繫','訂正・権利のご連絡','Corrections and rights')} ↗</a>
   </article>`)
 }
-async function share(){
+function share(){
   const url=new URL(location.href)
-  url.hash=active===seed?fragment(seed,second):fragment(active)
   url.search=''
-  try{await navigator.clipboard.writeText(url.href);toast(t('已複製探索連結','コピーしました','Link copied'))}
-  catch{openDialog(tr('複製作品連結'),'<input id="permalink" aria-label="URL" readonly>');$('#permalink').value=url.href;$('#permalink').select()}
+  url.hash=active===seed?fragment(seed,second):fragment(active)
+  return copyLink(url.href)
+}
+async function copyLink(href){
+  try{await navigator.clipboard.writeText(href);toast(t('已複製探索連結','コピーしました','Link copied'))}
+  catch{openDialog(tr('複製作品連結'),'<input id="permalink" aria-label="URL" readonly>');$('#permalink').value=href;$('#permalink').select()}
 }
 const actions={
+  explore,preview:id=>{
+    modal.close()
+    if(!results.some(m=>m.work.id===id))return
+    inspect(byId.get(id))
+    detail.focus({preventScroll:true})
+    if(mobile.matches)actions.details()
+  },
+  shareView:()=>{toggleFilters(false);copyLink(viewLink(location,seed,second,lang,lens,focus))},
   home:()=>{media='';omit=false;lens='balanced';navigate(catalog[0])},
   go:id=>navigate(byId.get(id)),inspect:id=>inspect(byId.get(id)),root:()=>inspect(seed),
   backMap:()=>window.scrollTo({top:0,behavior:'instant'}),
@@ -747,9 +805,11 @@ document.addEventListener('click',e=>{
   const button=e.target.closest('button[data-act]')
   if(button){
     if(editing&&!['plus','minus','fit','adjust','inspect'].includes(button.dataset.act))adjust(false)
-    if(editing&&button.dataset.act==='inspect'&&scale>1)adjust(false)
+    if(editing&&button.dataset.act==='inspect'){
+      if(scale<1)adjustPreservingOverview()
+      else adjust(false)
+    }
     actions[button.dataset.act]?.(button.dataset.id)
-    if(mobile.matches&&button.dataset.act==='inspect'&&scale<1)adjustPreservingOverview()
   }
   if(e.target===modal){
     const box=modal.getBoundingClientRect()
