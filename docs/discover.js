@@ -1,16 +1,31 @@
 import {translations} from './locale.js'
-import {adjustScore} from './feedback.js?v=66'
-import {catalog} from './catalog.js?v=66'
-import {graph} from './network.js?v=66'
-import {makeIndex,compare,normalize,tags} from './engine.js?v=66'
-import {providers,refsFor} from './references.js?v=66'
+import {adjustScore} from './feedback.js?v=67'
+import {catalog} from './catalog.js?v=67'
+import {graph} from './network.js?v=67'
+import {makeIndex,compare,normalize,tags} from './engine.js?v=67'
+import {providers,refsFor} from './references.js?v=67'
 
 export {catalog,graph}
-export const index=makeIndex(catalog,w=>[...[...w.media,...tags(w)].flatMap(translations),...(w.year?[String(w.year),...translations(w.format)]:[]),...refsFor(w).flatMap(p=>[...translations(p.label),...p.aliases])])
+export const index=makeIndex(catalog,w=>{
+  const extra=[]
+  for(const k of w.media)extra.push(...translations(k))
+  if(w.year)extra.push(String(w.year),...translations(w.format))
+  for(const p of refsFor(w))extra.push(...translations(p.label),...p.aliases)
+  return extra
+},translations)
 const labels=new Map()
 for(const tag of index.labels)for(const name of translations(tag))labels.set(normalize(name),tag)
 labels.set('sciencefiction','科幻')
 export const exactTag=text=>labels.get(normalize(text))||''
+// A complete translated name takes precedence (e.g. "Science Fiction").
+// Use "+" for an explicit intersection of multi-word labels.
+export function exactTags(text){
+  const plus=/[+＋]/.test(text)
+  const single=plus?'':exactTag(text)
+  if(single)return [single]
+  const keys=text.trim().split(plus?/[+＋]/:/\s+/).map(exactTag)
+  return keys.length>1&&keys.every(Boolean)?[...new Set(keys)]:[]
+}
 export function search(text,{source='',kind='',exclude=null,tag=''}={}){
   const provider=providers.find(p=>p.key===source)
   let rows=tag?index.tagged(tag):index.find(text)
@@ -19,6 +34,7 @@ export function search(text,{source='',kind='',exclude=null,tag=''}={}){
     const alias=input.replace(/\bscience[\s-]*fiction\b/gi,'Sci-fi')
     if(alias!==input)rows=[...new Set([...rows,...index.find(alias)])]
   }
+  if(!exclude&&!kind&&!source&&rows!==catalog)return rows
   return rows.filter(w=>w!==exclude&&(!kind||w.media.includes(kind))&&
     (!source||(provider&&refsFor(w).includes(provider))))
 }
@@ -35,8 +51,9 @@ function cosine(a,b){
 export const harmonic=(x,y)=>x+y?2*x*y/(x+y):0
 
 export function evidence(a,b,lens,left=info(a),right=info(b)){
-  const {score,shared,mood}=compare(a,b)
-  const meaning=cosine(left.vec,right.vec)
+  return measure(a,b,lens,compare(a,b),cosine(left.vec,right.vec))
+}
+function measure(a,b,lens,{score,shared,mood},meaning){
   const total=lens==='mood' ? .25*score+.65*mood+.10*meaning :
     lens==='semantic' ? .25*score+.75*meaning : .75*score+.25*meaning
   // Short descriptors yield many ties. Discount them, then give nearby
@@ -50,37 +67,64 @@ export function evidence(a,b,lens,left=info(a),right=info(b)){
 export function discover(a,{second=null,media='',focus='',lens='balanced',omit=new Set(),personal=null,signal=null}={}){
   const result=[], left=info(a), right=second&&info(second)
   // Unfocused semantic search may qualify with no shared labels.
-  const pool=lens==='semantic'&&!second&&!focus?catalog:index.candidates(a,second,focus)
-  for(const w of pool){
+  const semantic=lens==='semantic'&&!second&&!focus
+  const fast=!second&&!focus&&index.overlaps(a)
+  const pool=fast||semantic?catalog:index.candidates(a,second,focus)
+  for(let i=0;i<pool.length;i++){
+    const mask=fast?fast.bits[i]:0
+    // Clear one set bit. Zero remaining means fewer than two shared tags.
+    const weak=fast&&!(mask&(mask-1))
+    if(weak&&!semantic)continue
+    const w=pool[i]
     if(w===a||w===second||(omit.size&&omit.has(w.id))||(media&&!w.media.includes(media)))continue
-    const node=info(w)
-    const first=evidence(a,w,lens,left,node)
+    const node=fast?graph.nodes[i]:info(w), row=fast?i:node.i
+    if(lens==='bridge'&&(node.group===left.group||!node.central))continue
+    if(lens==='mood'&&!a.mood.some(t=>w.mood.includes(t))&&
+       (!second||!second.mood.some(t=>w.mood.includes(t))))continue
+    const meaning=cosine(left.vec,node.vec)
+    if(weak&&meaning<.30)continue
+    const match=fast?fast.match(i):compare(a,w)
+    if(!fast&&semantic&&meaning<.30&&match.shared.length<2)continue
+    const first=measure(a,w,lens,match,meaning)
     if(focus&&!first.shared.includes(focus))continue
     const other=second?evidence(second,w,lens,right,node):null
     if(other && (!first.shared.length||!other.shared.length))continue
-    if(!other&&!focus&&first.shared.length<2 && !(lens==='semantic'&&first.meaning>=.30))continue
-    if(lens==='mood'&&!first.mood&&(!other||!other.mood))continue
     let score=other?harmonic(first.total,other.total):first.total
     if(lens==='bridge'){
-      if(node.group===left.group||!node.central)continue
       score=.62*score+.38*node.central/maxCentral
     }
-    if(signal)score=adjustScore(score,signal[node.i],personal?.[node.i])
+    if(signal)score=adjustScore(score,signal[row],personal?.[row])
     // The UI reads shared tags without mutation. Only pairs need a new union.
-    const shared=other?[...new Set([...first.shared,...other.shared])]:first.shared
+    const shared=other?first.shared.slice():first.shared
+    if(other)for(const tag of other.shared)if(!shared.includes(tag))shared.push(tag)
     result.push({work:w,score,first,other,shared})
   }
   // IDs contain only ASCII lowercase letters, digits and hyphens.
   return result.sort((x,y)=>y.score-x.score||(x.work.id<y.work.id?-1:x.work.id>y.work.id?1:0))
 }
 export function route(a,b){
-  const start=info(a).i, end=info(b).i, queue=[start],pred=new Map([[start,-1]])
-  for(let i=0;i<queue.length&&!pred.has(end);i++)
-    for(const [j] of graph.nodes[queue[i]].neighbors)
-      if(!pred.has(j)){pred.set(j,queue[i]);queue.push(j)}
-  const path=[]
-  if(pred.has(end)) for(let at=end;at!==-1;at=pred.get(at))path.unshift(catalog[at])
-  return path
+  const start=info(a).i, end=info(b).i
+  if(start===end)return [catalog[start]]
+  // Each vertex enters the queue once. Stop on first discovery of the
+  // destination to preserve the original breadth-first tie order.
+  const queue=new Uint32Array(catalog.length), pred=new Int32Array(catalog.length).fill(-1)
+  queue[0]=start
+  pred[start]=start
+  let tail=1
+  for(let head=0;head<tail;head++){
+    const current=queue[head]
+    for(const [j] of graph.nodes[current].neighbors){
+      if(pred[j]!==-1)continue
+      pred[j]=current
+      if(j===end){
+        const path=[catalog[end]]
+        for(let i=end;i!==start;i=pred[i])path.push(catalog[pred[i]])
+        return path.reverse()
+      }
+      queue[tail++]=j
+    }
+  }
+  return []
 }
 
 // Optional picks are a separate view over the current ranking. Never rescore

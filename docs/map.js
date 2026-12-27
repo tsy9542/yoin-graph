@@ -1,4 +1,4 @@
-import {scoreLabel} from './engine.js?v=66'
+import {scoreLabel} from './engine.js?v=67'
 // A pair can match the mood of either start. The candidate's mood tags
 // intersected with the actual evidence cover both without inventing a match.
 export function summaryTags(match,lens,focus){
@@ -22,6 +22,14 @@ export function positions(width,height,scale,touch=false){
   // Two corrections spread the crowded ends without dropping neighbors.
   const skew=touch&&!small?(w-h)/(2*(w+h)):0
   const points=[[50,50]]
+  const gap=small||touch?3050:2700
+  function overlaps(x,y){
+    for(const point of points){
+      const dx=(point[0]-x)*w,dy=(point[1]-y)*h
+      if(dx*dx+dy*dy<gap*gap)return true
+    }
+    return false
+  }
   capacities.forEach((count,i)=>{
     const radius=(small?.25:.22)+(.455-(small?.25:.22))*i/(capacities.length-1)
     for(let j=0;j<count;j++){
@@ -30,7 +38,7 @@ export function positions(width,height,scale,touch=false){
       if(skew)for(let step=0;step<2;step++)angle=base+skew*Math.sin(2*angle)
       const x=50+Math.cos(angle)*100*radius,y=50+Math.sin(angle)*100*radius
       if(Math.abs((x-50)*w/100)<(small?64:87)&&Math.abs((y-50)*h/100)<40)continue
-      if(points.some(([a,b])=>Math.hypot((a-x)*w,(b-y)*h)<(small||touch?3050:2700)))continue
+      if(overlaps(x,y))continue
       points.push([x,y])
     }
   })

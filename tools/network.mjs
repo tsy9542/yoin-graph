@@ -181,22 +181,16 @@ export function build(works) {
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   const graph=build(catalog)
   // Deduplicate vectors for equal descriptors. Export aligned, bounded modules.
-  // Lower rows use flat (neighbor, weight index) pairs. Put frequent weights first.
-  const counts=new Map()
-  for(const node of graph.nodes)for(const [,w] of node.neighbors)counts.set(w,(counts.get(w)||0)+1)
-  const weights=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a))
-  const weightId=new Map(weights.map((w,i)=>[w,i]))
+  // The catalog supplies the ordered IDs and the exact six-decimal weight
+  // for each selected edge. Only endpoint indices need to travel with the graph.
   const ids=new Map(), vectors=[]
-  const rows=graph.nodes.map(({id,group,central,neighbors,vec},i)=>{
+  const rows=graph.nodes.map(({group,central,neighbors,vec},i)=>{
     const key=vec.join(',')
     if(!ids.has(key)){ids.set(key,vectors.length);vectors.push(vec.map(x=>Math.round(x*1e6)))}
     // Store each edge at its higher endpoint. Restoring rows in order puts
     // every reverse edge after the lower neighbors, preserving path tie breaks.
-    const lower=[]
-    for(const [j,w] of neighbors)if(j<i)lower.push(j,weightId.get(w))
-    const uid=/^bgm-[1-9]\d*$/.test(id)?Number(id.slice(4)):id
-    if(typeof uid==='number'&&!Number.isSafeInteger(uid))throw new Error('Invalid series ID')
-    return [uid,group,Math.round(central*1e7),lower,ids.get(key)]
+    const lower=neighbors.filter(([j])=>j<i).map(([j])=>j)
+    return [group,Math.round(central*1e7),ids.get(key),...lower]
   })
   // The published coordinates already have six decimals. Store exactly three
   // bytes per signed value, grouped by significance so the high bytes compress.
@@ -222,9 +216,10 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
     await write(name,'export const '+name+'='+JSON.stringify(JSON.stringify(rows.slice(i,i+850))))
   }
   await write('network',[
-    ...parts.map(name=>"import {"+name+"} from './"+name+".js?v=66'"),
+    ...parts.map(name=>"import {"+name+"} from './"+name+".js?v=67'"),
     // The graph already rounds vectors to six decimals and centrality to seven.
-    'const weights='+JSON.stringify(weights),
+    "import {catalog} from './catalog.js?v=67'",
+    "import {compare} from './engine.js?v=67'",
     `// Three byte planes, most significant first. Sign-extend the high byte.
 function decode(text,width){
   const bytes=atob(text), count=bytes.length/3, vectors=[]
@@ -243,18 +238,17 @@ function decode(text,width){
 function unpack(parts,vectors){
   const nodes=[]
   for(const text of parts){
-    const rows=JSON.parse(text)
-    for(let r=0;r<rows.length;r++){
-      const row=rows[r], uid=row[0], lower=row[3], neighbors=[], i=nodes.length
-      const id=typeof uid==='number'?'bgm-'+uid:uid
-      for(let p=0;p<lower.length;p+=2){
-        const j=lower[p], w=weights[lower[p+1]]
+    for(const row of JSON.parse(text)){
+      const i=nodes.length, neighbors=[]
+      for(let p=3;p<row.length;p++){
+        const j=row[p], w=+compare(catalog[i],catalog[j]).score.toFixed(6)
         neighbors.push([j,w])
         nodes[j].neighbors.push([i,w])
       }
-      nodes.push({id,group:row[1],central:row[2]/1e7,neighbors,vec:vectors[row[4]]})
+      nodes.push({id:catalog[i].id,group:row[0],central:row[1]/1e7,neighbors,vec:vectors[row[2]]})
     }
   }
+  if(nodes.length!==catalog.length)throw new Error('Graph/catalog size mismatch')
   return nodes
 }`,
     'export const graph='+JSON.stringify(summary),

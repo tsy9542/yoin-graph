@@ -1,4 +1,4 @@
-import {extension} from "./topics.js?v=66"
+import {extension} from "./topics.js?v=67"
 // Series-level references only. Do not infer availability, territory or exclusivity.
 export const reviewed='2026-12-19'
 export const providers=[
