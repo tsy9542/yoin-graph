@@ -52,3 +52,64 @@ export function watchlist(catalog,events,raw=null){
   }
   return {ids,follow,changes,mark,serialize:()=>JSON.stringify({ids:[...ids],read:[...read]})}
 }
+
+// Keep the v2 format. Apply an explicit intent to the latest list inside the
+// lock, never a stale snapshot from another tab. A denied write stays local.
+export const libraryKey='yoin.v2'
+export function library(byId,data,refresh,onError,locks){
+  const fields=['saved','seen','history']
+  let pending=0,local=false
+  function read(){
+    const raw=localStorage.getItem(libraryKey)??localStorage.getItem('yoin.v1')
+    let parsed
+    try{parsed=JSON.parse(raw)}catch{return null}
+    const lists={}
+    for(const k of fields){
+      const ids=Array.isArray(parsed?.[k])?parsed[k]:[]
+      lists[k]=[...new Set(ids.filter(id=>byId.has(id)))].slice(0,k==='history'?24:byId.size)
+    }
+    return lists
+  }
+  function fail(){local=true;onError()}
+  function sync(){
+    if(local||pending)return
+    let lists
+    try{lists=read()}catch{return fail()}
+    if(!lists)return fail()
+    const changed=fields.filter(k=>lists[k].join()!==data[k].join())
+    Object.assign(data,lists)
+    if(changed.length)refresh(changed)
+  }
+  function change(field,id,on=true){
+    if(!fields.includes(field)||!(byId.has(id)||field==='history'&&id==null))return
+    function apply(lists){
+      if(id==null){lists.history=[];return}
+      const rest=lists[field].filter(v=>v!==id)
+      lists[field]=on?[id,...rest]:rest
+      if(field==='history')lists.history.length=Math.min(24,lists.history.length)
+    }
+    apply(data)
+    if(local)return
+    pending++
+    function write(){
+      try{
+        if(local)return
+        const lists=read()
+        if(!lists)return fail()
+        apply(lists)
+        const raw=JSON.stringify(lists)
+        if(localStorage.getItem(libraryKey)!==raw)localStorage.setItem(libraryKey,raw)
+        localStorage.removeItem('yoin.v1')
+      }catch{fail()}
+    }
+    function done(){pending--;sync()}
+    try{if(locks)return locks.request(libraryKey,write).catch(write).then(done)}catch{/* No lock access. */}
+    write();done()
+  }
+  try{
+    const lists=read()
+    if(lists)Object.assign(data,lists)
+    else fail()
+  }catch{fail()}
+  return {sync,change}
+}

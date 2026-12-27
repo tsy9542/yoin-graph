@@ -1,10 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {catalog} from '../docs/catalog.js'
 import {compare} from '../docs/engine.js'
-import {graph} from '../docs/network.js'
 import {build,louvain,modularity,betweenness} from '../tools/network.mjs'
-import {index,route,discover,info,bridges,harmonic} from '../docs/discover.js'
+import {catalog,graph,index,route,discover,info,bridges,harmonic} from '../docs/discover.js'
 import {affinity,adjustScore} from '../docs/feedback.js'
 import {learn,normalized} from '../docs/preference.js'
 const work=id=>index.byId.get(id)
@@ -115,4 +113,12 @@ test('graph convolution requires opt-in and both classes, changes scores by at m
     close(m.score,adjustScore(scores.get(m.work),signal[info(m.work).i],personal[info(m.work).i]))
     assert.ok(Math.abs(m.score-scores.get(m.work))<=.15)
   }
+})
+
+test('a second module URL cannot mutate the first graph or reinsert reverse edges',async()=>{
+  const count=g=>g.nodes.reduce((n,w)=>n+w.neighbors.length,0)
+  const {graph:copy}=await import('../docs/network.js?check=independent')
+  assert.equal(count(graph),2*graph.edges)
+  assert.equal(count(copy),2*copy.edges)
+  assert.deepEqual(copy,graph)
 })

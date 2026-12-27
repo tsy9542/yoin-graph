@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {watchlist} from '../docs/tracking.js'
+import {watchlist,library,libraryKey} from '../docs/tracking.js'
 const catalog=new Set(['a','b','c'])
 const show={key:'ex',ids:['a','b'],date:'2027-01-01',end:'2027-01-30',type:'exhibit',region:'TW',zh:'展覽',verified:'2026-12-19'}
 const film={...show,key:'film',ids:['a'],type:'cinema',end:''}
@@ -48,4 +48,41 @@ test('unknown titles, corrupt or forged content cannot create arbitrary links or
   assert.deepEqual([...s.ids],['a'])
   assert.deepEqual(s.changes().get('ex'),{label:'updated',previous:''})
   assert.equal(JSON.parse(s.serialize()).read.length,1)
+})
+
+test('stale navigation, concurrent marks, removal, migration and restored tabs',async t=>{
+  const store=new Map([['yoin.v1',JSON.stringify({saved:['c','c','unknown'],history:['bad']})]])
+  const storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)}
+  const prior=Object.getOwnPropertyDescriptor(globalThis,'localStorage')
+  Object.defineProperty(globalThis,'localStorage',{value:storage,configurable:true})
+  t.after(()=>prior?Object.defineProperty(globalThis,'localStorage',prior):delete globalThis.localStorage)
+  let chain=Promise.resolve(),errors=0
+  const locks={request:(name,cb)=>chain=chain.then(cb)}
+  const tab=(lock=locks)=>{
+    const data={}
+    return {data,...library(catalog,data,()=>{},()=>errors++,lock)}
+  }
+  const a=tab(),b=tab()
+  assert.deepEqual(a.data.saved,['c'])
+  await Promise.all([a.change('saved','a'),a.change('seen','b'),b.change('history','c'),b.change('saved','b')])
+  a.sync()
+  assert.deepEqual(a.data,{saved:['b','a','c'],seen:['b'],history:['c']})
+  assert.equal(store.has('yoin.v1'),false)
+  const fallback=tab(null)
+  await a.change('saved','a',false)
+  await fallback.change('history','b')
+  await b.change('saved','unknown')
+  b.sync()
+  assert.deepEqual(b.data.saved,['b','c'])
+  assert.deepEqual(b.data.history,['b','c'])
+  await a.change('history')
+  assert.deepEqual(tab().data.history,[])
+  assert.equal(errors,0)
+  const previous=store.get(libraryKey)
+  storage.setItem=()=>{throw Error('quota')}
+  await a.change('seen','a')
+  a.sync()
+  assert.equal(errors,1)
+  assert.deepEqual(a.data.seen,['a','b'])
+  assert.equal(store.get(libraryKey),previous)
 })
