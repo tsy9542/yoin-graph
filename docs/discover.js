@@ -1,9 +1,9 @@
 import {translations} from './locale.js'
-import {adjustScore} from './feedback.js?v=64'
-import {catalog} from './catalog.js?v=64'
-import {graph} from './network.js?v=64'
-import {makeIndex,compare,normalize,tags} from './engine.js?v=64'
-import {providers,refsFor} from './references.js?v=64'
+import {adjustScore} from './feedback.js?v=65'
+import {catalog} from './catalog.js?v=65'
+import {graph} from './network.js?v=65'
+import {makeIndex,compare,normalize,tags} from './engine.js?v=65'
+import {providers,refsFor} from './references.js?v=65'
 
 export {catalog,graph}
 export const index=makeIndex(catalog,w=>[...[...w.media,...tags(w)].flatMap(translations),...(w.year?[String(w.year),...translations(w.format)]:[]),...refsFor(w).flatMap(p=>[...translations(p.label),...p.aliases])])
@@ -62,7 +62,9 @@ export function discover(a,{second=null,media='',focus='',lens='balanced',omit=n
       score=.62*score+.38*info(w).central/maxCentral
     }
     if(signal)score=adjustScore(score,signal[info(w).i],personal?.[info(w).i])
-    result.push({work:w,score,first,other,shared:[...new Set([...first.shared,...(other?.shared||[])])]})
+    // Single-title tags are already unique. Only pairs need the union.
+    const shared=other?[...new Set([...first.shared,...other.shared])]:first.shared.slice()
+    result.push({work:w,score,first,other,shared})
   }
   return result.sort((x,y)=>y.score-x.score||x.work.id.localeCompare(y.work.id,'en'))
 }
@@ -74,4 +76,45 @@ export function route(a,b){
   const path=[]
   if(pred.has(end)) for(let at=end;at!==-1;at=pred.get(at))path.unshift(catalog[at])
   return path
+}
+
+// Optional picks are a separate view over the current ranking. Never rescore
+// or promote a result. Require shared evidence and a new story element.
+export function differentThemes(results,seed,second){
+  const picks=[]
+  if(results.length<=6)return picks
+  const known=new Set([...seed.story,...(second?.story||[])])
+  for(let i=0;i<6;i++)for(const tag of results[i].work.story)known.add(tag)
+  for(let i=6;i<results.length&&picks.length<3;i++){
+    const match=results[i]
+    if(results[5].score-match.score>.15+1e-12)break
+    if(!match.shared.length)continue
+    const extra=match.work.story.find(tag=>!known.has(tag))
+    if(!extra)continue
+    picks.push({match,extra,rank:i+1})
+    for(const tag of match.work.story)known.add(tag)
+  }
+  return picks
+}
+
+// Only the explicit public controls go into a shared view. The URL fragment
+// holds the series and optional filters. Ordinary title links remain unchanged.
+export function viewLink(location,seed,second,lang,lens,focus){
+  const url=new URL(location.href)
+  url.search=''
+  url.searchParams.set('lang',lang)
+  const params=new URLSearchParams({lens})
+  if(focus)params.set('tag',focus)
+  url.hash=seed.id+(second?'+'+second.id:'')+'?'+params
+  return url.href
+}
+export function parseView(hash,lenses){
+  const [pair,config]=hash.slice(1,512).split('?')
+  const [a,b]=pair.split('+')
+  const first=index.byId.get(a),second=first&&b!==a?index.byId.get(b):null
+  if(!first||!config)return {first:first||catalog[0],second:second||null}
+  const params=new URLSearchParams(config)
+  const lens=params.get('lens'),focus=params.get('tag')
+  return {first,second:second||null,lens:Object.hasOwn(lenses,lens)?lens:'balanced',
+    focus:tags(first).includes(focus)?focus:''}
 }

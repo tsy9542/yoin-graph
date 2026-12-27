@@ -684,3 +684,11 @@ header nav button[data-act=news][data-count]::after{
   .libraryTabs:not(.feeds) button{font-size:.76rem}
   .followBar small{font-size:.75rem}
 }
+
+/* Long titles and localized shared / additional themes remain readable. */
+.alternatives .entryText b,.alternatives .entryText small,.libraryList .entryText small{white-space:normal;overflow-wrap:anywhere}
+.alternatives .row+.row{border-top:1px solid var(--line)}
+.more .outlineBtn{margin-top:10px}
+#choices .outlineBtn+small{display:block;line-height:1.5;margin-top:6px}
+.followBar>div{min-width:0;overflow-wrap:anywhere}
+.followBar>div .textBtn{display:flex}
