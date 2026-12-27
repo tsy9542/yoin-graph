@@ -781,3 +781,340 @@
 | Z/X IGNITION | 異次元之門開啟後，高中生從神祕少女手中接過卡片裝置。 | [來源](https://www.tms-e.co.jp/alltitles/2010s/684101.html) |
 
 另參考[《聖劍學院的魔劍使》第一話](https://seikengakuin.com/story/ep01/)及[《萬能戰士無比敵》角色介紹](https://muteking.jp/character_muteki/)。
+
+## 2026-12-27 第五輪複核
+
+前一版有 1,310 個推薦起點的前五部作品使用同一組標籤。逐輪選取能涵蓋最多尚未檢查榜單的候選作品，合計 281 部。判斷依據為製作、出版、播映或發行單位的作品資料。多個版本共用代號時，以來源所列版本核對共通設定。氛圍屬編輯判斷。共修訂 279 部標籤及 44 則繁中短介，兩者有重疊。兩欄均為破折號表示保留原標籤。
+
+| 作品與代號 | 新增 | 移除 | 查核依據 |
+| --- | --- | --- | --- |
+| 無盡連鎖 `bgm-272509` | 科幻、科技、成長 | — | 青年投入沉浸式網路遊戲，每位玩家擁有獨特的進化路線。 [來源](https://dendro-anime.jp/) |
+| 自稱賢者弟子的賢者 `bgm-307378` | 遊戲、變身、祕密 | — | 扮演年邁召喚師的玩家化作小女孩，在成真的遊戲世界掩飾身分。 [來源](https://license.kadokawa.co.jp/anime/2022winter/entry-6676.html) |
+| 快樂小兔幸運草 `bgm-104803` | 友情 | — | 原作描寫兔女孩在三日月森林迎接新朋友，一起體驗森林生活。 [來源](https://e-comi.shogakukan.co.jp/books/091304060000d0000000) |
+| 拜託了老師 `bgm-297` | 科幻、校園、祕密 | — | 高中生撞見太空船降落，新任導師的身分成了兩人的祕密。 [來源](https://www.bnfw.co.jp/eye/works/791/) |
+| GA 藝術科美術設計班 `bgm-1729` | 喜劇、日常、創作、趣事、幽默 | 職人 | 美術設計班的學生把素描等課業玩出各種花樣，重點在學習創作。 [來源](https://www.b-ch.com/titles/2420/) |
+| 異世界藥局 `bgm-342200` | 轉生、醫療、勵志 | 冒險、輕快 | 藥學家轉生成宮廷藥師之子，運用前世的醫藥知識改善當地醫療。 [來源](https://license.kadokawa.co.jp/anime/2022summer/entry-10152.html) |
+| 與魔共舞 `bgm-125049` | 奇幻、校園、邂逅、祕密、神祕、緊張 | 劇情、細膩 | 女高中生遇見學生會成員，捲入惡魔與吸血鬼爭奪魔導書的事件。 [來源](https://dwd-anime.com/story/about.php) |
+| 雨月 `bgm-1638` | 妖怪、邂逅、神祕 | 旅途、輕快 | 少年在展館遇襲，落入宛如幕末、妖怪與人共居的異界。 [來源](https://www.deen.co.jp/works-archives/amatsuki) |
+| 星方天使 `bgm-30520` | 動作、太空、夥伴、交鋒、任務、守護、熱血、緊張 | 探索、旅途、哲思 | 少女繼承財團並組建私人警備隊，率部下護航運輸船、對抗宇宙海盜。 [來源](https://www.sunrise-inc.co.jp/work/detail.php?cid=93) |
+| 哥吉拉：怪獸惑星 `bgm-190385` | 太空、復仇、壯闊 | — | 太空移民返航尋找生存之地，主角還懷著向哥吉拉復仇的心願。 [來源](https://www.godzilla-anime.com/smph/intro/index-g1.html) |
+| GAMERS電玩咖 `bgm-195816` | 校園、青春 | — | 獨來獨往的遊戲玩家受社長邀請入社，牽出校園戀愛喜劇。 [來源](https://www.bs11.jp/anime/gamers/) |
+| 空之境界 `bgm-75533` | 懸疑、超能力、追查、靈異、神祕 | 熱血 | 劇場版以能看見死線的兩儀式追查怪異現象為主線。 [來源](https://www.b-ch.com/titles/6156/) |
+| 青春歌舞伎 `bgm-189793` | 夢想、友情、夥伴、勵志 | — | 少年與摯友為了在高中演出歌舞伎而招募創社夥伴。 [來源](https://www.deen.co.jp/works-archives/kabukibu) |
+| 藍海少女 `bgm-148142` | 校園、友情、青春、邂逅 | — | 兩名女孩在伊豆的高中相識，藉潛水一同走近海洋。 [來源](https://www.b-ch.com/titles/5278/) |
+| 天使特警 `bgm-3815` | 超能力、任務、太空 | — | 戰鬥與資訊處理能力各有所長的少女，為銀河組織執行祕密任務。 [來源](https://gonzo.co.jp/works/kiddygrade/) |
+| 為甚麼貓都叫不來 `bgm-148072` | — | — | 拳擊手和兩隻貓一起過節、散步，也一起面對家計吃緊的日子。 [來源](https://www.tv-osaka.co.jp/nekoyon/story/) |
+| pop子和pipi美的日常 `bgm-212279` | 荒誕 | 輕快 | 兩位搭檔在短篇間跳換身分與場景，連競速比賽也成了惡搞題材。 [來源](https://www.video.unext.jp/title/SID0032713) |
+| 銀仙 `bgm-100227` | 喜劇、妖怪、生活、幽默、溫暖 | 神祕 | 狐仙為獨居女孩操持家務，犬神與化狸也加入同住的行列。 [來源](https://www.tms-e.co.jp/alltitles/2010s/695101.html) |
+| 愛麗絲學園 `bgm-2257` | 喜劇、奇幻、友情、幽默 | — | 女孩為追上摯友來到只招收特殊能力者的學校，校園喜劇就此展開。 [來源](https://animestore.docomo.ne.jp/animestore/ci_pc?workId=22170) |
+| 天上天下 `bgm-4371` | 校園 | — | 格鬥高手在統道學園的柔劍部展開對決。 [來源](https://madhouse.co.jp/works/tv_tenjyoutenge/) |
+| 社畜小姐想被幽靈幼女治癒。 `bgm-338653` | 職場、工作、靈異 | 職人 | 小幽靈想讓加班的上班族早點回家，甚至提議幫忙工作。 [來源](https://shachikusan.com/story/detail/?id=1) |
+| 迦希大人不氣餒！ `bgm-333349` | 奇幻、工作、生活、魔法 | 職人 | 魔界幹部失去魔力後流落人間，靠居酒屋打工維生。 [來源](https://asahi.co.jp/anime/jahysama/) |
+| 元寇合戰記 `bgm-218572` | 動作、交鋒、生存、緊張 | — | 鎌倉武士流放對馬，在蒙古軍進犯下與島上守軍並肩苦戰。 [來源](https://license.kadokawa.co.jp/anime/2018summer/entry-732.html) |
+| 虛擬入口 `bgm-239910` | 懸疑、警察、超能力、追查、陰謀、緊張、神祕 | 探索、哲思 | 能讀取物品記憶的警察調查研究所爆炸案，捲入未知物質引發的陰謀。 [來源](https://www.shochiku.co.jp/cinema/lineup/ingress-the-animation/) |
+| 奇米萌 CHIMIMO `bgm-375977` | 奇幻、日常、祕密、生活 | — | 地獄來客向收留他們的三姊妹隱瞞任務，展開同居生活。 [來源](https://sh-anime.shochiku.co.jp/chimimo/introduction.html) |
+| 灌籃少年 `bgm-21231` | 校園、青春 | — | 原作以瑞穗高中的籃球隊為主角，轉學生加入面臨廢社的球隊。 [來源](https://comic-days.com/episode/10834108156633080308) |
+| 女生愛女生 `bgm-8227` | 戀愛、科幻、暗戀、友情、細膩 | — | 高中生向暗戀的同學告白後遇上太空船事故，身體的變化打亂原本的校園生活。 [來源](https://www.bnfw.co.jp/eye/works/871/) |
+| 伏 鐵炮娘的捕物帳 `bgm-37303` | 戀愛、邂逅、初戀、選擇、感傷 | 旅途 | 獵人少女在江戶邂逅半人半犬的青年，在初次心動與狩獵使命間面臨抉擇。 [來源](https://www.asmik-ace.co.jp/works/lineup/1053/) |
+| 戀之魔法波波糖 `bgm-106299` | 戀愛、邂逅、輕快 | — | 女孩吞下魔法考試用的珍珠，從此與兩位魔法師朝夕相處。 [來源](https://www.marv.jp/titles/av/2732/) |
+| 和雨．和你 `bgm-509062` | 邂逅、夥伴 | 人與自然 | 雨天相遇的一人一犬開始一起吃飯出遊，主題在相伴生活。 [來源](https://amekimi-anime.com/story/introduction.html) |
+| 聖槍修女 `bgm-1926` | 冒險、夥伴、靈異、任務 | — | 紐約修女與搭檔受修道會指派，阻止惡魔附身入侵。 [來源](https://www.gonzo.co.jp/works/chrnocrusade/index.html) |
+| 天空之艾斯嘉科尼 `bgm-10378` | 機甲、龍、戰爭、守護、壯闊、緊張 | 輕快 | 在龍與獸人共居的異界，王子駕駛艾斯嘉科尼迎擊入侵的機甲。 [來源](https://www.escaflowne.jp/story/02.html) |
+| 安逸領主的愉快領地防衛～用生產系魔術將無名村改造成最強要塞都市～ `bgm-554013` | 轉生、魔法 | 冒險 | 轉生貴族少年把生產魔術用於經營領地，將邊村打造成要塞。 [來源](https://www.okiraku-ryousyu-anime.jp/) |
+| 蒼天航路 `bgm-2088` | 權力、壯闊 | — | 從曹操的角度重述群雄割據下與劉備、孫權爭霸的三國故事。 [來源](https://madhouse.co.jp/works/tv_souten/) |
+| 家有賤狗 `bgm-14645` | 日常、生活 | — | 隨性遊走的牛頭梗被黑道家庭的女兒看中，住了下來。 [來源](https://www.nippon-animation.co.jp/work/1674/) |
+| 蒼之彼方的四重奏 `bgm-117601` | 校園、科幻、夥伴、青春 | — | 轉學生加入社團，與同學投入靠反重力鞋飛行的新興競技。 [來源](https://www.tv-tokyo.co.jp/anime/aokana/story/index.html) |
+| 謊言遊戲 `bgm-333979` | 校園、競技、祕密、機智、緊張 | 冒險、熱血 | 學生靠遊戲決鬥決定排名，轉學生得用謊言維持榜首身分。 [來源](https://www.bs-asahi.co.jp/liar-liar-anime/) |
+| 鋼鐵新娘 `bgm-2448` | 科幻、婚約、交鋒、荒誕 | — | 念著兒時婚約的少年遇上逼婚的人形機器人，還接連遭到襲擊。 [來源](https://animestore.docomo.ne.jp/animestore/ci_pc?workId=10006) |
+| 阿大是我哥 `bgm-116289` | 家庭、溫暖 | — | 妹妹努力支持有重度障礙的哥哥，故事聚焦手足情誼與家人的牽絆。 [來源](https://cinekyara.co.jp/film/%E5%A4%A7%E3%81%A1%E3%82%83%E3%82%93%E3%80%81%E3%81%A0%E3%81%84%E3%81%99%E3%81%8D%E3%80%82) |
+| 遙遠時空中 八葉抄 `bgm-1943` | 夥伴、守護、成長、神祕、夢幻 | 旅途、輕快 | 被召喚到異界的女高中生肩負守護京城的使命，與八葉相處時逐漸成長。 [來源](https://www.b-ch.com/titles/288/) |
+| 流星之洛克人 `bgm-5234` | 科幻、動作、變身、夥伴、科技 | 遊戲 | 電波病毒肆虐的未來，少年與外星生命融合變身為洛克人。 [來源](https://www.tv-tokyo.co.jp/contents/ryusei_rockman/) |
+| 猛鬼校園 `bgm-19454` | 校園、喜劇、夥伴、任務、幽默、輕快 | 奇幻、友情、神祕 | 聖徒會的三名成員在普通學生與校園幽靈之間居中協調。 [來源](https://www.b-ch.com/titles/1530/) |
+| Dies irae 神怒之日 `bgm-131901` | 懸疑、危機、驚悚 | 熱血 | 學生反覆做著惡夢，與城裡接連發生的襲擊事件相互呼應。 [來源](https://www.b-ch.com/titles/5795/) |
+| 她和她的貓 -Everything Flows- `bgm-164649` | 劇情、成長、青春、感傷 | 療癒 | 從家貓的視角，看即將畢業的女孩在求職與家庭的壓力下努力前行。 [來源](https://www.b-ch.com/titles/5188/) |
+| Sacred Seven `bgm-14729` | 孤獨、邂逅 | — | 曾因力量失控傷人的孤獨少年，遇見請他出力對抗石怪的少女。 [來源](https://www.sunrise-inc.co.jp/work/detail.php?cid=320) |
+| 撿走被人悔婚的千金，教會她壞壞的幸福生活 `bgm-398922` | 奇幻、婚約、魔法、生活、甜蜜 | — | 獨居的魔法師收留遭未婚夫背叛的千金，邀她享受過去不敢做的事。 [來源](https://ikenaikyo.com/) |
+| 海貓鳴泣之時 `bgm-1377` | 推理、家人、解謎 | — | 親族為分產齊聚私有島嶼，颱風使眾人受困，接連發生的命案考驗推理。 [來源](https://www.deen.co.jp/works-archives/umineko) |
+| 湯恩與三劍客 `bgm-272058` | 冒險、夥伴、陰謀 | — | 少年赴巴黎追尋成為銃士的夢想，與三劍客聯手面對宮廷陰謀。 [來源](https://www.video.unext.jp/title/SID0002395) |
+| 魔女與野獸 `bgm-396595` | 夥伴、追查、魔法、黑暗、緊張 | 熱血 | 背棺男子與少女結伴追尋施咒的魔女，展開解咒與復仇之旅。 [來源](https://www.tbs.co.jp/anime/majo/introduction/) |
+| 風都偵探 `bgm-332133` | 動作、夥伴、變身、科技 | 超能力 | 兩位偵探搭檔接受委託，風都仍流通著能使人變成怪物的裝置。 [來源](https://www.kamen-rider-official.com/series/fuuto-pi/) |
+| 學園戰記無量 `bgm-10403` | 校園、邂逅、神祕 | 哲思 | 巨大不明物體現身後，中學生因結識轉學生捲入宇宙規模的事件。 [來源](https://www.b-ch.com/titles/439/) |
+| 僕愛君愛：致我深愛的每個妳 `bgm-363041` | 戀愛、選擇、青春、細膩 | 探索 | 高中生從同學口中得知兩人在另一個平行世界是戀人。 [來源](https://bakken-record.jp/works/bokuai_movie/) |
+| 精靈小姐瘦不了 `bgm-475367` | 奇幻、異世界、生活 | 職人 | 在整復店工作的青年協助來自異世界的精靈減重，鬧出飲食與運動笑話。 [來源](https://www.elyase-anime.com/) |
+| OBAN STAR-RACERS `bgm-88907` | 科幻、冒險、太空、家人、祕密 | — | 少女為了與父親重聚，以化名混進他的車隊參加星際賽事。 [來源](https://obanstarracers.com/world/story/) |
+| 房東妹子青春期 `bgm-146611` | 喜劇、邂逅、溫暖 | 家人 | 剛就職的房客與國中生房東展開半同居生活，笑料來自兩人的日常相處。 [來源](https://www.b-ch.com/titles/5010/) |
+| 戰國無雙 `bgm-117029` | 動作、家人、戰爭、交鋒、熱血、感傷 | 沉重 | 以真田兄弟並肩出征的經歷，描寫戰國亂世的手足牽絆。 [來源](https://www.b-ch.com/titles/4436/) |
+| 魔力女管家 `bgm-2141` | 科幻、選擇、感傷 | — | 作為戰士抵禦外星入侵的人造人退役後，得決定如何度過剩下的時間。 [來源](https://animestore.docomo.ne.jp/animestore/ci_pc?partId=23213001&workId=23213) |
+| 素材採集家的異世界旅行記 `bgm-542777` | 轉生、探索、魔法 | — | 轉生者帶著魔力和辨識素材的特殊能力，展開採集之旅。 [來源](https://tatsunoko.co.jp/works/a_gatherers_adventure_in_isekai/) |
+| 重神機潘多拉 `bgm-186180` | 科技、末日、守護、緊張 | — | 能源事故催生機械與生物融合的物種，倖存者以都市為最後防線。 [來源](https://www.mbs.jp/pandora/) |
+| AURA ～魔龍院光牙最後的戰鬥～ `bgm-43310` | 戀愛、喜劇、邂逅、細膩 | — | 努力融入高中的少年遇上自稱來自異界的少女，面對想拋開的過去。 [來源](https://ttcg.jp/distribution/0031100.html) |
+| 城下町的蒲公英 `bgm-117556` | 家庭、權力、超能力、生活 | — | 有超能力的王族九名手足透過電視公開生活，由國民投票選出繼承人。 [來源](https://www.tbs.co.jp/anime/dande/story/story01.html) |
+| 異世界迷宮黑心企業 `bgm-309668` | 職場、工作、生存、機智、荒誕 | 職人、輕快 | 靠被動收入過活的青年意外轉移到異世界，被迫在迷宮企業勞動。 [來源](https://license.kadokawa.co.jp/anime/2021summer/entry-3849.html) |
+| 神統記 `bgm-488460` | 動作、戰爭、守護、成長、回憶、壯闊、緊張 | 冒險、旅途、權力、夢幻 | 少年在與亞人交戰時守護村落，腦中浮現自己從未經歷的記憶。 [來源](https://www.bs11.jp/anime/teogonia/) |
+| 魔法少女貓 `bgm-89726` | 日常、生活、溫暖 | — | 略懂魔法的貓咪和主人及夥伴共度日常，角色採擬人化描寫。 [來源](https://www.b-ch.com/titles/159/) |
+| 百鍊霸王與聖約女武神 `bgm-239960` | 戰爭、熱血、機智 | 輕快 | 現代少年運用知識在戰火中的異界崛起，成為率領大軍的族長。 [來源](https://www.bs11.jp/anime/hyakuren/) |
+| 奇跡女孩 `bgm-80149` | 家人、祕密 | — | 性格相反的雙胞胎姊妹合力施展超能力，還得守住這個祕密。 [來源](https://nakayosi.kodansha.co.jp/c/miraclegirls.html) |
+| 平成天才傻鵬 `bgm-81579` | 日常、荒誕 | 輕快 | 動畫以爸爸不按常理出牌的舉動，將平凡家庭生活變成鬧劇。 [來源](https://animestore.docomo.ne.jp/animestore/ci_pc?workId=20137) |
+| 十二生肖守護神 `bgm-1979` | 任務、守護、熱血 | — | 十二生肖戰士分隊前往被竄改的童話，受命讓故事恢復原貌。 [來源](https://www.bilibili.com/bangumi/play/ss2311) |
+| 少女們向荒野進發 `bgm-149993` | 創作、夥伴 | — | 女同學看中男主角寫給戲劇社的劇本，邀請他合作製作遊戲。 [來源](https://license.kadokawa.co.jp/anime/2016winter/entry-802.html) |
+| 能幹貓今天也憂鬱 `bgm-384672` | 喜劇、料理、幽默 | — | 被上班族收養的貓長成家事能手，連主人每天吃的料理都一手包辦。 [來源](https://dekineko-anime.com/introduction/) |
+| 三坪房間的侵略者!? `bgm-98286` | 奇幻、靈異、魔法、交鋒 | — | 高中生租下廉價套房，幽靈、魔法少女與外星人相繼來爭奪房間。 [來源](https://corona106.tv/story/) |
+| 新人大叔冒險者，被最強隊伍操到死成無敵 `bgm-427059` | 動作、喜劇、修練、夢想、交鋒、熱血、勵志、幽默 | 旅途、夢幻 | 三十歲後追夢的新人接受傳奇隊伍特訓，戰力與等級的落差製造笑點。 [來源](https://www.asmik-ace.co.jp/works/lineup/17678/) |
+| 死後文 `bgm-281` | 劇情、告別、情感、感傷 | 怪談 | 兩位搭檔替亡者送信，傳達感謝、歉意與怨懟。 [來源](https://www.bnfw.co.jp/eye/works/1383/) |
+| 黑貓 `bgm-2300` | 殺手、選擇 | — | 秘密組織的殺手遇見賞金獵人，開始追求自由的生活。 [來源](https://www.gonzo.co.jp/works/black-cat/) |
+| 冰屬性男子與無表情女子 `bgm-388993` | 職場、暗戀、工作、甜蜜 | 職人 | 雪女後裔暗戀同事，心情化成風雪，關係隨共事漸漸改變。 [來源](https://icpc-anime.com/story/) |
+| 玉響～hitotose～ `bgm-18605` | 家人、創作 | — | 熱愛攝影的楓搬到亡父童年居住的小鎮，結識朋友並拍下日常。 [來源](https://cinemaplus.shochiku.co.jp/titles/detail/842/) |
+| 鋼鐵俠 `bgm-8543` | 科技 | — | 東尼為建造新能源設施來到日本，在對抗神祕組織的同時也想擺脫軍火商形象。 [來源](https://tv.apple.com/jp/show/%E3%82%A2%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%9E%E3%83%B3/umc.cmc.728qu3c81jt0r98g3ugtjgw3t) |
+| 在盛夏等待 `bgm-22657` | 校園、青春、創作 | — | 同學與轉學生在暑假拍攝電影，感情也在相處中變化。 [來源](https://www.bs11.jp/anime/post-72/) |
+| 三顆星彩色冒險 `bgm-211066` | 喜劇、守護、趣事、幽默 | — | 三名小學生以公園為基地，將守護上野變成放學後的遊戲。 [來源](https://license.kadokawa.co.jp/anime/2018winter/entry-746.html) |
+| 靈異E接觸 `bgm-9853` | 科幻、祕密、邂逅、荒誕 | 科技、輕快 | 外星人隱身人類社會，高中生搬家卻碰上自稱失憶的外星人。 [來源](https://pierrot.jp/archive/2010/tv10_04.html) |
+| 闇芝居 `bgm-78319` | 怪談、靈異 | 懸疑、祕密 | 以紙芝居呈現日本各地都市傳說，採分篇怪談形式。 [來源](https://www.b-ch.com/titles/4470/) |
+| 異世界失格 `bgm-391496` | 喜劇、任務、荒誕、幽默 | 輕快 | 被賦予勇者使命的文豪只想找回同行者，反轉異世界冒險的慣例。 [來源](https://www.kadokawa.co.jp/product/video2201/) |
+| 東之伊甸 `bgm-1451` | 懸疑、解謎、邂逅、緊張 | — | 少女在白宮前遇見失憶的青年，他的身分與手機裡的鉅款同樣成謎。 [來源](https://www.asmik-ace.co.jp/works/lineup/1050/) |
+| 歌塑世界 -Songs Connection- `bgm-266348` | 校園、友情、成長 | — | 轉學生透過校內社團與兩位朋友相識，逐漸找到歌唱的意義。 [來源](https://www.actors-anime.jp/intro.html) |
+| 神奇的太空旅行 `bgm-104004` | 冒險、音樂、太空、夥伴 | 成長 | 音樂動畫裡，諾艾爾與愛犬離開星球，踏上為太陽送冰淇淋的旅程。 [來源](https://www.crownrecord.co.jp/s/c01/artist/iruka/discography) |
+| Punch Line `bgm-118782` | 喜劇、靈異、危機、解謎、末日、荒誕、緊張 | 超能力、哲思 | 少年靈魂出竅，在公寓尋找聖典並設法阻止人類滅亡。 [來源](https://www.punchline.jp/story/) |
+| B傳說！戰鬥彈珠人 `bgm-60199` | 競技、成長 | — | 大和為挑戰高手參加彈珠人大賽，從對戰中磨練心志與技術。 [來源](https://www.d-rights.com/work/jp/b-legend-battle-b-daman.html) |
+| 川之光 `bgm-12436` | 冒險、家人、人與自然 | 輕快 | 河川工程破壞鼠家的住所，爸爸帶著兄弟倆往上游尋找新家。 [來源](https://www.nhk-ep.com/products/detail/h14707AA) |
+| 我們大家的河合莊 `bgm-89216` | 日常、暗戀、生活、青春 | 家人 | 高中生搬進合宿屋，偶遇圖書室裡令他心動的學姊，還得適應古怪房客。 [來源](https://www.b-ch.com/titles/4089/001) |
+| 破滅的王國 `bgm-418512` | 魔法、科技、黑暗、沉重 | 熱血 | 科學文明取代魔法，失去恩師的魔女弟子向迫害者復仇。 [來源](https://www.mag-garden.co.jp/animation/10987/) |
+| 魔法學園MA `bgm-2472` | 奇幻、校園、生活、荒誕 | — | 魔法學園的學生在補考時召喚出魔力驚人的少女，被迫展開同居生活。 [來源](https://animestore.docomo.ne.jp/animestore/ci_pc?workId=10095) |
+| 影鰐 `bgm-145735` | 追查 | — | 各地發生奇獸襲擊事件，番場追查不同案件之間的關聯。 [來源](https://kagewani.com/sub_04-1st_season.html) |
+| 小恐龍阿貢 `bgm-36131` | 喜劇、趣事、輕快、幽默 | 奇幻、夢幻 | 阿貢隨性吃喝玩耍，在旅行中把各種動物捲進騷動。 [來源](https://tv.apple.com/jp/show/gon/umc.cmc.3uwmya2ylhf7jp6rmthd7ude9) |
+| 百日紅 `bgm-102774` | 家人、創作、細膩 | 沉重 | 江戶浮世繪師阿榮與父親北齋一同作畫，也在家人相處和創作中摸索。 [來源](https://www.bnfw.co.jp/eye/works/896/) |
+| 鶺鴒女神 `bgm-325` | 戀愛、邂逅、夥伴 | — | 重考生遇上從天而降的少女，兩人的關係與眾多戰士尋找搭檔的戰鬥相連。 [來源](https://www.aniplex.co.jp/lineup/sekirei/) |
+| 天使與龍的輪舞 `bgm-109948` | 龍、社會制度、自我認同、黑暗 | — | 皇女因無法使用名為瑪那的技術而遭排斥，失去身分後得駕駛機體迎戰巨龍。 [來源](https://www.sunrise-inc.co.jp/work/detail.php?cid=362) |
+| 我們不可能成為戀人！絕對不行。（※似乎可行？） `bgm-524707` | 校園、友情、青春、自我認同 | 初戀 | 內向女孩努力融入高中朋友圈，卻意外收到校園風雲人物的告白。 [來源](https://www.watanare-anime.com/story/post-1) |
+| 未來卡 搭檔對戰 `bgm-85558` | 奇幻、夥伴、異世界 | — | 人類與異世界怪獸結成搭檔，透過遊戲對戰。 [來源](https://www.bs4.jp/fc-buddyfight/) |
+| 社長，戰鬥的時間到了 `bgm-295707` | 職場、工作、探索、夥伴、輕快 | 旅途、職人、夢幻 | 青年接下社長職位，在採集能源的迷宮冒險事業中帶領團隊。 [來源](https://license.kadokawa.co.jp/anime/2020spring/entry-1057.html) |
+| 浦和小調 `bgm-115339` | 校園、青春 | — | 以浦和為舞台，描寫八名女高中生熱鬧的校園生活。 [來源](https://www.b-ch.com/titles/4548/) |
+| 後空翻少年!! `bgm-318541` | 校園、夥伴、青春 | — | 少年在高中加入男子韻律體操社，與夥伴克服挫折並共同追逐目標。 [來源](https://bakuten-pr.com/introduction/) |
+| HAL `bgm-56849` | 戀愛、劇情、情感、告別、科技、感傷、溫柔 | 探索、初戀、哲思 | 女孩失去戀人後封閉自己，改造成戀人模樣的機器人嘗試走近她。 [來源](https://www.shochiku.co.jp/cinema/database/04774/) |
+| 哨聲響起 `bgm-27541` | 校園、夢想 | — | 身材矮小的足球少年為了追求職業夢想，轉學尋找練球與上場的機會。 [來源](https://whistle-official.com/comics/) |
+| 影技 `bgm-37905` | 奇幻、夥伴、家人 | — | 傭兵王國的格鬥家與視她為姊姊的少年、信賴的搭檔共同面對強敵。 [來源](https://www.b-ch.com/titles/9772/) |
+| Praeter之傷 `bgm-314488` | 守護、夥伴 | — | 帶有封神刺青的青年們守護街區，在不同勢力的衝突中建立信任。 [來源](https://www.mbs.jp/pj-scard/) |
+| 星界死者之書 `bgm-14650` | 動作、交鋒、危機、追查、超能力、緊張 | 探索、哲思 | 防衛組織對抗變異生物，飛行員候補生追查神祕遺物及其超常力量。 [來源](https://www.tv-tokyo.co.jp/contents/kissdum/episodes/episodes1/) |
+| 超速yoyo `bgm-85210` | 修練、友情 | — | 為了朋友練習溜溜球的少年遇上天才對手，轉而挑戰錦標賽。 [來源](https://www.bnfw.co.jp/eye/works/1348/) |
+| 裏世界遠足！ `bgm-301601` | 怪談、探索、夥伴、追查、神祕、驚悚 | 旅途、輕快 | 兩位女孩結伴研究異界怪談並尋找失蹤者，沿途遭遇危險的怪異現象。 [來源](https://www.othersidepicnic.com/introduction/) |
+| 長騎美眉 `bgm-131800` | 日常、旅途、成長、輕快 | 競技、熱血 | 大學生與青梅竹馬一起騎車，享受沿途風景並挑戰自己的體力。 [來源](https://www.b-ch.com/titles/5360/) |
+| 信長之槍 `bgm-79802` | 科幻、危機 | 奇幻 | 少女遭遇巨大侵略生物，體內繼承自信長的特殊基因甦醒。 [來源](https://www.vap.co.jp/nobunagun/story/index.html) |
+| TIGER & BUNNY `bgm-10385` | 職場、超能力、守護、競技、熱血 | — | 企業贊助的超能力英雄搭檔一面救人，一面在電視轉播中爭取積分。 [來源](https://www.sunrise-inc.co.jp/work/detail.php?cid=318) |
+| THE NEW GATE `bgm-464563` | 時間旅行、交鋒、緊張 | 輕快 | 玩家突破困住眾人的遊戲，卻被送往遊戲世界的五百年後。 [來源](https://the-new-gate-pr.com/intro/) |
+| gdgd妖精s `bgm-25226` | 奇幻、魔法、荒誕 | — | 森林裡的三位妖精聚在一起閒聊，在可以自由使用魔法的房間裡玩鬧。 [來源](https://animestore.docomo.ne.jp/animestore/ci_pc?workId=10862) |
+| 大叔與棉花糖 `bgm-138210` | 職場、暗戀、趣事 | 邂逅、職人 | 女職員喜歡同事，同事卻只顧著棉花糖，辦公室裡的兩人總是會錯意。 [來源](https://www.b-ch.com/titles/5028/) |
+| 喵咪days `bgm-193282` | 喜劇、友情、邂逅、溫暖 | 人與自然、溫柔 | 怕生的高中生透過愛貓的共同興趣和同學成為朋友。 [來源](https://ytvcontents.com/en/program/nyankodays) |
+| 星際海盜 `bgm-1307` | 冒險、太空、夥伴、危機 | — | 海盜與少女趕在行星被炸毀前取回遺產，途中遭殺手追擊。 [來源](https://www.b-ch.com/titles/1813/) |
+| 夏雪密會 `bgm-37672` | 靈異、暗戀、回憶、感傷 | 祕密 | 花店青年單戀女店主，亡夫的幽靈與兩人的舊日回憶牽動這段關係。 [來源](https://natsuyuki.tv/03story/) |
+| 機甲少女Frame Arms Girl `bgm-198961` | 日常、科技、成長、生活、輕快 | 動作、緊張 | 高中生與自主機器人一同生活，機器人在戰鬥和相處中學習人類情感。 [來源](https://columbia.jp/fagirl/program.html) |
+| 綻放的阿爾斯諾特利亞 `bgm-384635` | 校園、日常、生活、輕快 | — | 同一宿舍的少女一起上魔法和禮儀課，放學後還會舉辦茶會。 [來源](https://www.bs4.jp/arsnotoria/) |
+| 銃墓 `bgm-1805` | 劇情、友情、權力、沉重 | — | 兩名舊友同在地下組織任職，爭權的野心逐漸威脅彼此的情誼。 [來源](https://www.jvcmusic.co.jp/flyingdog/-/Animedata/Z0758.html) |
+| 學園默示錄 `bgm-5647` | 動作、夥伴、末日 | 懸疑 | 活屍襲擊校園，倖存的同學們組隊尋找出路。 [來源](https://www.b-ch.com/titles/2716/) |
+| 妖精狩獵者 `bgm-25578` | 喜劇、魔法、旅途、荒誕 | — | 被召喚到異世界的三人為了回家，四處尋找散落的魔法咒文。 [來源](https://www.b-ch.com/titles/3568/) |
+| 機巧少女不會受傷 `bgm-61962` | 校園、魔法、夥伴、競技 | — | 少年帶著自動人偶進入魔術學院，瞄準每四年舉辦一次的夜會。 [來源](https://www.b-ch.com/titles/3853/) |
+| 前進吧!登山少女 S1 `bgm-41658` | 運動、友情、回憶、成長 | — | 兒時玩伴約好再看一次山頂日出，從小山練起並結交登山夥伴。 [來源](https://www.b-ch.com/titles/4183/) |
+| 兄弟戰爭 `bgm-68730` | 家人、生活 | — | 父親再婚後，高中女生與新兄弟同住，家人身分讓情意更為複雜。 [來源](https://www.bs11.jp/anime/brothers-conflict/) |
+| 和歌子酒 `bgm-129384` | 料理、療癒 | 職人 | 上班族下班後獨自探店，尋找菜餚與酒搭配得宜的幸福時刻。 [來源](https://animestore.docomo.ne.jp/animestore/ci_pc?partId=20233001&workId=20233) |
+| 學戰都市Asterisk `bgm-130250` | 科幻、校園、競技、超能力、夥伴 | 奇幻 | 擁有特殊能力的學生代表六所學園，在水上都市參加對戰大賽。 [來源](https://asterisk-war.com/sp/story/introduction.html) |
+| 超級小偷 `bgm-277371` | 超能力 | — | 強尼集結一隊超級反派，鎖定同樣擁有超能力的地下勢力首腦。 [來源](https://www.bones.co.jp/work/super_crooks/) |
+| 你看起來很好吃 `bgm-13014` | 劇情、自我認同、感傷 | 輕快 | 被草食恐龍養大的暴龍認識自己的本性後，又被小甲龍當成爸爸。 [來源](https://www.tms-e.co.jp/alltitles/2010s/950301.html) |
+| 旅程 古代阿拉伯半島的奇跡與戰爭物語 `bgm-294286` | 動作、守護、家人、壯闊 | — | 曾受陶工收養的青年為了守護家園，與麥加居民一同迎擊來犯的軍隊。 [來源](https://www.asmik-ace.co.jp/works/lineup/17415/) |
+| 貧窮姊妹物語 `bgm-7397` | 家庭、工作、溫暖、勵志 | 輕快 | 姊姊上學兼職維持家計，妹妹分擔家務，兩人一起面對生活困境。 [來源](https://animestore.docomo.ne.jp/animestore/ci_pc?workId=28832) |
+| 織田肉桂信長 `bgm-286775` | 日常、轉生、生活 | 旅途 | 信長與昔日戰國名將一同轉生成現代家犬，身分落差帶出日常笑點。 [來源](https://shinamon-nobunaga.com/introduction/) |
+| 復仇天使 `bgm-3653` | 旅途、社會制度、沉重 | — | 城市透過代表鬥士的比賽分配物資，流浪少女在這套制度下展開復仇。 [來源](https://www.jvcmusic.co.jp/flyingdog/-/Animedata/Z0747.html) |
+| 長今之夢 `bgm-69365` | 料理、夢想、成長、勵志、溫暖 | 沉重 | 少女長今為了用料理帶給人們幸福，立志進入王宮廚房學藝。 [來源](https://www.kinnohoshi.co.jp/search/info.php?isbn=9784323070964) |
+| 冷然之天秤 `bgm-189984` | 奇幻、懸疑、追查、超能力、家人、神祕、緊張 | 歷史、劇情、沉重 | 架空的大正二十五年，少女在弟弟捲入事件後獲得看見書中情念的能力，協助調查異書。 [來源](https://www.b-ch.com/titles/5983/) |
+| 使人誤解的工房主～關於原英雄隊伍的雜役人員，實際上除了戰鬥能力外全是SSS的故事～ `bgm-520284` | 喜劇、工作、輕快、幽默 | 夢幻 | 被逐出隊伍的少年四處接工作謀生，把戰鬥以外的驚人本事當成常識。 [來源](https://www.bs4.jp/kanchigai/) |
+| 我的新上司是天然呆 `bgm-435926` | 職場、喜劇、工作、幽默 | 職人 | 曾遭職場霸凌的業務員轉職，新主管天然迷糊的舉動逐漸化解他的不安。 [來源](https://www.asahi.co.jp/anime/do-tennen/) |
+| 戀愛暴君 `bgm-159795` | 奇幻、趣事、荒誕 | — | 少女的神奇筆記能讓指定的兩人接吻，意外引起一連串戀愛騷動。 [來源](https://animestore.docomo.ne.jp/animestore/ci_pc?workId=21526) |
+| 羈絆者 `bgm-148281` | 劇情、校園、青春、情感、夥伴、友情、細膩 | 探索、超能力 | 分屬不同朋友圈的同班同學參與實驗，被迫共同承受彼此的痛楚。 [來源](https://www.st-trigger.co.jp/works/kiznaiver/) |
+| BREAKERS `bgm-296285` | — | — | 運動科學家的引導讓少年少女在輪椅籃球、跳高、盲人門球與游泳中突破極限。 [來源](https://directions.jp/works/breakers/) |
+| 異國迷宮的十字路口 `bgm-10261` | 歷史、工作、邂逅、時代 | 旅途 | 十九世紀的巴黎商店街裡，來自長崎的女孩一邊工作，一邊適應陌生文化。 [來源](https://www.b-ch.com/titles/3035/) |
+| 機甲英雄 機鬥勇者 `bgm-289215` | 校園、競技、夥伴、修練、勵志 | — | 機甲學院的學生結伴操練，目標是奪得武鬥大會冠軍。 [來源](https://www.iq.com/play/%E6%A9%9F%E7%94%B2%E8%8B%B1%E9%9B%84-%E6%97%A5-%E7%AC%AC1%E9%9B%86-19ruk73vd4?lang=zh_tw) |
+| 風之少女艾米莉 `bgm-84583` | 創作、夢想、家人、友情、溫暖 | — | 艾米莉在親戚的農場結交朋友，從寫詩作文走向小說家之夢。 [來源](https://www.tms-e.co.jp/alltitles/2000s/621101.html) |
+| 銃皇無盡的法夫納 `bgm-106981` | 校園、龍、超能力、夥伴、緊張 | — | 擁有龍之力的少年進入專門學園，與同樣身負異能的少女並肩作戰。 [來源](https://www.tbs.co.jp/anime/fafnir/story/) |
+| 十字架 + 吸血姬 `bgm-2474` | 校園、奇幻、妖怪 | — | 少年在妖怪就讀的高中對吸血鬼少女一見鍾情，得隱瞞人類身分。 [來源](https://www.gonzo.co.jp/works/rozavan/index.html) |
+| 中年大叔轉生反派千金 `bgm-473497` | 喜劇、轉生、家人、幽默 | 冒險 | 中年父親轉生成乙女遊戲的反派千金，教養經驗讓劇情走向出人意料。 [來源](https://tensei-ojisan.com/introduction/) |
+| 八月的棒球甜心 `bgm-255667` | 校園、夥伴、青春 | — | 新生號召不同程度的同學成立女子硬式棒球社，一同競爭成長。 [來源](https://www.tms-e.co.jp/alltitles/2010s/814101.html) |
+| D4DJ First Mix `bgm-299372` | 校園、青春、夢想 | — | 轉學生看見校內混音演出後找同學組隊，逐步挑戰更大的舞台。 [來源](https://www.bs4.jp/D4DJ-firstmix/) |
+| 時空冒險記 `bgm-126452` | 科幻、時間旅行、科技、任務、緊張 | 奇幻、旅途、夢幻 | 公主回到過去與機器人及少年科學家合作，要阻止超級電腦控制城市。 [來源](https://www.imagi.hk/eng/library.html) |
+| 急救超人兵團 `bgm-10415` | 科幻、動作、變身、工作、交鋒 | 夥伴 | 專門學校學生接下商品試用工作，卻得穿上強化服對抗宇宙罪犯。 [來源](https://www.b-ch.com/titles/3569/001) |
+| 屍者的帝國 `bgm-118784` | 冒險、科技、任務、追查、沉重 | — | 死者復甦技術普及的年代，醫學生奉密令尋找記載關鍵技術的手稿。 [來源](https://www.witstudio.co.jp/works/the-empire-of-corpses) |
+| 斯特拉的魔法 `bgm-165972` | 日常、創作、夥伴、溫暖 | — | 高中社團從美術到程式、劇本與配樂，一起從頭做出同人遊戲。 [來源](https://license.kadokawa.co.jp/anime/2016autumn/entry-779.html) |
+| 砂和尚 `bgm-24329` | 工作、生存、任務、荒誕 | 旅途 | 文明崩毀後的沙漠中，受僱辦事的萬事屋靠本領在極端環境中求生。 [來源](https://www.gonzo.co.jp/works/sunabozu/) |
+| 疾走王子 `bgm-145781` | 校園、青春 | — | 高中生為了重振社團而組隊，參加跑者與指揮者協作的街頭接力賽。 [來源](https://www.kadokawa.co.jp/product/video2529/) |
+| 光明之淚×風 `bgm-7941` | 友情、戰爭、陰謀、緊張 | 輕快 | 少年尋找失蹤的同伴而闖入異世界，在國與國的戰火中面臨友情考驗。 [來源](https://animestore.docomo.ne.jp/animestore/ci_pc?partId=11101008&workId=11101) |
+| 熊熊勇闖異世界 `bgm-297624` | 遊戲 | — | 玩家登入遊戲後來到陌生世界，穿著熊裝展開冒險。 [來源](https://license.kadokawa.co.jp/anime/2020autumn/entry-1334.html) |
+| 鎖鏈戰記: 赫克瑟塔斯之光 `bgm-125900` | 夥伴、守護、壯闊、緊張 | 夢幻 | 各地勢力面臨黑之軍勢的威脅，義勇軍必須在挫敗後重新集結。 [來源](https://asahi.co.jp/anime/chain_chronicle/) |
+| 藍色潮痕 `bgm-6804` | 末日、家人、戰爭、社會制度、緊張 | 探索 | 倖存者試圖重建災後秩序，失散的雙胞胎兄弟在潛艦襲擊中重逢。 [來源](https://www.bnfw.co.jp/eye/works/1387/) |
+| 楚楚可憐超能少女組 `bgm-5475` | 喜劇、夥伴、任務、幽默 | — | 三位頂尖超能力少女組隊解決難案，讓負責指導她們的科學家傷透腦筋。 [來源](https://www.b-ch.com/titles/2449/) |
+| 尋找失去的未來 `bgm-91985` | 科幻、校園、懸疑、追查、青春、時間旅行、神祕 | 劇情 | 天文社在文化祭前受託追查怪事，校園中的疑問逐漸牽動不同時空。 [來源](https://www.bs11.jp/anime/post-212/) |
+| 魔法提琴手 `bgm-43492` | 音樂、夥伴、交鋒 | — | 劇場版也以一行人用樂器為武器對抗魔族為主，保留系列的音樂魔法設定。 [來源](https://www.shochiku.co.jp/cinema/database/04445) |
+| ENDRO! `bgm-254895` | 校園、喜劇、夥伴、修練、輕快、幽默 | 夢幻 | 冒險者學校的四位少女想成為勇者隊伍，日常課程也有不少笑料。 [來源](https://www.bs11.jp/anime/endro/) |
+| 京都寺町三條商店街的福爾摩斯 `bgm-240198` | 工作、解謎、細膩、神祕 | 緊張 | 在京都骨董店打工的女高中生與擅長推理的青年一起解開顧客的疑問。 [來源](https://www.tv-tokyo.co.jp/anime/kyoto-holmes/story/) |
+| 四驅兄弟 `bgm-9567` | 家人 | — | 兄弟兩人各有一輛迷你四驅車，挑戰各路對手。 [來源](https://www.shopro.co.jp/license/title/214/) |
+| 心靈代碼 QUALIDEA CODE `bgm-161704` | 戰爭、守護 | — | 身具異能的少年少女在東京、神奈川與千葉三座防衛都市抵擋入侵。 [來源](https://www.asahi.co.jp/anime/qualidea/) |
+| 群馬醬 `bgm-341168` | 日常、友情、趣事 | 成長、人與自然 | 群馬醬遇見鬥嘴的朋友，又和同伴出門探險，重心在日常相處。 [來源](https://www.b-ch.com/titles/7514/001) |
+| 青鬼 `bgm-189659` | 喜劇、夥伴、解謎、荒誕、幽默 | 懸疑、黑暗 | 四名同學闖入洋館躲避怪物，短篇動畫以荒謬笑料改寫逃脫情節。 [來源](https://www.asmik-ace.co.jp/works/lineup/7991/) |
+| 戀愛研究所 `bgm-58850` | 校園、青春、趣事 | 邂逅 | 五名女學生在學生會室研究談戀愛的方法，鬧出各種笑話。 [來源](https://www.love-lab.tv/sp/intro/) |
+| 飛天小女警Z `bgm-30503` | 科幻、動作、喜劇、變身、守護、交鋒、夥伴、幽默、輕快 | 奇幻、魔法、友情、夢幻 | 三名女中學生變身為英雄組合，聯手保護受到怪物威脅的東京。 [來源](https://www.aniplex.co.jp/lineup/pawapafugirlsz/) |
+| 飛籃扣殺 `bgm-1419` | 機甲、科幻、夢想 | — | 人們嚮往月球城市，駕駛大型機械上場的籃球賽風靡世界。 [來源](https://www.satelight.co.jp/works/%E3%83%90%E3%82%B9%E3%82%AB%E3%83%83%E3%82%B7%E3%83%A5%EF%BC%81/) |
+| 鋼鐵神兵B'T-X `bgm-2751` | 家人、科技、守護、熱血 | — | 少年追趕擄走哥哥的機械皇國軍，與傳說中的機械生命體相遇。 [來源](https://www.tms-e.co.jp/alltitles/1990s/088101.html) |
+| 濱虎 `bgm-87718` | 犯罪、夥伴、工作 | — | 橫濱偵探搭檔的委託牽連到一系列專挑異能者下手的案件。 [來源](https://www.b-ch.com/titles/3982/) |
+| 金剛狼 `bgm-9850` | 犯罪、追查、守護、情感 | 復仇 | 羅根赴日尋找失聯的戀人，必須面對黑幫首領安排的政治聯姻。 [來源](https://www.sonypictures.jp/he/937456) |
+| 福星大嘴鳥 `bgm-36011` | 冒險、友情、生活 | 家人 | 大嘴鳥與同行的博士失散後回到故鄉，在島上結交新朋友。 [來源](https://www.aniplex.co.jp/kyoro/animation/next/01.html) |
+| 如果這叫愛情感覺會很噁心 `bgm-297456` | 情感 | 職人 | 上班族與出手相助的女高中生再度相遇，發現對方是妹妹的同學。 [來源](https://koikimo.jp/story/1/) |
+| 元素獵人 `bgm-1761` | 冒險、異世界、夥伴、任務、危機、緊張 | 哲思 | 隨著各種元素從地球消失，孩子們組隊前往另一個次元的地球。 [來源](https://www.b-ch.com/titles/2200/) |
+| 消滅都市 `bgm-247886` | 懸疑、旅途、追查、陰謀、家人、夥伴 | 交鋒、生存 | 運送員和倖存的少女循著她父親的訊息出發，一同追查城市消失之謎。 [來源](https://www.ytv.co.jp/shoumetsutoshi/) |
+| 爆釣王 `bgm-240464` | 家人、探索、夢想、科技 | 遊戲 | 立志超越父親的少年用特製釣竿在條碼裡的海洋挑戰巨魚。 [來源](https://www.b-ch.com/titles/6368/) |
+| OZUMA `bgm-31417` | 動作、懸疑、緊張 | — | 未來地球已成沙漠，巨大神祕移動物體引發一連串謎團與衝突。 [來源](https://prtimes.jp/main/html/rd/p/000001093.000001355.html) |
+| 賢者之孫 `bgm-226256` | 校園、轉生、友情、家人 | 冒險 | 青年轉生後由賢者養大，為了學習常識、結交朋友而進入魔法學院。 [來源](https://license.kadokawa.co.jp/anime/2019spring/entry-693.html) |
+| 外星人田中太郎 `bgm-36973` | 校園、科幻、荒誕 | — | 原作第一卷就以外星轉學生來到小學班級、奇特機關引發混亂為主軸。 [來源](https://shogakukan-comic.jp/book?jdcn=091426610000d0000000) |
+| 甜點轉生 `bgm-347942` | 轉生、料理、夢想、機智 | — | 甜點師轉生成領主的繼承人，邊克服領地的困境邊追求製作點心的夢想。 [來源](https://okashinatensei-pr.com/introduction) |
+| 昴宿七星 `bgm-225843` | 奇幻、懸疑、夥伴、友情、祕密、情感、緊張、感傷 | 熱血 | 昔日遊戲夥伴在新世界意外重逢，重組隊伍的背後藏著難解的疑問。 [來源](https://www.tbs.co.jp/anime/subaru/) |
+| 超越時空愛麗絲 `bgm-112655` | 時間旅行、緊張 | — | 角川發行的同名漫畫也寫到少女在飛行事故後穿越到陌生的未來。 [來源](https://www.kadokawa.co.jp/product/200105000143/) |
+| 七虹香電擊大作戰 `bgm-2935` | 任務、祕密 | — | 依動畫改編漫畫首卷，秘密組織的特務與人造少女搭檔處理危險任務。 [來源](https://ebookjapan.yahoo.co.jp/books/112649/A000030552/) |
+| JOKER GAME `bgm-142812` | 歷史、任務、修練、時代、機智 | 推理、追查 | 昭和十二年秘密成立的間諜機關招募青年，訓練他們在各地執行任務。 [來源](https://www.production-ig.co.jp/works/jokergame/index.html) |
+| 女學。～聖女斯克威爾學院～ `bgm-301476` | 校園、修練、夢想 | — | 女孩為進入表演學院，在培訓教室從基礎舞蹈學起。 [來源](https://www.shopro.co.jp/tv/garugaku/episode.php) |
+| 迷茫管家與懦弱的我 `bgm-10459` | 校園、青春 | — | 高中生得知同學的管家所隱藏的祕密，因而接到一份合作提議。 [來源](https://www.tbs.co.jp/anime/mayochiki/story/story.html) |
+| 愛天使傳說 `bgm-26266` | 戀愛、變身、守護、夥伴、熱血 | — | 少女藉由聖手鏡變身為愛天使，和夥伴一起保護戀人們。 [來源](https://www.b-ch.com/titles/3053/) |
+| 浪漫殺手 `bgm-395489` | 奇幻、魔法、青春 | — | 只想享受興趣的高中生被魔法使捲進一連串刻意安排的戀愛情境。 [來源](https://media.netflix.com/en/only-on-netflix/81318888) |
+| 小妖怪 `bgm-301477` | 怪談、奇幻、妖怪、靈異、夥伴、趣事、神祕 | 成長、人與自然、溫暖 | 男孩遇見貓妖，被拉去協助製作記載各種妖怪的圖鑑。 [來源](https://fanworks.co.jp/project/obakezukan/) |
+| 最終流放 `bgm-921` | 冒險、夥伴、夢想、任務、壯闊、緊張 | 哲思 | 青梅竹馬駕駛小型飛艇送貨，懷抱飛越風暴的夢想並接下護送委託。 [來源](https://www.gonzo.co.jp/works/lastexile/) |
+| 神田川 JET GIRLS `bgm-288010` | 夥伴、夢想 | — | 立志參賽的少女找到搭檔，一人操控水上機具，另一人負責射擊。 [來源](https://www.bs11.jp/anime/kandagawa-jet-girls/) |
+| 武裝神姬 `bgm-40756` | 日常、科技、熱血、輕快 | 緊張 | 掌上型機器人平時協助主人，也會穿上武裝參加對戰。 [來源](https://www.tbs.co.jp/tbs-ch/item/a0098/) |
+| cocoon ～來自夏日的少女～ `bgm-443168` | 歷史、醫療、生存、友情、沉重 | 成長 | 取材自沖繩戰役的故事中，女學生被動員到坑道醫院照護傷兵。 [來源](https://nhk-groupmall.jp/blogs/read/cocoon-anime-info) |
+| 川越男子歌唱團 `bgm-422425` | 校園、喜劇、夥伴、競技、幽默 | — | 失去樂團職位的指揮家得成立男聲合唱社，率領學生挑戰全國冠軍。 [來源](https://www.bs11.jp/anime/boys-sing/) |
+| ZETMAN `bgm-24738` | 正義、變身、黑暗 | — | 兩名出身懸殊的兒時玩伴各自面對怪物威脅，摸索成為英雄與實踐正義的方式。 [來源](https://www.tms-e.co.jp/alltitles/2010s/660101.html) |
+| 龍之牙醫 `bgm-191056` | 劇情、龍、神話、守護、職人、壯闊、哲思 | 冒險、旅途、夢幻 | 兩國交戰之際，負責守護神龍牙齒的新人牙醫遇上敵國少年兵。 [來源](https://buemon.com/works/ryu/) |
+| 同人WORK `bgm-3090` | 喜劇、日常、創作、夥伴、夢想、幽默 | 校園、職人 | 參加同人誌展售會的學生受同學與人氣作者影響，和夥伴展開創作。 [來源](https://www.b-ch.com/titles/1243/) |
+| 宇宙巡警露露子 `bgm-168204` | 科幻、動作、太空、家人、警察、守護、荒誕 | 趣事、夥伴 | 為了救父親而成為宇宙巡警的少女，還得兼顧戀愛與課業。 [來源](https://www.b-ch.com/titles/5158/) |
+| 男女之間存在純友情嗎？（不，不存在！） `bgm-395493` | 校園、青春、初戀、夢想 | 邂逅 | 園藝社的兩名摯友懷抱共同夢想，初戀對象再現讓友誼面臨考驗。 [來源](https://license.kadokawa.co.jp/anime/2025spring/entry-23601.html) |
+| 轟炸超人 `bgm-10401` | 冒險、科幻、交鋒、守護、熱血 | 溫暖 | 來自外星的自警團對抗專偷世上獨一無二物品的竊盜團。 [來源](https://www.adkem.jp/works02/%E3%83%9C%E3%83%B3%E3%83%90%E3%83%BC%E3%83%9E%E3%83%B3%E3%82%B8%E3%82%A7%E3%83%83%E3%82%BF%E3%83%BC%E3%82%BA/) |
+| 緋色的欠片 `bgm-29072` | 奇幻、守護、夥伴、任務、祕密、神祕 | 劇情、魔法 | 移居外婆家後，少女獲知自己必須與守護者共同守住封印。 [來源](https://www.bnfw.co.jp/eye/works/765/) |
+| 最強陰陽師的異世界轉生記 `bgm-366507` | 轉生、妖怪、緊張、機智 | 輕快 | 陰陽師施術轉生後，帶著前世的教訓與妖怪夥伴走上另一段人生。 [來源](https://www.b-ch.com/titles/7971/) |
+| 守護天使莉莉佳 `bgm-81012` | 變身、守護、任務、熱血 | — | 小學生靠護士帽變身，為保護另一個地球而尋找綠色疫苗。 [來源](https://tv.apple.com/jp/show/%E3%83%8A%E3%83%BC%E3%82%B9%E3%82%A8%E3%83%B3%E3%82%B7%E3%82%A7%E3%83%AB%E3%82%8A%E3%82%8A%E3%81%8Bsos/umc.cmc.5lc15qf9tifr9oieg7ekto5dw?l=en) |
+| 便·當 `bgm-19540` | 喜劇、競技、夥伴、荒誕 | — | 高中生和同學投入超市的半價便當爭奪戰，日常採買成了誇張對決。 [來源](https://www.b-ch.com/titles/3107/) |
+| 黃金拼圖 `bgm-57978` | 校園、喜劇、青春、輕快 | — | 曾赴英國寄宿的日本學生和英國女孩在校園中展開跨文化的友誼。 [來源](https://www.bs11.jp/anime/kiniro/) |
+| 再見龍生，你好人生 `bgm-484981` | 龍、轉生、家人、邂逅、溫暖 | 旅途 | 古龍轉生成邊境村民，在家人陪伴下展開新生活並遇見蛇身少女。 [來源](https://dragonlife-anime.com/introduction/story01.html) |
+| 動物朋友 `bgm-176478` | 夥伴、變身、輕快、溫暖 | 夢幻 | 迷路的訪客踏上歸途，園裡變成人形的動物也加入冒險。 [來源](https://www.b-ch.com/titles/5488/) |
+| 少年陰陽師 `bgm-4374` | 歷史、妖怪、修練、成長、熱血 | 怪談 | 平安時代的見習陰陽師與白色妖物結伴，學習降伏危害京城的妖怪。 [來源](https://www.b-ch.com/titles/3393/) |
+| 海岬的迷途之家 `bgm-318542` | 家庭、生活、邂逅、溫暖、療癒 | 怪談、靈異 | 無血緣的家人在岩手傳說中的海岬古宅同住，重新找到歸屬感。 [來源](https://online.aniplex.co.jp/itemgMtIwYgx.html) |
+| 宇宙警探elDLIVE `bgm-171363` | 警察、太空、任務 | — | 中學生與共生體搭檔，加入宇宙警察維護星際秩序。 [來源](https://eldlive.tv/story_summary.html) |
+| 小女神花鈴 `bgm-25341` | 戀愛、邂逅、祕密 | — | 花鈴邂逅和音後逐漸動心，戒指隱藏神力的祕密。 [來源](https://www.satelight.co.jp/works/%E3%81%8B%E3%81%BF%E3%81%A1%E3%82%83%E3%81%BE%E3%81%8B%E3%82%8A%E3%82%93/) |
+| 關於完全聽不懂老公在說甚麼的事 `bgm-105426` | 喜劇、戀愛、幽默、甜蜜 | — | 上班族和宅迷丈夫在婚後生活中磨合彼此的興趣。 [來源](https://www.b-ch.com/titles/4341/) |
+| 星之卡比 `bgm-30182` | 奇幻、動作、交鋒、守護、變身 | 成長、溫暖 | 星之戰士吸入對手、複製其能力應戰，突出戰鬥中的變化。 [來源](https://hicbc.com/cc/kodomo/history/) |
+| 竪笛與雙肩書包 `bgm-23386` | 日常、生活 | — | 小學生弟弟和高中生姊姊的外貌反差帶來日常誤會。 [來源](https://www.b-ch.com/titles/3183/) |
+| 幕末義人傳 浪漫 `bgm-53889` | 動作、正義、陰謀、機智 | 劇情、沉重 | 幕末義賊與同伴設法為弱者取回被奪走的東西，牽涉權勢鬥爭。 [來源](https://www.tms-e.co.jp/alltitles/2010s/675101.html) |
+| 連我小鎮 `bgm-69253` | 喜劇、日常、生活、趣事 | 成長 | 小鎮居民的性格差異帶出日常笑料與友情。 [來源](https://www.tv-tokyo.co.jp/anime/line-town/sp/story/index.html) |
+| 魔王大人、RETRY！ `bgm-260407` | 遊戲、夥伴、旅途 | 權力 | 營運者以遊戲魔王的身分來到異界，結伴面對沿途騷動。 [來源](https://www.hakuhodody-map.jp/lineup/animation/map-3034) |
+| 藥師寺涼子怪奇事件簿 `bgm-907` | 怪談、警察、夥伴、神祕 | — | 警視與直屬部下搭檔調查科學難以解釋的案件。 [來源](https://www.bs11.jp/anime/post-2/) |
+| COP CRAFT `bgm-270422` | 奇幻、異世界、警察、追查 | — | 異界之門連接兩個世界，刑警和騎士在移民都市聯手查案。 [來源](https://copcraft.tv/story/) |
+| 無能力者娜娜 `bgm-302418` | 校園、超能力 | — | 孤島學園聚集擁有特殊能力的學生，轉學生帶來謎團。 [來源](https://munounanana.com/story/) |
+| 思念的碎片 `bgm-174765` | 運動、夢想、回憶 | — | 與父親同住的少女追逐花式滑冰夢想，時光膠囊牽起往事。 [來源](https://www.shortpiece.com/archive/2016/7fth-a.php) |
+| 愛吃拉麵的小泉同學 `bgm-212146` | 料理 | 職人 | 轉學生四處品嚐拉麵，重點是尋味，沒有把她視為製麵職人。 [來源](https://www.bs11.jp/anime/ramen-daisuki-koizumisan/) |
+| 舞-HiME `bgm-1027` | 校園、家人、守護、緊張 | — | 姊弟進入風華學園，少女們因牽掛重要之人而能操縱異形生物。 [來源](https://www.sunrise-world.net/titles/titles.php?id=166) |
+| 八犬傳-東方八犬異聞- `bgm-54438` | 邂逅、交鋒、生存 | — | 八顆明珠引領持有者相遇，為他人或為自身生存而戰。 [來源](https://www.bnfw.co.jp/eye/works/1353/) |
+| 逃走中 GREAT MISSION `bgm-413786` | 科幻、競技、科技、緊張 | — | 月球居民參加計時逃亡競賽，要避開追捕他們的人造獵人。 [來源](https://www.b-ch.com/titles/8070/) |
+| 天才王子的赤字國家重生術 `bgm-326868` | 喜劇、工作、夥伴、機智、幽默 | 冒險、旅途、夢幻 | 王子在輔佐官協助下經營困窘小國，原本的盤算卻屢屢落空。 [來源](https://www.bs4.jp/tensaiouji/) |
+| Slow Loop `bgm-323626` | 人與自然、邂逅 | — | 海邊因飛蠅釣相識的兩人，因父母再婚成為姊妹。 [來源](https://slowlooptv.com/intro.html) |
+| 武裝少女Machiavellism `bgm-185562` | 校園、權力 | — | 轉學生面對校內武裝學生主導的制度與決鬥挑戰。 [來源](https://license.kadokawa.co.jp/anime/2017spring/entry-763.html) |
+| 哥布林殺手 `bgm-238006` | 冒險、任務、夥伴、緊張、黑暗 | 熱血 | 專接討伐委託的冒險者遇見陷入險境的新手神官。 [來源](https://www.bs11.jp/anime/goblinslayer/) |
+| 玻璃艦隊 `bgm-1920` | 動作、太空、權力、交鋒、壯闊、緊張 | 探索、哲思 | 銀河貴族艦隊爭奪統治權，戰艦與革命勢力捲入其中。 [來源](https://www.gonzo.co.jp/archives/garakan/story.html) |
+| 我家三姐妹 `bgm-20040` | 家庭、喜劇、趣事、溫暖 | — | 以母親觀察三個女兒性格各異的成長趣事為主。 [來源](https://animestore.docomo.ne.jp/animestore/ci_pc?workId=26213) |
+| BLUE THERMAL `bgm-347782` | 校園、青春、夥伴、細膩 | 熱血 | 大學新生意外加入航空社，與隊友在滑翔運動中成長。 [來源](https://www.telecom-anime.com/?works=%E6%98%A0%E7%94%BB%E3%80%8E%E3%83%96%E3%83%AB%E3%83%BC%E3%82%B5%E3%83%BC%E3%83%9E%E3%83%AB%E3%80%8F) |
+| 至高指令 `bgm-149959` | 祕密、危機、緊張 | 熱血 | 願望化為異能，背負過去祕密的少年因轉學生到來陷入危機。 [來源](https://future-diary.tv/bo/info/) |
+| 羅密歐的藍天 `bgm-10395` | 歷史、時代、工作、家人、感傷 | — | 十九世紀少年為家計離鄉，在米蘭掃煙囪並結交摯友。 [來源](https://www.b-ch.com/titles/2470/) |
+| 兔子瑪修 `bgm-239853` | 喜劇、友情、趣事、輕快 | 人與自然、療癒 | 愛操心的兔子和青蛙、倉鼠在森林裡過著笑料不斷的日子。 [來源](https://www.bs11.jp/anime/tsuno-usagi/) |
+| 喬望尼之島 `bgm-83295` | 歷史、友情、家人、時代、感傷 | — | 戰後島嶼易手，兄弟倆與不同國家的孩子逐漸交心。 [來源](https://www.production-ig.co.jp/works/giovanni/) |
+| 愛殺寶貝 `bgm-20799` | 日常、校園、殺手、荒誕 | 輕快 | 普通女學生總纏著身為殺手的同學，危險日常成了笑料。 [來源](https://www.tbs.co.jp/anime/kmb/story/story.html) |
+| 暗夜起源 `bgm-11209` | 科幻、懸疑、家人、祕密、生存、緊張、黑暗 | 奇幻、動作、交鋒、熱血 | 超能力兄弟自幼被隔離，在逃離研究所後試圖回歸日常。 [來源](https://www.gaga.co.jp/intls/night-head-genesis-2/) |
+| 相撲力士松太郎 `bgm-97945` | 成長 | — | 以性情豪放的松太郎踏入相撲界後的力士生涯為主線。 [來源](https://animestore.docomo.ne.jp/animestore/CQ/notice-475-20140310000) |
+| 絕命制裁X `bgm-112305` | 祕密、選擇、任務、黑暗 | 復仇 | 高中生隸屬私下制裁罪犯的組織，任務伴隨抉擇與代價。 [來源](https://triagex-anime.jp/about/index.html) |
+| 你還是不懂群馬 `bgm-237046` | 友情、生活、荒誕 | 旅途、輕快 | 搬到群馬的主角受到摯友警告，從地方文化差異製造笑料。 [來源](https://animestore.docomo.ne.jp/animestore/ci_pc?workId=28531) |
+| 超巡！超條前輩 `bgm-593565` | 警察、夥伴、追查 | — | 擅長讀心的前輩與柔道高手新人組成警察搭檔調查犯罪。 [來源](https://chojun-anime.com/) |
+| 雙面騎士 `bgm-2083` | 懸疑、追查、家人、陰謀、神祕 | — | 十八世紀法國青年追查姊姊死因，牽動歐洲各方勢力。 [來源](https://www.production-ig.co.jp/works/chevalier/) |
+| 世界末日柴犬為伴 `bgm-386628` | 喜劇、末日、夥伴、哲思、幽默 | 溫柔 | 文明消逝後，女高中生一邊旅行一邊和愛談哲理的柴犬鬥嘴。 [來源](https://license.kadokawa.co.jp/anime/2022summer/entry-10169.html) |
+| 其實我是 `bgm-123539` | 校園、暗戀、青春 | 邂逅 | 藏不住事情的高中生發現自己喜歡的同學有不可告人的身分。 [來源](https://www.asmik-ace.co.jp/works/lineup/2120/) |
+| 鋼殼都市雷吉歐斯 `bgm-1455` | 校園、夥伴、守護、祕密 | — | 少年被編入守護移動學園都市的小隊，身世與城市各有祕密。 [來源](https://animestore.docomo.ne.jp/animestore/ci_pc?workId=10069) |
+| 我的妹妹哪有這麼可愛！ `bgm-5436` | 日常、祕密、遊戲 | 邂逅 | 哥哥發現妹妹珍藏的興趣，兩人疏離的關係出現轉機。 [來源](https://www.b-ch.com/titles/2809/) |
+| 魔人偵探腦嚙涅羅 `bgm-13143` | 奇幻、解謎、夥伴、神祕 | — | 魔人讓女高中生扮演偵探，兩人在現世尋找能供他食用的謎。 [來源](https://www.b-ch.com/titles/6173/) |
+| 海豹寶寶 `bgm-1530` | 家庭、邂逅 | — | 小學生救起海邊的小海豹，家中豆腐店也多了一位新成員。 [來源](https://www.tms-e.co.jp/alltitles/2000s/643101.html) |
+| 不可思議貓森林 `bgm-112660` | 奇幻、冒險、夥伴、危機、夢幻、神祕 | 日常、生活、療癒、溫柔 | 貓咪打開封印之箱，甦醒的植物女王用歌聲影響居民。 [來源](https://animestore.docomo.ne.jp/animestore/ci_pc?partId=10411001&workId=10411) |
+| 絲緞女孩對談 `bgm-226816` | 喜劇、邂逅、趣事、幽默 | 生活、友情 | 兩位女同事到併桌咖啡廳尋找對象，遇上形形色色的男性。 [來源](https://strawberry-meets.com/archives/2187) |
+| Arve Rezzle 機器化的妖精們 `bgm-29649` | 懸疑、家人、追查、緊張 | 哲思 | 漫畫版介紹記載，哥哥前往事故中心，想找回妹妹的意識。 [來源](https://bookwalker.jp/dea5392267-07b0-4689-8d67-db553298c4a3/) |
+| 足球騎士 `bgm-26229` | 劇情、家人、夢想、成長 | — | 兄弟對足球各有期許，弟弟嚮往成為能接下哥哥傳球的前鋒。 [來源](https://www.shin-ei-animation.jp/50th/works/102.html) |
+| 賢治之春 `bgm-3697` | 家人、創作、工作、感傷 | — | 宮澤賢治在家庭、教職與詩歌童話創作間尋找志向。 [來源](https://www.bnfw.co.jp/eye/works/1331/) |
+| 妖精芙羅倫絲 `bgm-307259` | 音樂、戀愛、邂逅 | — | 音樂學院學生邂逅花精靈，兩人在充滿音樂的花之國相戀。 [來源](https://animestore.docomo.ne.jp/animestore/ci_pc?partId=25556001&workId=25556) |
+| 時間支配者 `bgm-165805` | 夥伴、祕密、緊張 | — | 能操作時間的搭檔與吞噬人類時間的惡魔交戰。 [來源](https://www.chronosruler.jp/story/) |
+| 頂點!!!!!!!!!!!!!!! `bgm-364845` | 喜劇、競技、夥伴、夢想、幽默 | — | 五組高中女生以三人搭檔挑戰喜劇大賽的晉級考驗。 [來源](https://www.bs4.jp/teppen-anime/) |
+| 凹凸魔女的親子日常 `bgm-400551` | 奇幻、日常、魔法、成長 | — | 魔女撫養人類女兒，母女外貌與身分的反差帶來笑料。 [來源](https://dekoboko-majo-anime.jp/) |
+| 一騎當千 `bgm-3909` | 校園、權力、夥伴 | — | 七所高中爭奪霸權，鬥士各自背負三國人物的宿命。 [來源](https://www.b-ch.com/titles/435/) |
+| 猜謎王 `bgm-203010` | 校園、競技、夥伴、青春、成長、機智 | 冒險、遊戲、交鋒 | 讀書愛好者透過新生搶答賽，走進校內競技問答社團。 [來源](https://www.tms-e.co.jp/alltitles/2010s/735101.html) |
+| 我的推是壞人大小姐。 `bgm-410928` | 戀愛、喜劇、轉生、遊戲、暗戀、幽默 | 冒險、初戀 | 上班族轉生成戀愛遊戲的主角，一心追求反派千金。 [來源](https://www.asmik-ace.co.jp/works/lineup/17313/) |
+| 踢向明天 `bgm-56993` | 友情、夢想 | — | 少年和摯友前往足球盛行的城市，逐漸確立自己追球的志向。 [來源](https://ashipro.jp/works/143/) |
+| 疾風無敵銀堡壘 `bgm-37273` | 運動、競技、夥伴、勵志 | — | 機器人參加多種運動聯賽，球隊面對崇尚暴力的比賽風氣。 [來源](https://www.sunrise-world.net/titles/titles.php?id=78) |
+| 惡童當街 `bgm-6437` | 劇情、守護、生存、黑暗 | — | 兩名相依為命的少年在黑道介入都市改建後努力生存。 [來源](https://www.asmik-ace.co.jp/works/lineup/2181/) |
+| 記憶女神的女兒們 `bgm-1257` | 動作、追查、祕密 | — | 不死的女主角捲入接連發生的離奇案件與非法研究。 [來源](https://www.b-ch.com/titles/2417/) |
+| 搞笑漫畫日和 `bgm-2461` | 荒誕 | — | 歷史人物與虛構角色輪流搭檔演出荒誕短篇。 [來源](https://www.bnfw.co.jp/eye/works/1264/) |
+| 河童之夏 `bgm-755` | 家庭、劇情、妖怪、友情、家人、人與自然、溫暖、感傷 | 怪談、靈異、神祕 | 小學生和河童的友誼牽動家人，也呈現人與自然的相處。 [來源](https://www.shochiku.co.jp/cinema/database/04664/) |
+| GLEIPNIR 格萊普尼爾 `bgm-276705` | 懸疑、變身、夥伴、祕密、緊張、黑暗 | 熱血 | 能變身布偶的少年遇見神祕少女，一同捲入生存爭奪。 [來源](https://www.bs11.jp/anime/gleipnir/) |
+| 推理要在晚餐後 `bgm-525642` | 喜劇、警察、解謎、夥伴、幽默、機智 | 懸疑、職人、緊張 | 新人刑警向毒舌管家請教案情，兩人一搭一唱拆解謎題。 [來源](https://nazod-anime.com/) |
+| 付喪神出租中！ `bgm-228382` | 歷史、妖怪、家人、工作、解謎、溫暖 | 旅途 | 江戶租借店的姊弟借助器物之靈蒐集的消息化解街坊難題。 [來源](https://www.tms-e.co.jp/alltitles/2010s/751101.html) |
+| 再見了，橡果兄弟！ `bgm-340678` | 冒險、青春、夥伴、探索、感傷 | — | 三名少年為洗清山火嫌疑尋找失落的無人機，展開暑假冒險。 [來源](https://license.kadokawa.co.jp/anime/2022winter/entry-7731.html) |
+| 極致軟弱千金小姐，不小心答應了精明未婚夫的賭局 `bgm-596771` | 奇幻、轉生、異世界、遊戲、婚約、選擇 | 邂逅、初戀 | 轉生成遊戲配角的研究生為躲避放逐結局提出退婚，卻接下賭約。 [來源](https://kadokawa-animation.jp/lineup/yowaki-max-anime) |
+| 幸運超人 `bgm-114807` | 動作、變身、交鋒 | — | 倒楣少年遇上宇宙人，自此能變成靠好運迎戰敵人的英雄。 [來源](https://www.b-ch.com/titles/8778/) |
+| 平凡上班族到異世界當上了四天王的故事 `bgm-504591` | 職場、喜劇、工作、任務、夥伴、機智 | 冒險、職人 | 平凡上班族獲魔王軍延攬，靠職場經驗處理異世界的任務。 [來源](https://salaryman-big4.com/story/62/) |
+| 厄夜怪客 `bgm-2216` | 恐怖、任務、守護、靈異、緊張 | 熱血 | 英國特務組織派出吸血鬼對付威脅國家的異類。 [來源](https://www.gonzo.co.jp/works/hellsing/index.html) |
+| PSYREN ～決戰遊戲～ `bgm-614640` | 懸疑、追查、祕密、緊張 | 熱血 | 高中生為尋人調查連續失蹤事件，接觸祕密組織並進入致命遊戲。 [來源](https://psyren-anime.com/) |
+| 老鼠物語 -喬治和傑拉爾德的冒險- `bgm-68968` | 冒險、夥伴 | — | 性格迥異的兩名小老鼠都是接班人選，一起踏上冒險之旅。 [來源](https://madhouse.co.jp/works/movie_nezumi-monogatari/) |
+| 一年級大個子二年級小個子 `bgm-85422` | 劇情、探索、溫柔 | 輕快 | 膽小的一年級男孩為幫助自己的學姊鼓起勇氣出發尋花。 [來源](https://animestore.docomo.ne.jp/animestore/ci_pc?workId=22011) |
+| 小浣熊 卡爾卡爾團 `bgm-528088` | 喜劇、職場、工作、任務、夥伴、趣事、幽默、輕快 | 日常、生活、人與自然、療癒、溫柔 | 以征服世界為目標的組織採企業分工，成員每天忙著執行指令。 [來源](https://www.nippon-animation.co.jp/work/17745/) |
+
+### 短介勘誤及釐清
+
+| 作品 | 繁中短介 | 依據 |
+| --- | --- | --- |
+| 星方天使 | 少女接掌家族事業，帶領私人警備隊護航運輸船、對抗宇宙海盜。 | [來源](https://www.sunrise-inc.co.jp/work/detail.php?cid=93) |
+| 藍海少女 | 從東京搬到伊豆的女孩，在高中同學邀請下開始學潛水。 | [來源](https://www.b-ch.com/titles/5278/) |
+| 無盡連鎖 | 剛考完大學的青年登入遊戲，每位玩家都有獨特的進化路線。 | [來源](https://dendro-anime.jp/) |
+| 猛鬼校園 | 聖徒會的三名高中生忙著替校園裡的幽靈排解難題。 | [來源](https://www.b-ch.com/titles/1530/) |
+| 異世界迷宮黑心企業 | 剛實現財務自由的青年來到異世界，卻被迫在迷宮裡挖礦。 | [來源](https://license.kadokawa.co.jp/anime/2021summer/entry-3849.html) |
+| 魔法少女貓 | 略懂魔法的小貓，總想為最喜歡的主人做點什麼。 | [來源](https://www.b-ch.com/titles/159/) |
+| 神統記 | 為守護村子與亞人交戰的少年，忽然想起陌生世界的知識。 | [來源](https://www.bs11.jp/anime/teogonia/) |
+| 虛擬入口 | 能讀取物品記憶的警察，在研究所的爆炸現場看見異象。 | [來源](https://www.shochiku.co.jp/cinema/lineup/ingress-the-animation/) |
+| 戰國無雙 | 真田兄弟約好並肩作戰，一同踏進戰國亂世的沙場。 | [來源](https://www.b-ch.com/titles/4436/) |
+| 鋼鐵新娘 | 念著兒時婚約的高中生，突然被一具人形機器人逼婚。 | [來源](https://animestore.docomo.ne.jp/animestore/ci_pc?workId=10006) |
+| 遙遠時空中 八葉抄 | 女高中生被召喚到異界的京城，受託以龍神神子的身分守護這座城。 | [來源](https://www.b-ch.com/titles/288/) |
+| 鋼鐵俠 | 東尼為建造新能源設施來到日本，發表的新型裝甲卻突然失控。 | [來源](https://tv.apple.com/jp/show/%E3%82%A2%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%9E%E3%83%B3/umc.cmc.728qu3c81jt0r98g3ugtjgw3t) |
+| 歌塑世界 -Songs Connection- | 轉學生在天翔學園結識同伴，逐漸感受到歌唱的樂趣。 | [來源](https://www.actors-anime.jp/intro.html) |
+| 神奇的太空旅行 | 少女與愛犬離開自己的星球，要去送冰淇淋給太陽。 | [來源](https://www.crownrecord.co.jp/s/c01/artist/iruka/discography) |
+| 魔法學園MA | 魔法學園的少年在補考時召喚出魔力驚人的少女。 | [來源](https://animestore.docomo.ne.jp/animestore/ci_pc?workId=10095) |
+| 百日紅 | 浮世繪師阿榮在江戶與父親葛飾北齋一同作畫。 | [來源](https://www.bnfw.co.jp/eye/works/896/) |
+| 天使與龍的輪舞 | 無法使用瑪那的皇女被送往離島，駕駛機體迎戰巨龍。 | [來源](https://www.sunrise-inc.co.jp/work/detail.php?cid=362) |
+| 後空翻少年!! | 國中最後一個夏天迷上男子韻律體操的少年，升上高中後加入校隊。 | [來源](https://bakuten-pr.com/introduction/) |
+| 星界死者之書 | 飛行員候補生追查威脅人類的變異生物與神祕遺物。 | [來源](https://www.tv-tokyo.co.jp/contents/kissdum/episodes/episodes1/) |
+| 旅程 古代阿拉伯半島的奇跡與戰爭物語 | 受陶工收養的青年拿起劍，與城裡的人一起守護麥加。 | [來源](https://www.asmik-ace.co.jp/works/lineup/17415/) |
+| 冷然之天秤 | 少女在弟弟捲入事件後，看得見書中寄宿的情念。 | [來源](https://www.b-ch.com/titles/5983/) |
+| 羈絆者 | 原本分屬不同朋友圈的同班同學，因實驗而共享痛覺。 | [來源](https://www.st-trigger.co.jp/works/kiznaiver/) |
+| 時空冒險記 | 公主回到過去，與機器人夥伴阻止超級電腦控制城市。 | [來源](https://www.imagi.hk/eng/library.html) |
+| 急救超人兵團 | 學生接下商品試用工作，卻得穿上強化服對抗宇宙罪犯。 | [來源](https://www.b-ch.com/titles/3569/001) |
+| 砂和尚 | 沙漠中的萬事屋為了報酬接下各種危險差事。 | [來源](https://www.gonzo.co.jp/works/sunabozu/) |
+| 疾走王子 | 高中生攜手重振接力社團，在城市街道上團隊競速。 | [來源](https://www.kadokawa.co.jp/product/video2529/) |
+| 藍色潮痕 | 潛艦來襲之際，一對失散的雙胞胎兄弟重逢。 | [來源](https://www.bnfw.co.jp/eye/works/1387/) |
+| 京都寺町三條商店街的福爾摩斯 | 在京都古董店打工的女高中生與推理高手一起解開顧客的疑問。 | [來源](https://www.tv-tokyo.co.jp/anime/kyoto-holmes/story/) |
+| 七虹香電擊大作戰 | 祕密組織的特務七虹香與人造少女搭檔執行危險任務。 | [來源](https://ebookjapan.yahoo.co.jp/books/112649/A000030552/) |
+| 小妖怪 | 男孩被貓妖纏上，還得跟牠一起製作妖怪圖鑑。 | [來源](https://fanworks.co.jp/project/obakezukan/) |
+| cocoon ～來自夏日的少女～ | 南方島嶼上的女學生在戰火中被派往坑道醫院照顧傷兵。 | [來源](https://nhk-groupmall.jp/blogs/read/cocoon-anime-info) |
+| 同人WORK | 在同人誌展售會受到衝擊的女孩，決定自己動手創作。 | [來源](https://www.b-ch.com/titles/1243/) |
+| 轟炸超人 | 星球自警團出動，阻止竊盜團偷走世上獨一無二的寶物。 | [來源](https://www.adkem.jp/works02/%E3%83%9C%E3%83%B3%E3%83%90%E3%83%BC%E3%83%9E%E3%83%B3%E3%82%B8%E3%82%A7%E3%83%83%E3%82%BF%E3%83%BC%E3%82%BA/) |
+| 幕末義人傳 浪漫 | 幕末京都的俠盜帶著夥伴，替百姓取回遭權貴奪走的東西。 | [來源](https://www.tms-e.co.jp/alltitles/2010s/675101.html) |
+| 魔王大人、RETRY！ | 遊戲管理員登入魔王角色，意外連人一起來到異世界。 | [來源](https://www.hakuhodody-map.jp/lineup/animation/map-3034) |
+| 八犬傳-東方八犬異聞- | 八顆傳說中的明珠，牽起一群為了生存而戰的人。 | [來源](https://www.bnfw.co.jp/eye/works/1353/) |
+| 兔子瑪修 | 愛操心的兔子與青蛙、倉鼠在奇妙森林裡一起過日子。 | [來源](https://www.bs11.jp/anime/tsuno-usagi/) |
+| 暗夜起源 | 自幼被隔離的超能力兄弟逃出研究所，渴望過平凡的生活。 | [來源](https://www.gaga.co.jp/intls/night-head-genesis-2/) |
+| 不可思議貓森林 | 不聽勸的貓打開封印之箱，喚醒沉睡已久的植物女王。 | [來源](https://animestore.docomo.ne.jp/animestore/ci_pc?partId=10411001&workId=10411) |
+| 絲緞女孩對談 | 兩位女同事到併桌咖啡廳尋找理想對象，總遇到出乎意料的客人。 | [來源](https://strawberry-meets.com/archives/2187) |
+| 踢向明天 | 少年和好友來到足球風氣盛行的城市，逐漸找到球場上的目標。 | [來源](https://ashipro.jp/works/143/) |
+| 惡童當街 | 兩名少年在寶町相依為命，黑道介入的改建計畫打亂了生活。 | [來源](https://www.asmik-ace.co.jp/works/lineup/2181/) |
+| 再見了，橡果兄弟！ | 被懷疑引發山火的三名少年，為了找到證據踏上尋找無人機的旅途。 | [來源](https://license.kadokawa.co.jp/anime/2022winter/entry-7731.html) |
+| 極致軟弱千金小姐，不小心答應了精明未婚夫的賭局 | 轉生成遊戲反派配角的千金提出退婚，未婚夫卻邀她打賭。 | [來源](https://kadokawa-animation.jp/lineup/yowaki-max-anime) |

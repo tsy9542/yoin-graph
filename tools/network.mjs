@@ -9,7 +9,7 @@ const matrix=n=>Array.from({length:n},()=>new Float64Array(n))
 
 // TF-IDF over title-independent descriptors. Use character pairs to avoid a
 // language-specific tokenizer. Only features in >=2 works affect the latent space.
-export function embed(works,dimensions=20) {
+export function embed(works,dimensions=20,projection=null) {
   const df=new Map()
   const docs=works.map(w=>{
     const words=new Map(tags(w).map(t=>['#'+t,2]))
@@ -45,21 +45,36 @@ export function embed(works,dimensions=20) {
       return sum
     })
   }
+  // An extension row contains only tags, all with the same term frequency.
+  // Trace the last projection of each fitted axis through deflation. The
+  // common per-row scale cancels when the final vector is normalized.
+  const features=projection?vocab.flatMap((key,j)=>key.startsWith('#')?
+    [{tag:key.slice(1),j,idf:1+Math.log((1+works.length)/(1+df.get(key))),axes:[]}]:[]):[]
   const basis=[], coords=works.map(()=>[])
   for(let k=0;k<Math.min(works.length,dimensions);k++){
     let v=unit(X.map((_,i)=>Math.sin((i+1)*(k+1)*1.23)+.07))
+    let scale, removed
     for(let it=0;it<90;it++){
       let z=project(v)
+      if(projection)removed=[]
       for(const b of basis){
         const overlap=dot(z,b)
         z=z.map((a,i)=>a-overlap*b[i])
+        if(projection)removed.push(overlap)
       }
-      const next=unit(z), converged=Math.abs(dot(next,v))>1-1e-10
+      scale=Math.hypot(...z)||1
+      const next=z.map(x=>x/scale), converged=Math.abs(dot(next,v))>1-1e-10
       v=next
       if(converged) break
     }
+    // project(v) below overwrites tmp, so retain the last Xᵀv first.
+    for(const f of features)f.axes.push((tmp[f.j]-dot(f.axes,removed))/scale)
     const lambda=dot(v,project(v))
     if(lambda<=1e-9)break
+    for(const f of features){
+      const weights=projection[f.tag]??=[]
+      weights.push(Math.round(f.axes[k]*f.idf*Math.sqrt(lambda)*1e10))
+    }
     basis.push(v)
     v.forEach((x,i)=>coords[i].push(x*Math.sqrt(lambda)))
   }
@@ -133,7 +148,7 @@ export function betweenness(adjacency) {
   }
   return central.map(x=>x/((n-1)*(n-2)))
 }
-export function build(works) {
+export function build(works,projection=null) {
   const A=matrix(works.length)
   // Preserve curated neighborhoods. New entries connect to two reviewed
   // anchors and three peers from the same theme. Year only breaks ties.
@@ -165,7 +180,7 @@ export function build(works) {
     row.forEach((w,i)=>{if(w)a.push(i)})
     return a
   })
-  const groups=louvain(A), central=betweenness(adj), vectors=embed(works)
+  const groups=louvain(A), central=betweenness(adj), vectors=embed(works,20,projection)
   const communities=[...new Set(groups)].map(g=>{
     const ids=groups.flatMap((x,i)=>x===g?[i]:[])
     const counts=new Map()
@@ -178,18 +193,50 @@ export function build(works) {
     neighbors:adj[i].map(j=>[j,A[i][j]]),vec:vectors[i]}))
   return {modularity:+modularity(A,groups).toFixed(6),edges:adj.flat().length/2,communities,nodes}
 }
+// This pure function runs in both the exporter and the generated module.
+// Only verified rows may use it. Raw vectors cover core text, unknown tags
+// and any rounding discrepancy, including values near a half-unit boundary.
+function fromTags(work,weights,width,check=false){
+  const sum=new Array(width).fill(0)
+  for(const field of [work.genre,work.story,work.mood])for(const tag of field){
+    const axis=weights[tag]
+    if(!axis)return null
+    for(let j=0;j<width;j++)sum[j]+=axis[j]
+  }
+  let norm=0
+  for(const x of sum)norm+=x*x
+  if(!norm)return null
+  const factor=1e6/Math.sqrt(norm)
+  for(let j=0;j<width;j++){
+    const x=sum[j]*factor, q=Math.round(x)
+    if(check&&Math.abs(x-q)>.49999)return null
+    sum[j]=q===0?0:q/1e6
+  }
+  return sum
+}
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
-  const graph=build(catalog)
+  const projection=Object.create(null)
+  const graph=build(catalog,projection)
+  let derived=0
   // Deduplicate vectors for equal descriptors. Export aligned, bounded modules.
-  // The catalog supplies the ordered IDs and the exact six-decimal weight
-  // for each selected edge. Only endpoint indices need to travel with the graph.
-  const ids=new Map(), vectors=[]
+  // Store an edge as endpoint + nodeCount * weightIndex. Start with the
+  // most common weight so identical neighbors retain their small indices.
+  const ids=new Map(), vectors=[], weightIds=new Map([[1,0]])
+  function encodeEdge([j,weight]){
+    if(!weightIds.has(weight))weightIds.set(weight,weightIds.size)
+    return j+graph.nodes.length*weightIds.get(weight)
+  }
   const rows=graph.nodes.map(({group,central,neighbors,vec},i)=>{
     const key=vec.join(',')
-    if(!ids.has(key)){ids.set(key,vectors.length);vectors.push(vec.map(x=>Math.round(x*1e6)))}
+    if(!ids.has(key)){
+      const work=catalog[i]
+      const approx=work.year&&vectors.length?fromTags(work,projection,vec.length,true):null
+      if(approx&&approx.every((v,j)=>v===vec[j]))ids.set(key,~derived++)
+      else {ids.set(key,vectors.length);vectors.push(vec.map(x=>Math.round(x*1e6)))}
+    }
     // Store each edge at its higher endpoint. Restoring rows in order puts
     // every reverse edge after the lower neighbors, preserving path tie breaks.
-    const lower=neighbors.filter(([j])=>j<i).map(([j])=>j)
+    const lower=neighbors.filter(([j])=>j<i).map(encodeEdge)
     return [group,Math.round(central*1e7),ids.get(key),...lower]
   })
   // The published coordinates already have six decimals. Store exactly three
@@ -213,13 +260,17 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   for(let i=0;i<rows.length;i+=850){
     const name='graph'+String.fromCharCode(97+parts.length)
     parts.push(name)
-    await write(name,'export const '+name+'='+JSON.stringify(JSON.stringify(rows.slice(i,i+850))))
+    // Base 36 fits the signed row values without a binary schema or bit limits.
+    const text=rows.slice(i,i+850).map(row=>row.map(n=>n.toString(36)).join('.')).join(';')
+    await write(name,'export const '+name+'='+JSON.stringify(text))
   }
   await write('network',[
-    ...parts.map(name=>"import {"+name+"} from './"+name+".js?v=67'"),
+    ...parts.map(name=>"import {"+name+"} from './"+name+".js?v=68'"),
     // The graph already rounds vectors to six decimals and centrality to seven.
-    "import {catalog} from './catalog.js?v=67'",
-    "import {compare} from './engine.js?v=67'",
+    "import {catalog} from './catalog.js?v=68'",
+    '// Each edge encodes its lower endpoint and an index into the exact weight table.',
+    '// Negative keys reference verified tag-only vectors. Other keys use packed coordinates.',
+    fromTags.toString(),
     `// Three byte planes, most significant first. Sign-extend the high byte.
 function decode(text,width){
   const bytes=atob(text), count=bytes.length/3, vectors=[]
@@ -235,24 +286,29 @@ function decode(text,width){
   }
   return vectors
 }
-function unpack(parts,vectors){
-  const nodes=[]
+function unpack(parts,vectors,weights,edgeWeights){
+  const nodes=[], derived=[]
   for(const text of parts){
-    for(const row of JSON.parse(text)){
+    for(const record of text.split(';')){
+      const row=record.split('.').map(n=>parseInt(n,36))
       const i=nodes.length, neighbors=[]
       for(let p=3;p<row.length;p++){
-        const j=row[p], w=+compare(catalog[i],catalog[j]).score.toFixed(6)
+        const j=row[p]%catalog.length, w=edgeWeights[Math.floor(row[p]/catalog.length)]
+        if(j>=i||!w)throw new Error('Invalid edge')
         neighbors.push([j,w])
         nodes[j].neighbors.push([i,w])
       }
-      nodes.push({id:catalog[i].id,group:row[0],central:row[1]/1e7,neighbors,vec:vectors[row[2]]})
+      const key=row[2]
+      const vec=key<0?(derived[~key]??=fromTags(catalog[i],weights,vectors[0].length)):vectors[key]
+      if(!vec)throw new Error('Graph/tag mismatch')
+      nodes.push({id:catalog[i].id,group:row[0],central:row[1]/1e7,neighbors,vec})
     }
   }
   if(nodes.length!==catalog.length)throw new Error('Graph/catalog size mismatch')
   return nodes
 }`,
     'export const graph='+JSON.stringify(summary),
-    'graph.nodes=unpack(['+parts.join(',')+'],decode("'+data.toString('base64')+'",'+width+'))'
+    'graph.nodes=unpack(['+parts.join(',')+'],decode("'+data.toString('base64')+'",'+width+'),'+JSON.stringify(projection)+','+JSON.stringify([...weightIds.keys()])+')'
   ].join('\n'))
   console.log(graph.edges,graph.modularity,graph.communities)
 }
