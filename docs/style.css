@@ -299,7 +299,7 @@ article p{color:#485878;line-height:1.8;margin-bottom:12px}
 .sourceLinks a{display:inline-flex;align-items:center;min-height:28px;color:#2756ba;text-underline-offset:4px}
 .sourceFilters{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:10px;margin:12px 0}
 .sourceFilters select{width:100%;min-width:0;border:1px solid #d6dfed;border-radius:10px;min-height:44px;background:#fff;color:var(--ink);font:inherit;padding:0 8px;text-overflow:ellipsis}
-#exact{margin-top:6px;min-height:42px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;color:var(--blue);font-size:.9rem}
+#exact{max-width:100%;overflow-wrap:anywhere;margin-top:6px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;color:var(--blue);font-size:.9rem}
 #exact[aria-pressed=true]{background:var(--ink);color:white}
 #exact[aria-pressed=true]::before{content:"✓ " }
 #hits{font-size:.83rem;margin-bottom:6px}

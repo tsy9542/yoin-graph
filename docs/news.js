@@ -7,8 +7,11 @@ const zones={JP:'Asia/Tokyo',KR:'Asia/Seoul',TW:'Asia/Taipei',WW:'Asia/Taipei'}
 const clock=Object.fromEntries(Object.entries(zones).map(([key,timeZone])=>
   [key,new Intl.DateTimeFormat('sv-SE',{timeZone})]))
 export function status(item,now=new Date()){
+  return item.type==='cancelled'?'cancelled':phaseOn(item,clock[item.region].format(now))
+}
+function phaseOn(item,today){
   if(item.type==='cancelled')return 'cancelled'
-  const today=clock[item.region].format(now),period=today.slice(0,item.date.length)
+  const period=today.slice(0,item.date.length)
   if(item.date>period)return 'upcoming'
   if(item.end)return today>item.end?'ended':'active'
   return item.date===period?'current':'archive'
@@ -19,16 +22,18 @@ const order=(a,b)=>states.indexOf(a.phase)-states.indexOf(b.phase)||
   (a.phase==='active'?a.item.end.localeCompare(b.item.end):a.phase==='upcoming'?
     a.item.date.localeCompare(b.item.date):b.item.date.localeCompare(a.item.date))
 export function inRegion(code,{saved=null,when='all',now=new Date()}={}){
-  return news.filter(n=>(!code||n.region===code)&&(!saved||n.ids.some(id=>saved.includes(id))))
-    .map(item=>({item,phase:status(item,now)}))
+  // Keep dates local to this call so midnight and regional cutoffs stay exact.
+  const today={},cutoff={}
+  const savedSet=saved&&saved.length>8?new Set(saved):null
+  return news.filter(n=>(!code||n.region===code)&&(!saved||n.ids.some(id=>savedSet?savedSet.has(id):saved.includes(id))))
+    .map(item=>({item,phase:phaseOn(item,today[item.region]??=clock[item.region].format(now))}))
     .filter(({item,phase})=>{
       if(when==='all')return true
       if(when==='recent'){
         if(phase==='ended')return false
         if(phase!=='archive'&&phase!=='cancelled')return true
-        const since=new Date(+now-30*86400000)
-        const cutoff=clock[item.region].format(since)
-        return phase==='cancelled'?item.verified>=cutoff:item.date>=cutoff.slice(0,item.date.length)
+        const since=cutoff[item.region]??=clock[item.region].format(new Date(+now-30*86400000))
+        return phase==='cancelled'?item.verified>=since:item.date>=since.slice(0,item.date.length)
       }
       return (when==='past')===['ended','archive'].includes(phase)
     })

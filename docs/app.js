@@ -1,20 +1,20 @@
 import {tr,t,lang,title,titleLang,labels,methodLink,languageSelect,languageChange} from './locale.js'
-import {watchlist,library,libraryKey} from './tracking.js?v=66'
-import {news,newsCard,forWork,areas,inRegion,checked,downloadEvent} from './news.js?v=66'
-import {intro,hasIntro} from './intro.js?v=66'
-import {positions,edgesFor,summaryTags} from './map.js?v=66'
-import {affinity} from './feedback.js?v=66'
+import {watchlist,library,libraryKey} from './tracking.js?v=67'
+import {news,newsCard,forWork,areas,inRegion,checked,downloadEvent} from './news.js?v=67'
+import {intro,hasIntro} from './intro.js?v=67'
+import {positions,edgesFor,summaryTags} from './map.js?v=67'
+import {affinity,trainingInput} from './feedback.js?v=67'
 import {official,validOfficial} from './sources.js'
-import {catalog} from './catalog.js?v=66'
-import {compare,tags,scoreLabel} from './engine.js?v=66'
-import {providers,refsFor} from './references.js?v=66'
-import {discover,info,route,index,bridges,search,exactTag,differentThemes,viewLink,parseView} from './discover.js?v=66'
-import {graph} from './network.js?v=66'
+import {catalog} from './catalog.js?v=67'
+import {compare,tags,scoreLabel} from './engine.js?v=67'
+import {providers,refsFor} from './references.js?v=67'
+import {discover,info,route,index,bridges,search,exactTags,differentThemes,viewLink,parseView} from './discover.js?v=67'
+import {graph} from './network.js?v=67'
 import {icon} from './icons.js'
 
 const $=q=>document.querySelector(q)
 const surface=$('#surface'), detail=$('#detail'), modal=$('#modal'), pop=$('#choices')
-const {byId,find}=index
+const {byId}=index
 const mobile=matchMedia('(max-width: 800px)')
 const touchLayout=matchMedia('(max-width: 800px), (pointer: coarse)')
 let editing=false, start=null
@@ -95,11 +95,12 @@ function train(){
     refreshRanking()
   }
   try{
-    const task=new Worker(new URL('./train.js?v=66',import.meta.url),{type:'module'})
+    const task=new Worker(new URL('./train.js?v=67',import.meta.url),{type:'module'})
     worker=task
     task.onmessage=e=>{if(worker===task)finish(e.data,false)}
     task.onerror=()=>{if(worker===task)finish(null,true)}
-    task.postMessage({votes:data.votes,consent:data.consent})
+    const input=trainingInput(graph,data.votes)
+    task.postMessage({input,consent:data.consent},[input.buffer])
   }catch{finish(null,true)}
 }
 function toast(text){
@@ -153,12 +154,14 @@ function zoom(change){
   else moveView()
 }
 function layout(at=scale){return positions(surface.clientWidth,surface.clientHeight,at,touchLayout.matches)}
-function nextOverview(){
-  const capacity=level=>Math.min(layout(level).length,results.length+1)
+function nextOverview(current=layout().length){
+  const shown=Math.min(current,results.length+1)
   for(const level of [.75,.5]){
-    if(level<scale&&capacity(level)>capacity(scale))return {level,size:capacity(level)}
+    if(level>=scale||shown===results.length+1)continue
+    const size=Math.min(layout(level).length,results.length+1)
+    if(size>shown)return {level,size}
   }
-  return {level:1,size:capacity(1)}
+  return {level:1,size:Math.min(layout(1).length,results.length+1)}
 }
 function node(w,i,m){
   const label=i?t('排序分數 ','スコア ','Score ')+scoreLabel(m.score):t('探索起點','起点','Starting point')
@@ -180,7 +183,7 @@ function drawGraph(){
   surface.querySelectorAll('.node').forEach((el,i)=>{
     el.style.left=coords[i][0]+'%';el.style.top=coords[i][1]+'%'
   })
-  const next=nextOverview(),size=next.size
+  const next=nextOverview(coords.length),size=next.size
   $('.expandMap').textContent=next.level===1?t('返回片名','作品名に戻る','Show titles'):
     t('展開至 '+size+' 部',size+'作品に拡大','Show '+size+' titles')
   $('.expandMap').title=t('目前顯示 '+current.length+' 部','表示中 '+current.length+'作品',current.length+' titles shown')
@@ -449,7 +452,7 @@ function paged(list,items,template,empty,initial=36,status){
 function openSearch(pair=false){
   const roles=[...new Set(providers.map(p=>p.role))]
   openDialog(pair?t('選第二部作品','2作品目を選ぶ','Pick a second title'):t('從哪部作品出發？','どの作品から探す？','Where shall we start?'),`
-    <label class="searchField">${icon('search')}<input type="search" id="query" maxlength="160" placeholder="${t('試試「螢火蟲的出嫁」或「Netflix 科幻」','ホタルの嫁入り、Netflix SF…','Firefly Wedding, Netflix sci-fi…')}" aria-label="${t('搜尋作品','作品を検索','Search')}"></label>
+    <label class="searchField">${icon('search')}<input type="search" id="query" maxlength="160" placeholder="${t('片名、平台或標籤，如「料理 家人」','作品名、配信元、タグ（料理 家族）','Title, service, or tags like Art + Music')}" aria-label="${t('搜尋作品','作品を検索','Search')}"></label>
     <div class="sourceFilters">
       <select id="sourceChoice" aria-label="${t('篩選來源','出典','Sources')}"><option value="">${t('所有來源','すべての出典','All sources')}</option>${roles.map(role=>
         `<optgroup label="${tr(role)}">${providers.filter(p=>p.role===role).map(p=>
@@ -462,14 +465,18 @@ function openSearch(pair=false){
   const exact=$('#exact')
   let precise=false,previous=''
   const update=()=>{
-    if(previous!==input.value){previous=input.value;precise=false}
-    const tag=exactTag(input.value)
+    const selected=exactTags(input.value)
+    if(previous!==input.value){
+      previous=input.value
+      precise=selected.length>0&&/[+＋]/.test(previous)
+    }
+    const tag=selected.length?selected:null
     const filters={source:source.value,kind:kind.value,exclude:pair?seed:null}
     const tagged=tag?search('',{...filters,tag}):[]
     exact.hidden=!tag
     exact.setAttribute('aria-pressed',String(precise))
-    if(tag)exact.textContent=t('只看標籤','タグに限定','Exact tag')+' · '+tr(tag)+' ('+tagged.length+')'
-    const found=precise?tagged:search(input.value,filters)
+    if(tag)exact.textContent=t('只看標籤','タグに限定','Exact tag')+' · '+labels(selected,' ＋ ')+' ('+tagged.length+')'
+    const found=precise?tagged:search(tag?input.value.replace(/[+＋]/g,' '):input.value,filters)
     $('#hits').textContent=found.length+t(' 個系列',' 作品',' series')+(source.value?
       t(' · 來源與媒體按系列比對，供應以平台為準',' · 出典と種類はシリーズ単位。配信状況は各サービスでご確認ください',' · Sources and formats match by series. Check availability with the provider.'):
       t(' · 供應以各平台為準',' · 配信状況は各サービスでご確認ください',' · Availability varies by region'))
@@ -860,10 +867,10 @@ renderChrome();train();restore()
 const openFeed=new URLSearchParams(location.search).get('news')
 if(openFeed==='1')showNews('all')
 if(openFeed==='following')showNews('following')
-let previousWidth=surface.clientWidth,previousLayout=layout().length
+let previousWidth=surface.clientWidth,previousHeight=surface.clientHeight
 new ResizeObserver(()=>{
-  const width=surface.clientWidth,count=layout().length
-  if(width===previousWidth&&count===previousLayout)return
-  previousWidth=width;previousLayout=count
+  const width=surface.clientWidth,height=surface.clientHeight
+  if(width===previousWidth&&height===previousHeight)return
+  previousWidth=width;previousHeight=height
   if(mode==='graph'){if(scale>1)adjust(false);drawGraph()}
 }).observe(surface)
