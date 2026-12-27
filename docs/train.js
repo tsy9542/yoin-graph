@@ -1,4 +1,4 @@
-import {learn} from './preference.js?v=67'
+import {learn} from './preference.js?v=68'
 
 // Decode the dedicated buffer produced by trainingInput. Keep vectors as
 // views into that buffer and votes aligned to the original catalog order.

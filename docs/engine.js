@@ -120,29 +120,45 @@ export function makeIndex(catalog,extraKeys=()=>[],translate=k=>[k]) {
 
   // Record which seed labels matched while visiting the posting lists.
   // This is one temporary word per series, never a matrix of title pairs.
-  function overlaps(seed){
-    const labels=tags(seed)
-    if(labels.length>32)return null
+  // A pair shares the same word. The left seed uses the low bits, the
+  // right seed the high bits. A label common to both sets both bits.
+  function overlaps(seed,other=null){
+    const left=tags(seed), right=other?tags(other):[]
+    if(left.length+right.length>32)return null
     const bits=new Uint32Array(catalog.length)
+    const first=record(seed,left,bits,0)
+    const second=other?record(other,right,bits,left.length):null
+    return {bits,match:first.match,mask:first.mask,second}
+  }
+  function record(seed,labels,bits,offset){
+    const range=(2**labels.length-1)<<offset
     for(let k=0;k<labels.length;k++){
-      const mask=1<<k
+      const mask=1<<(k+offset)
       for(const i of postings.get(labels[k])||[])bits[i]|=mask
     }
     const genreEnd=seed.genre.length,storyEnd=genreEnd+seed.story.length
-    function match(i){
+    function describe(bits){
       const shared=[]
       let genre=0,story=0,mood=0
       // Remove the lowest set bit first, preserving seed display order.
-      for(let mask=bits[i];mask;mask&=mask-1){
+      for(let mask=bits;mask;mask&=mask-1){
         const k=31-Math.clz32(mask&-mask)
         shared.push(labels[k])
         if(k<genreEnd)genre++
         else if(k<storyEnd)story++
         else mood++
       }
-      return scoreMatch(seed,catalog[i],shared,genre,story,mood)
+      return {shared:cache?Object.freeze(shared):shared,genre,story,mood}
     }
-    return {bits,match}
+    // Repeated overlaps have identical field counts and ordered labels for
+    // one seed. Bound the scratch table to 256 entries, discard after each query.
+    const cache=labels.length<=8?[]:null
+    function match(i){
+      const mask=(bits[i]&range)>>>offset
+      const hit=cache?(cache[mask]??=describe(mask)):describe(mask)
+      return scoreMatch(seed,catalog[i],hit.shared,hit.genre,hit.story,hit.mood)
+    }
+    return {mask:range,match}
   }
 
   function counts(seed,focus){

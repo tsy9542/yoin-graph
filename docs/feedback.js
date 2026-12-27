@@ -1,4 +1,4 @@
-import {fields} from './engine.js?v=67'
+import {fields} from './engine.js?v=68'
 // The dot product with a centroid equals mean cosine similarity to that class.
 // Each vote contributes once, independent of the number of positive votes.
 export function affinity(works,votes,consent){

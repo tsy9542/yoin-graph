@@ -1,15 +1,15 @@
 import {tr,t,lang,title,titleLang,labels,methodLink,languageSelect,languageChange} from './locale.js'
-import {watchlist,library,libraryKey} from './tracking.js?v=67'
-import {news,newsCard,forWork,areas,inRegion,checked,downloadEvent} from './news.js?v=67'
-import {intro,hasIntro} from './intro.js?v=67'
-import {positions,edgesFor,summaryTags} from './map.js?v=67'
-import {affinity,trainingInput} from './feedback.js?v=67'
+import {watchlist,library,libraryKey} from './tracking.js?v=68'
+import {news,newsCard,forWork,areas,inRegion,checked,downloadEvent} from './news.js?v=68'
+import {intro,hasIntro} from './intro.js?v=68'
+import {positions,edgesFor,summaryTags} from './map.js?v=68'
+import {affinity,trainingInput} from './feedback.js?v=68'
 import {official,validOfficial} from './sources.js'
-import {catalog} from './catalog.js?v=67'
-import {compare,tags,scoreLabel} from './engine.js?v=67'
-import {providers,refsFor} from './references.js?v=67'
-import {discover,info,route,index,bridges,search,exactTags,differentThemes,viewLink,parseView} from './discover.js?v=67'
-import {graph} from './network.js?v=67'
+import {catalog} from './catalog.js?v=68'
+import {compare,tags,scoreLabel} from './engine.js?v=68'
+import {providers,refsFor} from './references.js?v=68'
+import {discover,info,route,index,bridges,search,exactTags,differentThemes,viewLink,parseView} from './discover.js?v=68'
+import {graph} from './network.js?v=68'
 import {icon} from './icons.js'
 
 const $=q=>document.querySelector(q)
@@ -95,7 +95,7 @@ function train(){
     refreshRanking()
   }
   try{
-    const task=new Worker(new URL('./train.js?v=67',import.meta.url),{type:'module'})
+    const task=new Worker(new URL('./train.js?v=68',import.meta.url),{type:'module'})
     worker=task
     task.onmessage=e=>{if(worker===task)finish(e.data,false)}
     task.onerror=()=>{if(worker===task)finish(null,true)}
@@ -326,7 +326,7 @@ function renderDetail(){
     ${feedbackPanel(w)}
     <section class="more">
       <div class="between"><h2>${icon('spark')}${second?t('共同推薦','共通のおすすめ','Shared picks'):lens==='bridge'?tr('跨社群'):t('相似作品','似た作品','Similar titles')}</h2><button class="textBtn" data-act="view" data-id="list">${t('全部','すべて','All')} (${results.length})</button></div>
-      ${results.filter(m=>m.work!==w).slice(0,6).map(m=>row(m.work,m,'inspect')).join('')||`<p>${t('請調整篩選條件。','条件を変更してください。','Try broader filters.')}</p>`}
+      ${results.slice(0,7).filter(m=>m.work!==w).slice(0,6).map(m=>row(m.work,m,'inspect')).join('')||`<p>${t('請調整篩選條件。','条件を変更してください。','Try broader filters.')}</p>`}
       ${isRoot&&results.length>6?`<button class="outlineBtn" data-act="explore">${differentLabel()} →</button>`:''}
     </section>
     <button class="credits" data-act="about">${t('操作、資料與授權','使い方・データと権利','Help, data and licensing')}</button>`
@@ -459,10 +459,31 @@ function openSearch(pair=false){
           `<option value="${p.key}">${html(tr(p.label))} (${Object.keys(p.links).length})</option>`).join('')}</optgroup>`).join('')}</select>
       <select id="kindChoice" aria-label="${t('媒體類型','種類','Format')}"><option value="">${t('動畫與漫畫','すべて','All formats')}</option>${['動畫','漫畫'].map(k=>`<option value="${k}">${tr(k)}</option>`).join('')}</select>
     </div>
-    <button id="exact" type="button" aria-pressed="false" aria-controls="matches" hidden></button>
+    <div class="tagFilters">
+      <button id="exact" type="button" aria-pressed="false" aria-controls="matches" hidden></button>
+      <select id="refine" aria-label="${t('調整標籤','タグを編集','Edit tags')}" aria-controls="matches" hidden></select>
+    </div>
     <p id="hits" class="muted" aria-live="polite"></p><div id="matches"></div>`,'searchDialog')
   const input=$('#query'),source=$('#sourceChoice'),kind=$('#kindChoice')
-  const exact=$('#exact')
+  const exact=$('#exact'), refine=$('#refine'), limit=Number(input.getAttribute('maxlength'))
+  // Count only the current matches, after format/source and pair exclusions.
+  // No full-catalog search per option. Offer only tags that narrow the list.
+  function choices(selected,rows){
+    const counts=new Map()
+    if(rows.length>1)for(const w of rows){
+      for(const key of tags(w))counts.set(key,(counts.get(key)||0)+1)
+    }
+    const more=[...counts].filter(([key,n])=>n<rows.length&&labels([...selected,key],' + ').length<=limit)
+      .sort((a,b)=>b[1]-a[1])
+    const remove=selected.length>1?selected:[]
+    refine.hidden=!more.length&&!remove.length
+    if(refine.hidden)return
+    const label=more.length?t('＋ 標籤','＋ タグ','＋ Tag'):t('移除標籤','タグを外す','Remove tag')
+    refine.innerHTML=`<option value="">${label}</option>`+
+      remove.map(key=>`<option value="-${html(key)}">− ${html(tr(key))}</option>`).join('')+
+      more.map(([key,n])=>`<option value="+${html(key)}">＋ ${html(tr(key))} (${n})</option>`).join('')
+    refine.value=''
+  }
   let precise=false,previous=''
   const update=()=>{
     const selected=exactTags(input.value)
@@ -474,6 +495,8 @@ function openSearch(pair=false){
     const filters={source:source.value,kind:kind.value,exclude:pair?seed:null}
     const tagged=tag?search('',{...filters,tag}):[]
     exact.hidden=!tag
+    if(tag)choices(selected,tagged)
+    else refine.hidden=true
     exact.setAttribute('aria-pressed',String(precise))
     if(tag)exact.textContent=t('只看標籤','タグに限定','Exact tag')+' · '+labels(selected,' ＋ ')+' ('+tagged.length+')'
     const found=precise?tagged:search(tag?input.value.replace(/[+＋]/g,' '):input.value,filters)
@@ -485,6 +508,19 @@ function openSearch(pair=false){
       return row(w,null,pair?'add':'go',false,description)
     },t('試試較短的片名或其他譯名。','別の作品名をお試しください。','Try a shorter name or a different spelling.'))
   }
+  refine.addEventListener('change',()=>{
+    if(!refine.value)return
+    const selected=exactTags(input.value), key=refine.value.slice(1)
+    const next=refine.value[0]==='-'?selected.filter(t=>t!==key):[...selected,key]
+    // A translated list can be longer than a pasted multilingual query.
+    // Preserve the original spellings on removal if expanding them would overflow.
+    const display=labels(next,' + ')
+    const tokens=input.value.trim().split(/[+＋]/.test(input.value)?/[+＋]/:/\s+/)
+    previous=input.value=display.length<=limit?display:tokens.filter(token=>exactTags(token)[0]!==key).join('+')
+    precise=true
+    update()
+    if(refine.hidden)exact.focus({preventScroll:true})
+  })
   source.addEventListener('change',update)
   kind.addEventListener('change',update)
   exact.addEventListener('click',()=>{precise=!precise;update()})

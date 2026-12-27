@@ -1,9 +1,9 @@
 import {translations} from './locale.js'
-import {adjustScore} from './feedback.js?v=67'
-import {catalog} from './catalog.js?v=67'
-import {graph} from './network.js?v=67'
-import {makeIndex,compare,normalize,tags} from './engine.js?v=67'
-import {providers,refsFor} from './references.js?v=67'
+import {adjustScore} from './feedback.js?v=68'
+import {catalog} from './catalog.js?v=68'
+import {graph} from './network.js?v=68'
+import {makeIndex,compare,normalize,tags} from './engine.js?v=68'
+import {providers,refsFor} from './references.js?v=68'
 
 export {catalog,graph}
 export const index=makeIndex(catalog,w=>{
@@ -68,12 +68,13 @@ export function discover(a,{second=null,media='',focus='',lens='balanced',omit=n
   const result=[], left=info(a), right=second&&info(second)
   // Unfocused semantic search may qualify with no shared labels.
   const semantic=lens==='semantic'&&!second&&!focus
-  const fast=!second&&!focus&&index.overlaps(a)
+  const fast=!focus&&index.overlaps(a,second)
   const pool=fast||semantic?catalog:index.candidates(a,second,focus)
   for(let i=0;i<pool.length;i++){
     const mask=fast?fast.bits[i]:0
     // Clear one set bit. Zero remaining means fewer than two shared tags.
-    const weak=fast&&!(mask&(mask-1))
+    if(fast&&second&&(!(mask&fast.mask)||!(mask&fast.second.mask)))continue
+    const weak=fast&&!second&&!(mask&(mask-1))
     if(weak&&!semantic)continue
     const w=pool[i]
     if(w===a||w===second||(omit.size&&omit.has(w.id))||(media&&!w.media.includes(media)))continue
@@ -87,7 +88,8 @@ export function discover(a,{second=null,media='',focus='',lens='balanced',omit=n
     if(!fast&&semantic&&meaning<.30&&match.shared.length<2)continue
     const first=measure(a,w,lens,match,meaning)
     if(focus&&!first.shared.includes(focus))continue
-    const other=second?evidence(second,w,lens,right,node):null
+    const other=second?measure(second,w,lens,fast?fast.second.match(i):compare(second,w),
+      cosine(right.vec,node.vec)):null
     if(other && (!first.shared.length||!other.shared.length))continue
     let score=other?harmonic(first.total,other.total):first.total
     if(lens==='bridge'){
@@ -95,7 +97,7 @@ export function discover(a,{second=null,media='',focus='',lens='balanced',omit=n
     }
     if(signal)score=adjustScore(score,signal[row],personal?.[row])
     // The UI reads shared tags without mutation. Only pairs need a new union.
-    const shared=other?first.shared.slice():first.shared
+    const shared=other?[...first.shared]:first.shared
     if(other)for(const tag of other.shared)if(!shared.includes(tag))shared.push(tag)
     result.push({work:w,score,first,other,shared})
   }

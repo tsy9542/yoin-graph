@@ -89,3 +89,43 @@ test('bit 31 and a larger custom catalog cannot silently lose a match',async()=>
   assert.equal(idx.overlaps(make(33)),null)
   assert.deepEqual(idx.candidates(make(33)),[seed,other])
 })
+
+test('paired masks keep each seed’s evidence, even on the sign bit and shared labels',async()=>{
+  const {compare}=await import('../docs/engine.js')
+  const make=(id,n)=>({id,title:id,original:id,aliases:[],genre:['g'],mood:['m'],
+    story:Array.from({length:n-2},(_,i)=>id+i)})
+  const left=make('left',16),right=make('right',16)
+  const hit={...make('hit',3),story:['right13','left7','left0','right1']}
+  const idx=makeIndex([left,right,hit])
+  const pair=idx.overlaps(left,right)
+  assert.ok(pair.bits[2]&pair.mask)
+  assert.ok(pair.bits[2]&pair.second.mask)
+  assert.deepEqual(pair.match(2),compare(left,hit))
+  assert.deepEqual(pair.second.match(2),compare(right,hit))
+  assert.equal(idx.overlaps(left,make('wide',17)),null)
+})
+
+test('reviewed series are retrievable by evidence and updated synopses',()=>{
+  for(const [id,a,b] of [[212146,'料理','日常'],[593565,'警察','超能力'],
+    [203010,'校園','競技'],[340678,'冒險','友情'],[126452,'時間旅行','科技'],
+    [309668,'異世界','職場'],[226816,'喜劇','邂逅'],[528088,'工作','任務']]){
+    assert.ok(search('',{tag:[a,b]}).some(w=>w.id==='bgm-'+id),id)
+  }
+  assert.match(catalog.find(w=>w.id==='bgm-340678').note,/無人機/)
+  assert.match(catalog.find(w=>w.id==='bgm-226816').note,/咖啡廳/)
+  assert.ok(!search('',{tag:'轉生'}).some(w=>w.id==='bgm-309668'))
+})
+
+test('shared label counts stay local to one query, candidate scores stay independent',async()=>{
+  const {compare}=await import('../docs/engine.js')
+  const make=(id,genre)=>({id,title:id,original:id,aliases:[],genre,story:['s'],mood:['m']})
+  const seed=make('a',['g']),short=make('b',['g']),long=make('c',['g','other'])
+  const idx=makeIndex([seed,short,long]), hit=idx.overlaps(seed)
+  const b=hit.match(1),c=hit.match(2)
+  assert.deepEqual(b,compare(seed,short))
+  assert.deepEqual(c,compare(seed,long))
+  assert.notEqual(b.score,c.score)
+  assert.equal(b.shared,c.shared)
+  assert.ok(Object.isFrozen(c.shared))
+  assert.notEqual(idx.overlaps(seed).match(1).shared,c.shared)
+})
