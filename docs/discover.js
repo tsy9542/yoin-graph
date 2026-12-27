@@ -1,9 +1,9 @@
 import {translations} from './locale.js'
-import {adjustScore} from './feedback.js?v=65'
-import {catalog} from './catalog.js?v=65'
-import {graph} from './network.js?v=65'
-import {makeIndex,compare,normalize,tags} from './engine.js?v=65'
-import {providers,refsFor} from './references.js?v=65'
+import {adjustScore} from './feedback.js?v=66'
+import {catalog} from './catalog.js?v=66'
+import {graph} from './network.js?v=66'
+import {makeIndex,compare,normalize,tags} from './engine.js?v=66'
+import {providers,refsFor} from './references.js?v=66'
 
 export {catalog,graph}
 export const index=makeIndex(catalog,w=>[...[...w.media,...tags(w)].flatMap(translations),...(w.year?[String(w.year),...translations(w.format)]:[]),...refsFor(w).flatMap(p=>[...translations(p.label),...p.aliases])])
@@ -27,46 +27,51 @@ export const info=w=>nodes.get(w.id)
 export const groupName=i=>graph.communities[i].labels.slice(0,2).join('・')
 export const bridges=[...catalog].sort((a,b)=>info(b).central-info(a).central)
 const maxCentral=info(bridges[0]).central
-const cosine=(a,b)=>Math.min(1,Math.max(0,a.reduce((s,x,i)=>s+x*b[i],0)))
+function cosine(a,b){
+  let sum=0
+  for(let i=0;i<a.length;i++)sum+=a[i]*b[i]
+  return Math.min(1,Math.max(0,sum))
+}
 export const harmonic=(x,y)=>x+y?2*x*y/(x+y):0
 
-export function evidence(a,b,lens){
-  const base=compare(a,b)
-  const meaning=cosine(info(a).vec,info(b).vec)
-  const mood=a.mood.filter(t=>b.mood.includes(t)).length/Math.sqrt(a.mood.length*b.mood.length)
-  const total=lens==='mood' ? .25*base.score+.65*mood+.10*meaning :
-    lens==='semantic' ? .25*base.score+.75*meaning : .75*base.score+.25*meaning
+export function evidence(a,b,lens,left=info(a),right=info(b)){
+  const {score,shared,mood}=compare(a,b)
+  const meaning=cosine(left.vec,right.vec)
+  const total=lens==='mood' ? .25*score+.65*mood+.10*meaning :
+    lens==='semantic' ? .25*score+.75*meaning : .75*score+.25*meaning
   // Short descriptors yield many ties. Discount them, then give nearby
   // releases a small tie-breaking bonus only when both years are known.
   const calibrated=a.year&&b.year ? .68*total+.04*total/(1+Math.abs(a.year-b.year)) :
     a.year||b.year ? .72*total : total
-  return {...base,meaning,mood,total:calibrated}
+  return {work:b,score,shared,meaning,mood,total:calibrated}
 }
 
 // Pair mode must match BOTH seeds. Never pad sparse results with unrelated titles.
 export function discover(a,{second=null,media='',focus='',lens='balanced',omit=new Set(),personal=null,signal=null}={}){
-  const result=[]
+  const result=[], left=info(a), right=second&&info(second)
   // Unfocused semantic search may qualify with no shared labels.
   const pool=lens==='semantic'&&!second&&!focus?catalog:index.candidates(a,second,focus)
   for(const w of pool){
-    if(w===a||w===second||omit.has(w.id)||(media&&!w.media.includes(media)))continue
-    const first=evidence(a,w,lens)
+    if(w===a||w===second||(omit.size&&omit.has(w.id))||(media&&!w.media.includes(media)))continue
+    const node=info(w)
+    const first=evidence(a,w,lens,left,node)
     if(focus&&!first.shared.includes(focus))continue
-    const other=second?evidence(second,w,lens):null
+    const other=second?evidence(second,w,lens,right,node):null
     if(other && (!first.shared.length||!other.shared.length))continue
     if(!other&&!focus&&first.shared.length<2 && !(lens==='semantic'&&first.meaning>=.30))continue
     if(lens==='mood'&&!first.mood&&(!other||!other.mood))continue
     let score=other?harmonic(first.total,other.total):first.total
     if(lens==='bridge'){
-      if(info(w).group===info(a).group||!info(w).central)continue
-      score=.62*score+.38*info(w).central/maxCentral
+      if(node.group===left.group||!node.central)continue
+      score=.62*score+.38*node.central/maxCentral
     }
-    if(signal)score=adjustScore(score,signal[info(w).i],personal?.[info(w).i])
-    // Single-title tags are already unique. Only pairs need the union.
-    const shared=other?[...new Set([...first.shared,...other.shared])]:first.shared.slice()
+    if(signal)score=adjustScore(score,signal[node.i],personal?.[node.i])
+    // The UI reads shared tags without mutation. Only pairs need a new union.
+    const shared=other?[...new Set([...first.shared,...other.shared])]:first.shared
     result.push({work:w,score,first,other,shared})
   }
-  return result.sort((x,y)=>y.score-x.score||x.work.id.localeCompare(y.work.id,'en'))
+  // IDs contain only ASCII lowercase letters, digits and hyphens.
+  return result.sort((x,y)=>y.score-x.score||(x.work.id<y.work.id?-1:x.work.id>y.work.id?1:0))
 }
 export function route(a,b){
   const start=info(a).i, end=info(b).i, queue=[start],pred=new Map([[start,-1]])

@@ -1,4 +1,4 @@
-import {extension} from "./topics.js?v=65"
+import {extension} from "./topics.js?v=66"
 // 一列是一個系列。A 動畫、M 漫畫、B 兩種皆收錄。後三組標籤是題材、情節與氛圍。
 // 編輯資料為純文字，搜尋用的別稱用斜線串接。不收錄作品圖像。
 const rows = `

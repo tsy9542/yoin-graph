@@ -1,15 +1,15 @@
 import {tr,t,lang,title,titleLang,labels,methodLink,languageSelect,languageChange} from './locale.js'
-import {watchlist,library,libraryKey} from './tracking.js?v=65'
-import {news,newsCard,forWork,areas,inRegion,checked,downloadEvent} from './news.js?v=65'
-import {intro,hasIntro} from './intro.js?v=65'
-import {positions,edgesFor,summaryTags} from './map.js?v=65'
-import {affinity} from './feedback.js?v=65'
+import {watchlist,library,libraryKey} from './tracking.js?v=66'
+import {news,newsCard,forWork,areas,inRegion,checked,downloadEvent} from './news.js?v=66'
+import {intro,hasIntro} from './intro.js?v=66'
+import {positions,edgesFor,summaryTags} from './map.js?v=66'
+import {affinity} from './feedback.js?v=66'
 import {official,validOfficial} from './sources.js'
-import {catalog} from './catalog.js?v=65'
-import {compare,tags,scoreLabel} from './engine.js?v=65'
-import {providers,refsFor} from './references.js?v=65'
-import {discover,info,route,index,bridges,search,exactTag,differentThemes,viewLink,parseView} from './discover.js?v=65'
-import {graph} from './network.js?v=65'
+import {catalog} from './catalog.js?v=66'
+import {compare,tags,scoreLabel} from './engine.js?v=66'
+import {providers,refsFor} from './references.js?v=66'
+import {discover,info,route,index,bridges,search,exactTag,differentThemes,viewLink,parseView} from './discover.js?v=66'
+import {graph} from './network.js?v=66'
 import {icon} from './icons.js'
 
 const $=q=>document.querySelector(q)
@@ -95,7 +95,7 @@ function train(){
     refreshRanking()
   }
   try{
-    const task=new Worker(new URL('./train.js?v=65',import.meta.url),{type:'module'})
+    const task=new Worker(new URL('./train.js?v=66',import.meta.url),{type:'module'})
     worker=task
     task.onmessage=e=>{if(worker===task)finish(e.data,false)}
     task.onerror=()=>{if(worker===task)finish(null,true)}
