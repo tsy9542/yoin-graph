@@ -1,5 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import {tags} from '../docs/engine.js'
 import {index,search,discover} from '../docs/discover.js'
 
@@ -40,4 +41,31 @@ test('indexed editions stay distinct from announcements as of 2026-12-27',()=>{
     for(const kind of ['動畫','漫畫'])assert.ok(search(w.title,{kind}).includes(w),w.id+' '+kind)
   }
   for(const id of ['bachi','plain'])assert.deepEqual(work(id).media,['漫畫'],id)
+})
+
+test('all generated synopses match their stable editorial IDs',()=>{
+  const source=JSON.parse(readFileSync(new URL('../data/notes.json',import.meta.url),'utf8'))
+  const extended=index.byId.values()
+  let count=0
+  for(const work of extended)if(work.uid){
+    assert.equal(work.note,source[work.uid],work.id)
+    count++
+  }
+  assert.equal(count,Object.keys(source).length)
+})
+
+test('shared templates no longer hide distinct subjects',()=>{
+  for(const [id,required,omit] of [
+    [218708,'冒險 青春 夢想','奇幻 夢幻'],
+    [66262,'奇幻 守護 交鋒','校園 輕快'],
+    [195860,'料理 家人',''],
+    [277506,'料理 龍',''],
+    [115338,'醫療 喜劇',''],
+    [240346,'祕密 校園',''],
+    [47889,'奇幻 邂逅','']
+  ]){
+    const w=extended(id)
+    for(const tag of required.split(' '))assert.ok(search('',{tag}).includes(w),w.id+' '+tag)
+    for(const tag of omit.split(' ').filter(Boolean))assert.ok(!search('',{tag}).includes(w),w.id+' '+tag)
+  }
 })

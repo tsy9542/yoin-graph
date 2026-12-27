@@ -7,18 +7,23 @@ export const normalize = text => text.normalize('NFKC').toLowerCase()
   .replace(/[\p{P}\p{Z}\p{S}\s]/gu, '')
 export const scoreLabel = score => Math.round(100 * score)
 
-const weights = [0.28,0.38,0.34]
+// Visit each field once. Keep the shared tags in display order and reuse
+// the mood count for the mood lens without changing score rounding.
+function collect(left,right,shared){
+  const start=shared.length
+  for(const tag of left)if(right.includes(tag))shared.push(tag)
+  return shared.length-start
+}
 export function compare(a,b) {
-  // Keep field and tag order while avoiding a temporary array per field.
-  const shared = []
-  let score = 0
-  for (let i=0;i<fields.length;i++) {
-    const left=a[fields[i]], right=b[fields[i]], start=shared.length
-    for (const tag of left) if (right.includes(tag)) shared.push(tag)
-    const norm = Math.sqrt(left.length * right.length)
-    if (norm) score += weights[i] * (shared.length-start) / norm
-  }
-  return {work:b,score:Math.min(1,score),shared}
+  const shared=[]
+  const genre=collect(a.genre,b.genre,shared)
+  const story=collect(a.story,b.story,shared)
+  const mood=collect(a.mood,b.mood,shared)
+  const moodNorm=Math.sqrt(a.mood.length*b.mood.length)||1
+  const score=.28*genre/(Math.sqrt(a.genre.length*b.genre.length)||1)
+    +.38*story/(Math.sqrt(a.story.length*b.story.length)||1)
+    +.34*mood/moodNorm
+  return {work:b,score:Math.min(1,score),shared,mood:mood/moodNorm}
 }
 
 export function makeIndex(catalog,extraKeys=()=>[]) {

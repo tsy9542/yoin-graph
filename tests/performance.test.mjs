@@ -52,3 +52,22 @@ test('sparse training matches full-graph reference, including distant nodes',()=
   assert.equal(result.length,nodes.length)
   ref.forEach((x,i)=>assert.ok(Math.abs(x-result[i])<1e-12))
 })
+
+test('ASCII ID tie breaks preserve the original English ordering',()=>{
+  const ids=catalog.map(w=>w.id)
+  assert.deepEqual(ids.slice().sort(),ids.slice().sort((a,b)=>a.localeCompare(b,'en')))
+})
+
+test('all three tag weights and mood scores match the original calculation',()=>{
+  for(const a of catalog.filter((_,i)=>i%101===0))for(const b of catalog){
+    const component=(field,weight)=>{
+      const left=a[field],right=b[field]
+      const n=left.filter(t=>right.includes(t)).length
+      return weight*n/Math.sqrt(left.length*right.length)
+    }
+    const expected=component('genre',.28)+component('story',.38)+component('mood',.34)
+    const result=compare(a,b)
+    assert.equal(result.score,Math.min(1,expected))
+    assert.equal(result.mood,component('mood',1))
+  }
+})

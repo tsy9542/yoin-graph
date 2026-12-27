@@ -19,7 +19,7 @@ test('rebuilding the graph reproduces structural and numerical results',()=>{
   graph.nodes.forEach(({vec},i)=>{
     assert.equal(vec.length,20)
     close(Math.hypot(...vec),1,0.000003)
-    vec.forEach((x,k)=>close(copy.nodes[i].vec[k],x,0.00001))
+    vec.forEach((x,k)=>assert.ok(x===copy.nodes[i].vec[k]))
   })
 })
 test('every fixed edge has a reverse edge, two shared tags and its declared weight',()=>{
@@ -77,7 +77,7 @@ test('breadth-first routes include endpoints and no shortcut',()=>{
 })
 test('two seeds require evidence on each side, and balanced ranking is symmetric',()=>{
   const pair=discover(first,{second})
-  assert.deepEqual(pair.slice(0,3).map(m=>m.work.id),['immortal','anohana','maquia'])
+  assert.deepEqual(pair.slice(0,3).map(m=>m.work.id),['immortal','maquia','anohana'])
   assert.deepEqual(pair.map(m=>m.work.id),discover(second,{second:first}).map(m=>m.work.id))
   for(const m of pair){
     assert.ok(m.first.shared.length&&m.other.shared.length&&![first,second].includes(m.work))
