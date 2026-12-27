@@ -1,10 +1,8 @@
 // Reproduce counts offline. The same series can occur in several catalogs.
 // These counts describe our saved references, never live licensing status.
-import {catalog} from '../docs/catalog.js'
-import {graph} from '../docs/network.js'
 import {official,validOfficial} from '../docs/sources.js'
 import {providers,refsFor,reviewed} from '../docs/references.js'
-import {index} from '../docs/discover.js'
+import {catalog,graph,index} from '../docs/discover.js'
 
 const sources=catalog.map(refsFor)
 const missing=catalog.filter((w,i)=>!sources[i].length&&!validOfficial(official.get(w.id)))

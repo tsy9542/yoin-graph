@@ -1,3 +1,12 @@
+import {scoreLabel} from './engine.js?v=64'
+// A pair can match the mood of either start. The candidate's mood tags
+// intersected with the actual evidence cover both without inventing a match.
+export function summaryTags(match,lens,focus){
+  const {work,shared}=match
+  const first=focus&&shared.includes(focus)?[focus]:[]
+  if(lens==='mood')first.push(...shared.filter(tag=>work.mood.includes(tag)))
+  return first.length?[...new Set([...first,...shared])].slice(0,3):shared.slice(0,3)
+}
 // Layout uses pixels for hit testing and percentages for drawing the paths.
 export function positions(width,height,scale){
   if(scale>=1){
@@ -24,9 +33,11 @@ export function positions(width,height,scale){
 }
 // Relative widths are only comparable within the visible set.
 export function thickness(scores,compact){
-  const lo=Math.min(...scores), hi=Math.max(...scores)
+  // Use the displayed precision and span at least 10 points.
+  const points=scores.map(scoreLabel)
+  const lo=Math.min(...points), hi=Math.max(...points)
   return score=>{
-    const u=hi===lo?.55:(score-lo)/(hi-lo)
+    const u=hi===lo?.55:.5+(scoreLabel(score)-(hi+lo)/2)/Math.max(10,hi-lo)
     return {width:(compact?.65+2.35*u:1.1+5.6*u).toFixed(2),opacity:(.37+.6*u).toFixed(2)}
   }
 }

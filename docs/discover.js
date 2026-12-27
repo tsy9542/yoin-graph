@@ -1,15 +1,25 @@
 import {translations} from './locale.js'
-import {adjustScore} from './feedback.js'
-import {tags} from './engine.js'
-import {catalog} from './catalog.js'
-import {graph} from './network.js'
-import {makeIndex,compare} from './engine.js'
-import {providers,refsFor} from './references.js'
+import {adjustScore} from './feedback.js?v=64'
+import {catalog} from './catalog.js?v=64'
+import {graph} from './network.js?v=64'
+import {makeIndex,compare,normalize,tags} from './engine.js?v=64'
+import {providers,refsFor} from './references.js?v=64'
 
+export {catalog,graph}
 export const index=makeIndex(catalog,w=>[...[...w.media,...tags(w)].flatMap(translations),...(w.year?[String(w.year),...translations(w.format)]:[]),...refsFor(w).flatMap(p=>[...translations(p.label),...p.aliases])])
-export function search(text,{source='',kind='',exclude=null}={}){
+const labels=new Map()
+for(const tag of index.labels)for(const name of translations(tag))labels.set(normalize(name),tag)
+labels.set('sciencefiction','科幻')
+export const exactTag=text=>labels.get(normalize(text))||''
+export function search(text,{source='',kind='',exclude=null,tag=''}={}){
   const provider=providers.find(p=>p.key===source)
-  return index.find(text).filter(w=>w!==exclude&&(!kind||w.media.includes(kind))&&
+  let rows=tag?index.tagged(tag):index.find(text)
+  if(!tag){
+    const input=text.normalize('NFKC')
+    const alias=input.replace(/\bscience[\s-]*fiction\b/gi,'Sci-fi')
+    if(alias!==input)rows=[...new Set([...rows,...index.find(alias)])]
+  }
+  return rows.filter(w=>w!==exclude&&(!kind||w.media.includes(kind))&&
     (!source||(provider&&refsFor(w).includes(provider))))
 }
 export const nodes=new Map(graph.nodes.map((n,i)=>[n.id,{...n,i}]))
@@ -36,7 +46,9 @@ export function evidence(a,b,lens){
 // Pair mode must match BOTH seeds. Never pad sparse results with unrelated titles.
 export function discover(a,{second=null,media='',focus='',lens='balanced',omit=new Set(),personal=null,signal=null}={}){
   const result=[]
-  for(const w of catalog){
+  // Unfocused semantic search may qualify with no shared labels.
+  const pool=lens==='semantic'&&!second&&!focus?catalog:index.candidates(a,second,focus)
+  for(const w of pool){
     if(w===a||w===second||omit.has(w.id)||(media&&!w.media.includes(media)))continue
     const first=evidence(a,w,lens)
     if(focus&&!first.shared.includes(focus))continue

@@ -1,5 +1,4 @@
-import {catalog} from '../docs/catalog.js'
-import {discover} from '../docs/discover.js'
+import {catalog,discover} from '../docs/discover.js'
 const samples=[]
 for(let i=0;i<3;i++) {
   for(const seed of catalog) {

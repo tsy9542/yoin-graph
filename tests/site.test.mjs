@@ -74,3 +74,21 @@ test('Chinese headings and body share both weights of GenSen Rounded TW',()=>{
   assert.doesNotMatch(css,/YoinDisplay|YoinText|--display/)
   assert.ok(read('app.js').includes('./fonts/GenSen-OFL.txt'))
 })
+
+test('preloads, page modules and the optional worker agree on dependency URLs',()=>{
+  const urls=new Map()
+  function visit(url){
+    const path=url.split('?')[0]
+    if(urls.has(path))return assert.equal(url,urls.get(path),path)
+    urls.set(path,url)
+    for(const [,child] of read(path).matchAll(/(?:from |new URL\()['"]\.\/([a-z]+\.js(?:\?v=\d+)?)['"]/g))visit(child)
+  }
+  for(const page of ['index.html','methods.html']){
+    const html=read(page)
+    visit(html.match(/type="module" src="\.\/([^"]+)"/)[1])
+    for(const [,preload] of html.matchAll(/rel="modulepreload" href="\.\/([^"]+)"/g))
+      assert.equal(urls.get(preload.split('?')[0]),preload)
+  }
+  assert.equal(urls.get('edition.js'),'edition.js')
+  assert.ok(urls.has('train.js')&&urls.has('preference.js'))
+})

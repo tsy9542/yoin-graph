@@ -1,13 +1,12 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {catalog} from '../docs/catalog.js'
 import {notes} from '../docs/notes.js'
 import {tags} from '../docs/engine.js'
 import {translated,intro,hasIntro} from '../docs/intro.js'
 import {languages,selectLanguage,translations,methodLink,title} from '../docs/locale.js'
-import {index,search,discover,info} from '../docs/discover.js'
-import {positions,thickness,edgesFor} from '../docs/map.js'
+import {catalog,index,search,discover,info} from '../docs/discover.js'
+import {positions,thickness,edgesFor,summaryTags} from '../docs/map.js'
 import {news,status,inRegion,newsCard} from '../docs/news.js'
 import {affinity,adjustScore} from '../docs/feedback.js'
 const work=id=>index.byId.get(id)
@@ -88,7 +87,14 @@ test('dense views add real neighbors and edges, with separated targets and relat
     }
   }
   const style=thickness([.43,.44],false)
-  assert.ok(+style(.44).width>+style(.43).width+4)
+  const gap=+style(.44).width-style(.43).width
+  assert.ok(gap>0&&gap<.6)
+  const wide=thickness([.1,.8],false)
+  assert.ok(+wide(.8).width>+wide(.1).width+4)
+  for(const compact of [true,false]){
+    const equal=thickness([.686,.694,.82],compact)
+    assert.deepEqual(equal(.686),equal(.694))
+  }
   assert.ok(Number.isFinite(+thickness([.33],true)(.33).width))
 })
 test('event windows follow the venue timezone and stay inclusive on the final day',()=>{
@@ -111,5 +117,16 @@ test('only verified hosts, known title IDs and complete localizations can be pub
     assert.match(n.date,/^\d{4}(-\d{2}){0,2}$/)
     assert.ok(!n.end||n.end>=n.date)
     assert.match(newsCard(n,index.byId),/rel="noopener noreferrer"/)
+  }
+})
+
+test('summaries use actual shared evidence from either side and retain a chosen tag',()=>{
+  const pair=discover(work('frieren'),{lens:'mood',second:work('haikyu')})
+  assert.ok(pair.some(m=>!m.first.mood&&m.other.mood))
+  for(const m of pair){
+    const sample=summaryTags(m,'mood',m.shared.at(-1))
+    assert.equal(sample[0],m.shared.at(-1))
+    assert.ok(sample.some(tag=>m.work.mood.includes(tag)))
+    assert.ok(sample.length<=3&&sample.every(tag=>m.shared.includes(tag)))
   }
 })

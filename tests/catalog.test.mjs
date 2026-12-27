@@ -1,11 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {catalog} from '../docs/catalog.js'
 import {providers,refsFor,validLink} from '../docs/references.js'
-import {index,search,discover} from '../docs/discover.js'
+import {catalog,graph,index,search,discover} from '../docs/discover.js'
 import {official,validOfficial} from '../docs/sources.js'
-import {graph} from '../docs/network.js'
 import {normalize} from '../docs/engine.js'
 
 test('each series is retrievable by display name, original and every alias',()=>{

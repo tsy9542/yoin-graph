@@ -1,12 +1,26 @@
 // Compact editorial tags. Capital first letter also marks an indexed manga.
 // Second letter adds a motif or tone. Missing media tags do not imply absence.
 import {entries as earlier} from './extensiona.js'
-import {entries as later} from './extensionb.js'
+import {entries as later} from './extensionb.js?v=64'
 
 import {notes} from './notes.js'
 
 // Corrections supersede the compact motif, including its default story.
 const corrections={
+  // 2026-12-27 editorial review and sources in TAG_REVIEW.md
+  509216:['喜劇 日常','夥伴 追查','幽默 輕快'],
+  170242:['歷史 喜劇','時代 夥伴','幽默 輕快'],
+  344874:['奇幻 歷史','舞台 職人 成長','幽默 溫暖'],
+  145946:['奇幻 懸疑','魔法 生存 遊戲','緊張 黑暗'],
+  219658:['運動 劇情','競技 職人 成長 修練','熱血'],
+  198025:['職場 劇情','工作 職人 料理','細膩'],
+  303068:['職場 劇情','工作 職人 料理','細膩 溫暖'],
+  531945:['職場 劇情','工作 職人 料理 成長','細膩'],
+  615835:['職場 劇情','工作 職人 料理 競技','緊張'],
+  3287:['職場 喜劇','工作 職人 料理 競技','幽默'],
+  10407:['職場 劇情','工作 職人 料理 競技','熱血'],
+  1934:['職場 劇情','修練 職人 料理 競技 成長','熱血'],
+  309792:['推理 懸疑 恐怖','追查 祕密 靈異 夥伴','緊張'],
   621108:['戀愛 懸疑 歷史','婚約 殺手 生存 祕密 邂逅','緊張 細膩'],
   321825:['戀愛 犯罪 動作','殺手 邂逅 祕密','緊張 冷冽'],
   460657:['戀愛 犯罪 懸疑','婚約 家人 祕密 邂逅','緊張 黑暗'],

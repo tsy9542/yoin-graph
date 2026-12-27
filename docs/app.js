@@ -1,15 +1,15 @@
 import {tr,t,lang,title,titleLang,labels,methodLink,languageSelect,languageChange} from './locale.js'
-import {watchlist} from './tracking.js'
-import {news,newsCard,forWork,areas,inRegion,checked,downloadEvent} from './news.js?v=63'
-import {intro,hasIntro} from './intro.js?v=63'
-import {positions,edgesFor} from './map.js'
-import {affinity} from './feedback.js'
+import {watchlist,library,libraryKey} from './tracking.js?v=64'
+import {news,newsCard,forWork,areas,inRegion,checked,downloadEvent} from './news.js?v=64'
+import {intro,hasIntro} from './intro.js?v=64'
+import {positions,edgesFor,summaryTags} from './map.js?v=64'
+import {affinity} from './feedback.js?v=64'
 import {official,validOfficial} from './sources.js'
-import {catalog} from './catalog.js'
-import {compare,tags,scoreLabel} from './engine.js'
-import {providers,refsFor} from './references.js'
-import {discover,info,route,index,bridges,search} from './discover.js'
-import {graph} from './network.js'
+import {catalog} from './catalog.js?v=64'
+import {compare,tags,scoreLabel} from './engine.js?v=64'
+import {providers,refsFor} from './references.js?v=64'
+import {discover,info,route,index,bridges,search,exactTag} from './discover.js?v=64'
+import {graph} from './network.js?v=64'
 import {icon} from './icons.js'
 
 const $=q=>document.querySelector(q)
@@ -29,17 +29,17 @@ function adjust(on){
 touchLayout.addEventListener('change',()=>adjust(false))
 const html=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const lenses={balanced:'綜合',mood:'氛圍',semantic:'語意',bridge:'跨社群'}
-const key='yoin.v2', prefKey='yoin.preference.v1'
+const prefKey='yoin.preference.v1'
 let seed,second,active,mode='graph',media='',focus='',lens='balanced',omit=false
 let results=[],scale=1,dx=0,dy=0,messageTimer,libraryTab='saved',volatile=false
 let worker=null,personal=null,signal=null
 const data={saved:[],seen:[],history:[],consent:false,votes:{}}
 // Project pages under the same origin share browser storage. Treat every field
 // as untrusted. Never accept code, free text, URLs or model weights from it.
+let locks
+try{locks=navigator.locks}catch{/* Storage may be restricted. */}
+const lists=library(byId,data,refreshLibrary,()=>{volatile=true},locks)
 try{
-  const saved=JSON.parse(localStorage.getItem(key)||localStorage.getItem('yoin.v1')||'{}')
-  for(const k of ['saved','seen','history'])if(Array.isArray(saved[k]))
-    data[k]=[...new Set(saved[k].filter(id=>byId.has(id)))].slice(0,k==='history'?24:catalog.length)
   readPreferences(localStorage.getItem(prefKey))
 }catch{volatile=true}
 function readPreferences(raw){
@@ -51,12 +51,14 @@ function readPreferences(raw){
     for(const {id} of catalog)if([1,-1].includes(saved.votes?.[id]))data.votes[id]=saved.votes[id]
   }catch{volatile=true}
 }
-function persist(){
-  try{
-    const {saved,seen,history}=data
-    localStorage.setItem(key,JSON.stringify({saved,seen,history}))
-    localStorage.removeItem('yoin.v1')
-  }catch{volatile=true}
+function refreshLibrary(changed){
+  if(!seed)return
+  if(omit&&changed.includes('seen'))refreshRanking()
+  else for(const field of changed){
+    if(field!=='history')updateFlag(active,field)
+  }
+  if(modal.open&&$('.libraryList')&&changed.includes(libraryTab))openLibrary(libraryTab)
+  if(modal.open&&$('#onlySaved')?.checked&&changed.includes('saved'))newsResults()
 }
 // A bookmark in another tab must never write back revoked preferences.
 function persistPreferences(){
@@ -75,12 +77,11 @@ function syncPreferences(){
   train();refreshRanking()
   if(modal.open&&modal.classList.contains('settingsDialog'))preferences()
 }
-window.addEventListener('storage',e=>{if(e.key===prefKey||e.key===null)syncPreferences()})
-window.addEventListener('pageshow',e=>{if(e.persisted)syncPreferences()})
-function remember(){
-  data.history=[seed.id,...data.history.filter(id=>id!==seed.id)].slice(0,24)
-  persist()
-}
+window.addEventListener('storage',e=>{
+  if(e.key===libraryKey||e.key===null)lists.sync()
+  if(e.key===prefKey||e.key===null)syncPreferences()
+})
+window.addEventListener('pageshow',e=>{if(e.persisted){lists.sync();syncPreferences()}})
 function tally(){
   const v=Object.values(data.votes)
   return [v.filter(x=>x===1).length,v.filter(x=>x===-1).length]
@@ -94,7 +95,7 @@ function train(){
     refreshRanking()
   }
   try{
-    const task=new Worker(new URL('./train.js',import.meta.url),{type:'module'})
+    const task=new Worker(new URL('./train.js?v=64',import.meta.url),{type:'module'})
     worker=task
     task.onmessage=e=>{if(worker===task)finish(e.data,false)}
     task.onerror=()=>{if(worker===task)finish(null,true)}
@@ -118,7 +119,7 @@ function flag(w,key){
 }
 const dot=w=>`<span class="dot g${info(w).group}" aria-hidden="true"></span>`
 function row(w,match=null,action='go',withMark=false,description='',extra=''){
-  const label=description||(match?(match.shared.length?labels(match.shared.slice(0,3)):t('語意相近','意味が近い','Similar themes')):labels(w.media)+' · '+labels(w.genre))
+  const label=description||(match?(match.shared.length?labels(summaryTags(match,lens,focus)):t('語意相近','意味が近い','Similar themes')):labels(w.media)+' · '+labels(w.genre))
   return `<div class="row">
     <button class="entry" data-act="${action}" data-id="${w.id}">${dot(w)}
       <span class="entryText"><b lang="${titleLang(w)}">${html(title(w))}</b><small>${html(label)}</small></span>
@@ -143,6 +144,7 @@ function moveView(){
   $('[data-act="plus"]').disabled=scale>=2
 }
 function zoom(change){
+  if(mode!=='graph')return
   const before=scale
   scale=Math.max(.5,Math.min(2,scale+change))
   if(before===scale)return
@@ -169,7 +171,7 @@ function node(w,i,m){
 }
 function drawGraph(){
   const coords=layout(),near=results.slice(0,coords.length-1)
-  if(!near.length){surface.innerHTML=empty();$('#mapStatus').textContent='';$('#graphFoot').hidden=true;return}
+  if(!near.length){surface.innerHTML=empty();$('#mapStatus').textContent=t('沒有符合的作品','該当する作品がありません','No matches');$('#graphFoot').hidden=true;return}
   $('#graphFoot').hidden=false
   const current=[seed,...near.map(m=>m.work)]
   const lines=edgesFor(current,near,coords,info,scale<1)
@@ -215,10 +217,14 @@ function empty(){
   return `<div class="empty"><b>${t('沒有符合的作品','該当する作品がありません','No matches')}</b><p>${t('試試其他角度，或放寬篩選條件。','条件を変更してみてください。','Try another lens or a broader filter.')}</p><button class="primaryBtn" data-act="reset">${t('清除篩選與角度','条件をリセット','Reset filters')}</button></div>`
 }
 function drawList(){
+  const status=shown=>{
+    $('#mapStatus').textContent=tr(lenses[lens])+' · '+shown+' / '+results.length+t(' 部作品',' 作品',' titles')
+  }
   const name=[seed,second].filter(Boolean).map(w=>html(title(w))).join(' × ')
   surface.innerHTML=results.length?`<div class="listing"><h2>${name}</h2><p class="muted">${results.length} ${t('部作品','作品','titles')} · ${tr(lenses[lens])}</p>
     <div class="listGrid"></div></div>`:empty()
-  if(results.length)paged($('.listGrid'),results,m=>row(m.work,m,'inspect'),'')
+  if(results.length)paged($('.listGrid'),results,m=>row(m.work,m,'inspect'),'',36,status)
+  else status(0)
   markSelection()
 }
 function chips(){
@@ -228,7 +234,13 @@ function renderFilters(){
   const count=Number(!!media)+Number(omit)+Number(!!focus)
   $('#filterLabel').textContent=tr('篩選')+(count?' ('+count+')':'')
   $('.filters').classList.toggle('applied',count>0)
-  $('#lenses').innerHTML=Object.entries(lenses).map(([id,label])=>`<button data-act="lens" data-id="${id}" aria-pressed="${lens===id}">${tr(label)}</button>`).join('')
+  const bar=$('#lenses')
+  if(!bar.children.length)bar.innerHTML=Object.keys(lenses).map(id=>`<button data-act="lens" data-id="${id}"></button>`).join('')
+  for(const button of bar.children){
+    const id=button.dataset.id
+    button.setAttribute('aria-pressed',String(id===lens))
+    button.textContent=tr(lenses[id])
+  }
   pop.innerHTML=`<div class="between"><b>${tr('篩選')}</b><button data-act="reset" class="textBtn">${t('清除','リセット','Reset')}</button></div>
     <p>${t('媒體類型','種類','Format')}</p><div class="media">${['','動畫','漫畫'].map(k=>`<button data-act="media" data-id="${k}" aria-pressed="${k===media}">${k?tr(k):t('全部','すべて','All')}</button>`).join('')}</div>
     <p>${t('保留第一部的一個元素','起点の要素を一つ選ぶ','Keep one theme from the first title')}</p><div class="tags">${chips()}</div>
@@ -316,12 +328,14 @@ function renderChrome(){
   $('.adjust span').textContent=tr(editing?'完成':'調整視野')
   badge()
   $('#language').innerHTML=languageSelect()
-  languageChange($('.language'),()=>{toggleFilters(false);renderChrome();render();$('.language').focus({preventScroll:true})})
+  languageChange($('.language'),()=>{toggleFilters(false);renderChrome();render(false);$('.language').focus({preventScroll:true})})
   $('#footer').innerHTML=`<button data-act="about">${t('操作與授權','ヘルプ','Help')}</button>${methodLink()}<button data-act="news">${tr('近期消息')}</button><button class="mobileGroups" data-act="shuffle">${tr('隨機探索')}</button><button class="mobileGroups" data-act="groups">${tr('作品社群')}</button><a href="https://github.com/tsy9542/yoin-graph" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://sponsor.madebyseren.com/support?project=yoin${lang==='en'?'&amp;lang=en':''}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">${t('支持餘韻','応援する','Support Yoin')} ↗</a>`
 }
 
-function render(){
-  results=discover(seed,{second,lens,focus,media,personal,signal,omit:new Set(omit?data.seen:[])})
+function render(recalculate=true){
+  const target=document.activeElement
+  const parent=pop.contains(target)?pop:target?.dataset.act==='focus'&&detail.contains(target)?detail:null
+  if(recalculate)results=discover(seed,{second,lens,focus,media,personal,signal,omit:new Set(omit?data.seen:[])})
   if(!results.some(m=>m.work===active))active=seed
   document.title=!location.hash ? document.querySelector('meta[property="og:title"]').content : title(seed)+(second?' × '+title(second):'')+' · 餘韻 yoin'
   document.querySelectorAll('.switch button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.id===mode)))
@@ -331,6 +345,11 @@ function render(){
   if(mode==='graph')drawGraph()
   else drawList()
   renderDetail()
+  if(parent){
+    const next=target.id==='omit'?$('#omit'):[...parent.querySelectorAll('button[aria-pressed]')].find(el=>
+      el.dataset.act===target.dataset.act&&el.dataset.id===target.dataset.id)
+    next?.focus({preventScroll:true})
+  }
 }
 function fragment(a,b){return '#'+a.id+(b?'+'+b.id:'')}
 function navigate(a,b=null,push=true){
@@ -339,14 +358,14 @@ function navigate(a,b=null,push=true){
   seed=active=a;second=b&&a!==b?b:null
   mode='graph';focus=''
   if(push&&location.hash!==fragment(seed,second))history.pushState(null,'',fragment(seed,second))
-  remember();adjust(false);render()
+  lists.change('history',seed.id);adjust(false);render()
   if(mobile.matches)window.scrollTo({top:0,behavior:'instant'})
 }
 function restore(){
   const [a,b]=location.hash.slice(1,80).split('+')
   const w=byId.get(a)||catalog[0],v=byId.has(a)&&b!==a?byId.get(b)||null:null
   if(w!==seed||v!==second)navigate(w,v,false)
-  else render()
+  else render(false)
 }
 function adjustPreservingOverview(){
   editing=false;start=null
@@ -360,18 +379,25 @@ function inspect(w){
   if(mobile.matches&&mode==='list')actions.details()
 }
 function toggleFilters(show){
-  pop.hidden=!show
   $('.filters').setAttribute('aria-expanded',String(show))
+  if(!show&&pop.contains(document.activeElement))$('.filters').focus({preventScroll:true})
+  pop.hidden=!show
 }
 function changeFilters(){
   active=seed;adjust(false);render();surface.scrollTop=0
 }
+function updateFlag(w,key){
+  const el=detail.querySelector(`[data-act="${key}"][data-id="${w.id}"]`)
+  if(!el)return
+  const focused=el===document.activeElement
+  el.outerHTML=flag(w,key)
+  if(focused)detail.querySelector(`[data-act="${key}"]`)?.focus({preventScroll:true})
+}
 function toggleMark(key,w){
   const before=data[key].includes(w.id)
-  data[key]=before?data[key].filter(id=>id!==w.id):[w.id,...data[key]]
-  persist()
+  lists.change(key,w.id,!before)
   if(omit&&key==='seen')render()
-  else detail.querySelectorAll(`[data-act="${key}"][data-id="${w.id}"]`).forEach(el=>el.outerHTML=flag(w,key))
+  else updateFlag(w,key)
   if(modal.open)openLibrary(key)
   toast(before?t('已移除標記','解除しました','Mark removed'):key==='saved'?t('已加入收藏','保存しました','Saved'):t('已標為看過','視聴済みにしました','Marked as seen'))
 }
@@ -383,7 +409,7 @@ function openDialog(title,body,cls=''){
 }
 // Keep a bounded number of rows in the initial dialog. Appending keeps the
 // existing scroll position. Move focus to the first new action for keyboards.
-function paged(list,items,template,empty,initial=36){
+function paged(list,items,template,empty,initial=36,status){
   list.replaceChildren()
   if(!items.length){list.textContent=empty;return}
   let shown=0
@@ -392,6 +418,7 @@ function paged(list,items,template,empty,initial=36){
     const start=list.children.length
     list.insertAdjacentHTML('beforeend',items.slice(shown,end).map(template).join(''))
     shown=end
+    status?.(shown)
     if(shown<items.length){
       const more=document.createElement('button')
       more.className='outlineBtn loadMore'
@@ -414,11 +441,23 @@ function openSearch(pair=false){
           `<option value="${p.key}">${html(tr(p.label))} (${Object.keys(p.links).length})</option>`).join('')}</optgroup>`).join('')}</select>
       <select id="kindChoice" aria-label="${t('媒體類型','種類','Format')}"><option value="">${t('動畫與漫畫','すべて','All formats')}</option>${['動畫','漫畫'].map(k=>`<option value="${k}">${tr(k)}</option>`).join('')}</select>
     </div>
+    <button id="exact" type="button" aria-pressed="false" aria-controls="matches" hidden></button>
     <p id="hits" class="muted" aria-live="polite"></p><div id="matches"></div>`,'searchDialog')
   const input=$('#query'),source=$('#sourceChoice'),kind=$('#kindChoice')
+  const exact=$('#exact')
+  let precise=false,previous=''
   const update=()=>{
-    const found=search(input.value,{source:source.value,kind:kind.value,exclude:pair?seed:null})
-    $('#hits').textContent=found.length+t(' 個系列 · 供應以各平台為準',' 作品 · 配信状況は各サービスでご確認ください',' series · Availability varies by region')
+    if(previous!==input.value){previous=input.value;precise=false}
+    const tag=exactTag(input.value)
+    const filters={source:source.value,kind:kind.value,exclude:pair?seed:null}
+    const tagged=tag?search('',{...filters,tag}):[]
+    exact.hidden=!tag
+    exact.setAttribute('aria-pressed',String(precise))
+    if(tag)exact.textContent=t('只看標籤','タグに限定','Exact tag')+' · '+tr(tag)+' ('+tagged.length+')'
+    const found=precise?tagged:search(input.value,filters)
+    $('#hits').textContent=found.length+t(' 個系列',' 作品',' series')+(source.value?
+      t(' · 來源與媒體按系列比對，供應以平台為準',' · 出典と種類はシリーズ単位。配信状況は各サービスでご確認ください',' · Sources and formats match by series. Check availability with the provider.'):
+      t(' · 供應以各平台為準',' · 配信状況は各サービスでご確認ください',' · Availability varies by region'))
     paged($('#matches'),found,w=>{
       const description=[w.year,labels(w.media),labels(w.genre),labels(refsFor(w).map(p=>p.label))].filter(Boolean).join('　')
       return row(w,null,pair?'add':'go',false,description)
@@ -426,7 +465,9 @@ function openSearch(pair=false){
   }
   source.addEventListener('change',update)
   kind.addEventListener('change',update)
-  input.addEventListener('input',update)
+  exact.addEventListener('click',()=>{precise=!precise;update()})
+  input.addEventListener('input',e=>{if(!e.isComposing&&input.value!==previous)update()})
+  input.addEventListener('compositionend',()=>{if(input.value!==previous)update()})
   input.addEventListener('keydown',e=>{
     if(e.isComposing)return
     if(e.key==='Enter'){e.preventDefault();$('#matches button')?.click()}
@@ -671,7 +712,7 @@ const actions={
   backMap:()=>window.scrollTo({top:0,behavior:'instant'}),
   shuffle:()=>navigate(catalog.filter(w=>w!==seed)[Math.floor(Math.random()*(catalog.length-1))]),
   view:id=>{
-    if(mode!==id){adjust(false);mode=id;render()}
+    if(mode!==id){mode=id;adjust(false);render(false)}
     surface.scrollTop=0
     if(mobile.matches)window.scrollTo({top:0,behavior:'instant'})
   },
@@ -679,7 +720,7 @@ const actions={
   focus:id=>{focus=focus===id?'':id;changeFilters();if(mobile.matches&&pop.hidden)actions.backMap()},
   media:id=>{media=id;changeFilters()},
   lens:id=>{lens=id;changeFilters()},
-  reset:()=>{focus=media='';omit=false;lens='balanced';changeFilters();toggleFilters(false)},
+  reset:()=>{focus=media='';omit=false;lens='balanced';toggleFilters(false);changeFilters()},
   details:()=>detail.scrollIntoView({block:'start',behavior:'instant'}),
   adjust:()=>editing&&scale<1?adjustPreservingOverview():adjust(!editing),
   plus:()=>{if(touchLayout.matches&&!editing)return;zoom(.25)},
@@ -698,7 +739,7 @@ const actions={
   erase:()=>{data.consent=false;data.votes={};persistPreferences();train();modal.close();refreshRanking()},
   search:()=>openSearch(),history:()=>openLibrary('history'),library:()=>openLibrary(),tab:openLibrary,
   seen:id=>toggleMark('seen',byId.get(id)),saved:id=>toggleMark('saved',byId.get(id)),
-  clearHistory:()=>{data.history=[];persist();openLibrary('history')},
+  clearHistory:()=>{lists.change('history');openLibrary('history')},
   close:()=>modal.close()
 }
 document.addEventListener('click',e=>{
