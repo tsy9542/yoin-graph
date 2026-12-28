@@ -549,6 +549,22 @@
     ]
   },
   {
+    "key": "natsume-nyanko-prize-202612",
+    "type": "release",
+    "region": "JP",
+    "date": "2026-12-24",
+    "end": "",
+    "zh": "《夏目友人帳》貓咪老師穿上黑貓裝，造型玩偶陸續在日本各地夾娃娃機登場",
+    "ja": "『夏目友人帳』の黒ニャンコの着ぐるみを着たニャンコ先生のぬいぐるみが全国のアミューズメント施設に順次登場",
+    "en": "A Natsume’s Book of Friends plush of Nyanko-sensei in a black cat costume rolls out as a crane game prize across Japan",
+    "source": "Natsume",
+    "url": "https://www.natsume-anime.jp/goods/pz-261224",
+    "verified": "2026-12-28",
+    "ids": [
+      "natsume"
+    ]
+  },
+  {
     "key": "ninjala-tv-special-2027",
     "type": "notice",
     "region": "JP",
@@ -713,6 +729,22 @@
     ]
   },
   {
+    "key": "bachi-vol-13-jp",
+    "type": "release",
+    "region": "JP",
+    "date": "2026-12-28",
+    "end": "",
+    "zh": "《神樂鉢》漫畫第 13 集在日本發售",
+    "ja": "『カグラバチ』第13巻が日本で発売",
+    "en": "Kagurabachi volume 13 goes on sale in Japan",
+    "source": "Shonen Jump",
+    "url": "https://www.shonenjump.com/j/",
+    "verified": "2026-12-28",
+    "ids": [
+      "bachi"
+    ]
+  },
+  {
     "key": "attack-songshan",
     "type": "popup",
     "region": "TW",
@@ -793,6 +825,22 @@
     ]
   },
   {
+    "key": "frieren-punipuni-2",
+    "type": "notice",
+    "region": "JP",
+    "date": "2027-01-01",
+    "end": "2027-01-16",
+    "zh": "《葬送的芙莉蓮》與手遊《妖怪手錶 ぷにぷに》第二波合作登場，芙莉蓮與欣梅爾換上新年服裝",
+    "ja": "『葬送のフリーレン』と『妖怪ウォッチ ぷにぷに』のコラボ第2弾にフリーレンとヒンメルがお正月衣装で登場",
+    "en": "Frieren and Himmel wear New Year outfits in the second Frieren: Beyond Journey’s End crossover with Yo-kai Watch Puni Puni",
+    "source": "Frieren",
+    "url": "https://frieren-anime.jp/news/6513/",
+    "verified": "2026-12-28",
+    "ids": [
+      "frieren"
+    ]
+  },
+  {
     "key": "oishinbo-tv-2027",
     "type": "release",
     "region": "JP",
@@ -806,6 +854,38 @@
     "verified": "2026-12-23",
     "ids": [
       "bgm-198025"
+    ]
+  },
+  {
+    "key": "roboco-vol-29-jp",
+    "type": "release",
+    "region": "JP",
+    "date": "2027-01-04",
+    "end": "",
+    "zh": "《我與機器子》漫畫第 29 集預定在日本發售",
+    "ja": "『僕とロボコ』第29巻が日本で発売予定",
+    "en": "Me & Roboco volume 29 is scheduled for release in Japan",
+    "source": "Shonen Jump",
+    "url": "https://www.shonenjump.com/j/rensai/_list/roboko/",
+    "verified": "2026-12-28",
+    "ids": [
+      "bgm-385411"
+    ]
+  },
+  {
+    "key": "sakamoto-vol-30-jp",
+    "type": "release",
+    "region": "JP",
+    "date": "2027-01-04",
+    "end": "",
+    "zh": "《坂本日常》漫畫第 30 集預定在日本發售",
+    "ja": "『SAKAMOTO DAYS』第30巻が日本で発売予定",
+    "en": "Sakamoto Days volume 30 is scheduled for release in Japan",
+    "source": "Shonen Jump",
+    "url": "https://www.shonenjump.com/j/rensai/_list/sakamoto/",
+    "verified": "2026-12-28",
+    "ids": [
+      "sakamoto"
     ]
   },
   {
@@ -910,12 +990,12 @@
     "region": "JP",
     "date": "2027-01-10",
     "end": "",
-    "zh": "《我是不才惡女～雛宮蝶鼠互換傳～》在東京電視台系列頻道開播，每週日晚間 11 點 45 分播出",
-    "ja": "『ふつつかな悪女ではございますが』がテレ東系列ほかで毎週日曜23時45分から放送開始",
-    "en": "Though I Am an Inept Villainess premieres on the TV Tokyo network with weekly episodes on Sundays at 11:45 pm JST",
+    "zh": "《我是不才惡女～雛宮蝶鼠互換傳～》動畫第二部分於日本時間晚間 11 點 45 分開播",
+    "ja": "『ふつつかな悪女ではございますが』第2クールが日本時間23時45分に放送開始",
+    "en": "The second cour of Though I Am an Inept Villainess begins airing in Japan at 11:45 pm JST",
     "source": "TV Tokyo",
-    "url": "https://www.tv-tokyo.co.jp/anime/futsutsuka/",
-    "verified": "2026-12-25",
+    "url": "https://www.tv-tokyo.co.jp/anime/anireco/next/",
+    "verified": "2026-12-28",
     "ids": [
       "bgm-545008"
     ]
