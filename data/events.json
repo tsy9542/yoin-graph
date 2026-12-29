@@ -581,6 +581,22 @@
     ]
   },
   {
+    "key": "yuru-wachacamp-switch-mobile",
+    "type": "release",
+    "region": "JP",
+    "date": "2026-12-24",
+    "end": "",
+    "zh": "《搖曳露營△》改編遊戲《わちゃキャン△》在日本推出 Nintendo Switch、iOS 與 Android 版",
+    "ja": "『ゆるキャン△』のゲーム『わちゃキャン△』がNintendo SwitchとiOS、Androidで配信開始",
+    "en": "The Laid-Back Camp game わちゃキャン△ launches in Japan on Nintendo Switch, iOS and Android",
+    "source": "Yuru Camp",
+    "url": "https://yurucamp.jp/news/information/9936",
+    "verified": "2026-12-29",
+    "ids": [
+      "yuru"
+    ]
+  },
+  {
     "key": "apothecary-film-pv-dec25",
     "type": "notice",
     "region": "JP",
@@ -677,6 +693,22 @@
     ]
   },
   {
+    "key": "march-young-animal-2027-01",
+    "type": "release",
+    "region": "JP",
+    "date": "2026-12-25",
+    "end": "",
+    "zh": "白泉社發售《Young Animal》第 1 號，收錄漫畫《三月的獅子》",
+    "ja": "白泉社が羽海野チカの『3月のライオン』を掲載した「ヤングアニマル」1号を発売",
+    "en": "Hakusensha releases Young Animal issue 1 featuring Chica Umino’s March Comes in Like a Lion",
+    "source": "Hakusensha",
+    "url": "https://www.hakusensha.co.jp/news/81805/",
+    "verified": "2026-12-29",
+    "ids": [
+      "march"
+    ]
+  },
+  {
     "key": "mighty-dream-opening-2026",
     "type": "notice",
     "region": "TW",
@@ -742,6 +774,22 @@
     "verified": "2026-12-28",
     "ids": [
       "bachi"
+    ]
+  },
+  {
+    "key": "hero-ultra-expo-visual-dec",
+    "type": "notice",
+    "region": "JP",
+    "date": "2026-12-28",
+    "end": "",
+    "zh": "《我的英雄學院》ULTRA EXPO 主視覺新增常闇、心操、物間等 9 名角色",
+    "ja": "「ヒロアカウルトラエキスポ」のキービジュアルに常闇、心操、物間ら9人が加わる",
+    "en": "The My Hero Academia Ultra Expo key visual adds nine characters, including Tokoyami, Shinso and Monoma",
+    "source": "Heroaca",
+    "url": "https://heroaca.com/news/29174/",
+    "verified": "2026-12-29",
+    "ids": [
+      "hero"
     ]
   },
   {
@@ -1238,6 +1286,22 @@
     "verified": "2026-12-19",
     "ids": [
       "conan"
+    ]
+  },
+  {
+    "key": "hero-ultra-expo-2027",
+    "type": "live",
+    "region": "JP",
+    "date": "2027-04-17",
+    "end": "2027-04-18",
+    "zh": "《我的英雄學院》動畫十週年壓軸活動 ULTRA EXPO 將在千葉幕張展覽館舉行兩天",
+    "ja": "アニメ『僕のヒーローアカデミア』10周年を締めくくる「ヒロアカウルトラエキスポ」が幕張メッセで2日間開催",
+    "en": "My Hero Academia Ultra Expo closes the anime’s tenth anniversary celebrations with two days at Makuhari Messe in Chiba",
+    "source": "Heroaca",
+    "url": "https://heroaca.com/news/28591/",
+    "verified": "2026-12-29",
+    "ids": [
+      "hero"
     ]
   },
   {
