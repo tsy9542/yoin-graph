@@ -634,12 +634,12 @@
     "region": "TW",
     "date": "2026-12-25",
     "end": "2027-04-06",
-    "zh": "膽大黨 Animation Works 展｜台北華山東 2A、2B 館，2/5 休館",
-    "ja": "ダンダダン Animation Works展｜台北・華山 東2A・2B、2/5休館",
-    "en": "DAN DA DAN Animation Works · Huashan, Taipei, East 2A & 2B, closed Feb 5",
+    "zh": "《膽大黨》Animation Works 展在台北華山東 2A、2B 館每日 10:00 至 18:00 開放，17:30 停止售票及入場，2 月 5 日休館",
+    "ja": "台北・華山東2A・2B館の『ダンダダン』Animation Works展は10時から18時まで、チケット販売と入場は17時30分までで、2月5日は休館",
+    "en": "DAN DA DAN Animation Works at Huashan East 2A and 2B in Taipei opens 10:00–18:00, with ticket sales and admission ending at 17:30 and a closure on February 5",
     "source": "Huashan 1914",
     "url": "https://www.huashan1914.com/exhibition/DAN%20DA%20DAN",
-    "verified": "2026-12-19",
+    "verified": "2026-12-31",
     "ids": [
       "dandadan"
     ]
@@ -870,6 +870,26 @@
     "verified": "2026-12-21",
     "ids": [
       "spy"
+    ]
+  },
+  {
+    "key": "chingwin-manga-2027-01",
+    "type": "release",
+    "region": "TW",
+    "date": "2027-01",
+    "end": "",
+    "zh": "青文預定在臺灣出版《來自深淵》第 15 集、《狂賭之淵》與《影宅》各第 21 集、《小林家的龍女僕》第 18 集及《古見同學是溝通魯蛇。》完結篇第 37 集",
+    "ja": "台湾の青文出版社は『メイドインアビス』15巻、『賭ケグルイ』と『シャドーハウス』各21巻、『小林さんちのメイドラゴン』18巻、『古見さんは、コミュ症です。』最終37巻を刊行予定",
+    "en": "Ching Win plans to release Made in Abyss Vol. 15, Kakegurui and Shadows House Vol. 21 each, Miss Kobayashi’s Dragon Maid Vol. 18 and the final volume of Komi Can’t Communicate (Vol. 37) in Taiwan",
+    "source": "CCPA",
+    "url": "https://www.ccpa.org.tw/ccpa/data.php?id=862&tpl=",
+    "verified": "2026-12-31",
+    "ids": [
+      "abyss",
+      "kakegurui",
+      "shadows",
+      "maidragon",
+      "komi"
     ]
   },
   {
