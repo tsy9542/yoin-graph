@@ -893,6 +893,24 @@
     ]
   },
   {
+    "key": "ever-glory-disco-2027",
+    "type": "notice",
+    "region": "TW",
+    "date": "2027-01-01",
+    "end": "",
+    "zh": "長鴻「DISCO 霓虹季」開跑，指定通路購書滿 199 元隨機贈一張限量透卡，款式包含《魔法光源股份有限公司》等十部作品",
+    "ja": "台湾の長鴻出版社が対象店で自社書籍を199台湾ドル以上購入した人に『株式会社マジルミエ』など全10種のクリアカードからランダムで1枚を数量限定でプレゼント",
+    "en": "At participating stores in Taiwan, spend NT$199 on Ever Glory books to receive one of 10 random clear cards featuring series such as Magilumiere Magical Girls Inc. while supplies last",
+    "source": "CCPA",
+    "url": "https://www.ccpa.org.tw/ccpa/data.php?id=860",
+    "verified": "2027-01-01",
+    "ids": [
+      "magilumiere",
+      "bgm-564289",
+      "bgm-513348"
+    ]
+  },
+  {
     "key": "frieren-punipuni-2",
     "type": "notice",
     "region": "JP",
@@ -970,6 +988,22 @@
     "verified": "2026-12-25",
     "ids": [
       "hero"
+    ]
+  },
+  {
+    "key": "frieren-jr-east-tohoku-2027",
+    "type": "notice",
+    "region": "JP",
+    "date": "2027-01-07",
+    "end": "2027-05-31",
+    "zh": "《葬送的芙莉蓮》與 JR 東日本合作，在東京與東北地區的 15 處車站及景點推出數位集章活動",
+    "ja": "『葬送のフリーレン』とJR東日本が東京と東北の駅や観光施設など全15カ所でデジタルスタンプラリーを開催",
+    "en": "Frieren: Beyond Journey’s End and JR East launch a digital stamp rally at 15 stations and attractions across Tokyo and Tohoku",
+    "source": "Frieren",
+    "url": "https://frieren-anime.jp/news/6441/",
+    "verified": "2027-01-01",
+    "ids": [
+      "frieren"
     ]
   },
   {
@@ -1162,6 +1196,22 @@
     "verified": "2026-12-24",
     "ids": [
       "sakamoto"
+    ]
+  },
+  {
+    "key": "conan-toho-selection-2027",
+    "type": "cinema",
+    "region": "JP",
+    "date": "2027-01-29",
+    "end": "2027-03-04",
+    "zh": "《名偵探柯南》劇場版 30 週年特別放映在日本 70 家 TOHO 影城登場，連續五週每週重映一部",
+    "ja": "劇場版『名探偵コナン』30周年を記念し、全国のTOHOシネマズ70館で歴代5作品を週替わりで上映",
+    "en": "For the 30th anniversary of Detective Conan films, 70 TOHO Cinemas theaters across Japan will show a different film each week for five weeks",
+    "source": "Conan Movie",
+    "url": "https://www.conan-movie.jp/2027/news/261228.html",
+    "verified": "2027-01-01",
+    "ids": [
+      "conan"
     ]
   },
   {
