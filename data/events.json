@@ -927,6 +927,38 @@
     ]
   },
   {
+    "key": "jjk-new-year-2027",
+    "type": "notice",
+    "region": "JP",
+    "date": "2027-01-01",
+    "end": "",
+    "zh": "《咒術迴戰》新年賀圖中，虎杖悠仁與伏黑惠和羊一起迎接羊年",
+    "ja": "『呪術廻戦』が虎杖悠仁と伏黒恵を羊とともに描いた年賀イラストを公開",
+    "en": "Jujutsu Kaisen unveils New Year artwork of Yuji Itadori and Megumi Fushiguro celebrating the Year of the Sheep",
+    "source": "Jujutsu Kaisen",
+    "url": "https://jujutsukaisen.jp/news/20270101_01.php",
+    "verified": "2027-01-02",
+    "ids": [
+      "jjk"
+    ]
+  },
+  {
+    "key": "oshi-new-year-2027",
+    "type": "notice",
+    "region": "JP",
+    "date": "2027-01-01",
+    "end": "",
+    "zh": "【我推的孩子】公開以星野愛為主角的新年賀圖及收錄全新配音的特別影片",
+    "ja": "アニメ【推しの子】がアイの年賀イラストと新録ボイス入りの特別映像を公開",
+    "en": "Oshi no Ko releases New Year artwork featuring Ai and a special video with newly recorded dialogue",
+    "source": "Oshi no Ko",
+    "url": "https://ichigoproduction.com/Season4/news/index00140000.html",
+    "verified": "2027-01-02",
+    "ids": [
+      "oshi"
+    ]
+  },
+  {
     "key": "oishinbo-tv-2027",
     "type": "release",
     "region": "JP",
